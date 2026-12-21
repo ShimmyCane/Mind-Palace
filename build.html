@@ -62,6 +62,17 @@
       </div>
     </section>
 
+    <section class="panel" data-panel="import" data-open="false">
+      <button class="panelHead" type="button" aria-controls="import-body"><span class="panelIcon">📥</span><span class="panelTitle">Import connections</span><span class="panelMark">▾</span></button>
+      <div class="panelBody" id="import-body">
+        <p class="how">Write one title per line. Indent a line (two spaces) to nest it under the line above, so it is part of that thing. Write <b>A -> B</b> to join two titles; add <b>: leads to</b>, <b>: is the opposite of</b> or <b>: reminds me of</b> for the type. Lines starting with # are notes. Nothing is sent anywhere.</p>
+        <label class="setting">Connections<textarea id="importText" rows="8" aria-label="Connections to import"></textarea></label>
+        <label class="setting">Put them in<select id="importTarget" aria-label="Where to put them"></select></label>
+        <div class="rowBtns"><button class="btn" type="button" id="importCheck">Check</button><button class="btn sun" type="button" id="importGo">Import</button></div>
+        <p id="importMsg" class="info" aria-live="polite"></p>
+      </div>
+    </section>
+
     <section class="panel" data-panel="save" data-open="false">
       <button class="panelHead" type="button" aria-controls="save-body"><span class="panelIcon">💾</span><span class="panelTitle">Save and open</span><span class="panelMark">▾</span></button>
       <div class="panelBody" id="save-body">
@@ -119,6 +130,7 @@
     <div class="setting"><label>Storage</label>
       <p id="dbLine" class="info">💾 this device only</p>
       <button class="btn wide" type="button" id="checkStore">Check saving</button></div>
+    <details class="versionLog"><summary>Version log</summary><div id="versionLog"></div></details>
     <section id="notesBox" class="notesBox">
       <h3>Notes for improvement</h3>
       <p id="noteWhere" class="info"></p>
@@ -140,6 +152,8 @@
   <script src="js/objects.js"></script>
   <script src="js/view.js"></script>
   <script src="js/audio.js"></script>
+  <script src="js/mindmap.js"></script>
+  <script src="js/versionlog.js"></script>
   <script src="js/notes.js"></script>
   <script src="js/app.js"></script>
 </body>

@@ -2,7 +2,7 @@
 
 **Track: A. Family play** (a palace for each family member; Jimmy's first, for the others to walk through), with studio-level depth kept in collapsed panels.
 
-Status (2026-11-18), version 0.3.1 (fog radius doubled; lantern and fireflies added), headless-tested, not yet tried on an iPad:
+Status (2026-12-21), version 0.4.0 (import connections, version log; previous site in Archive/V1). Earlier status (2026-11-18), version 0.3.1 (fog radius doubled; lantern and fireflies added), headless-tested, not yet tried on an iPad:
 - **`index.html`** (the default page): the palace drawn with Gaussian splats in plain WebGL 2 (no three.js). Walk, search, walk-up pop-ups, Wander, a fuzziness slider, fog of war, moving things on loops.
 - **`build.html`** (three.js): the Build page, where things are added, changed, connected and practised.
 - **`godot/`**: a Godot 4.3 application, written and never run (`godot/schematic.md`). Jimmy tests it himself.
@@ -190,3 +190,14 @@ Jimmy's answers: sync with the family database; **a palace for each family membe
 - Device storage is `localStorage`, not IndexedDB. Enough for text; it changes when pictures or sounds are added.
 - No sync between devices yet. Palaces are kept apart on one device.
 - No floor plans yet: rooms are still squares that grow by count.
+
+## Import connections (version 0.4.0, 2026-12-21)
+
+Research: `research/01-import-connections.md`. Questions: `convo/convo v0.6.md`.
+
+- **Where:** Build, panel "Import connections". Put them in a new world (a room called Mind map room is made with it), or in any room.
+- **Format:** one title per line. Indent two spaces to nest a line under the one above ("is part of"). `A -> B` joins two titles; `A -> B : leads to` (or *is the opposite of*, *reminds me of*, *goes with*) sets the type. Lines starting with `#` are comments.
+- **Limits:** 300 titles at most. Unknown types become *goes with*, with a warning.
+- **Undo:** the whole import is one step. It is written to the database by `js/model.js` `importMap()`; the parser is `js/mindmap.js` (no DOM).
+- **Nothing is sent anywhere.** Titles become memories of the concept type with no tags or questions; add those afterwards in Build.
+

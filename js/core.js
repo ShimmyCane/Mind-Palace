@@ -4,7 +4,7 @@
   var root = typeof window !== 'undefined' ? window : globalThis;
   var MP = root.MP = root.MP || {};
 
-  MP.VERSION = '0.2.0';
+  MP.VERSION = '0.4.0';
   MP.KEYS = { palace: 'mindpalace.palace', settings: 'mindpalace.settings', notes: 'mindpalace.notes', panels: 'mindpalace.panels' };
 
   // Storage: every call is guarded, so the page works when storage is blocked.
