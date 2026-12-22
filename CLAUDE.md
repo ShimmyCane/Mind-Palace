@@ -27,3 +27,5 @@ Project rules:
 - The card, drawer and form keep a slightly see-through background (see the comment in `css/style.css`).
 
 Added 2026-12-21: Build has an Import connections panel (`js/mindmap.js` parses text; `model.js` `importMap` writes it). Version log: `js/versionlog.js`. Previous site: `Archive/V1/`. Research: `research/`. Convo: `convo/convo v0.6.md`.
+
+Added 2026-12-22: the Math Mansion (the map of maths topics) lives in `mansion/`, in this repo. Its own pointer is `mansion/CLAUDE.md`. Do not keep a second copy elsewhere.
