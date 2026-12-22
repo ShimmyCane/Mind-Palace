@@ -1,0 +1,122 @@
+/* Math Mansion: Comic Strip look (as in the family's maths sites). The 3-D scene keeps its own colours. */
+:root {
+  --paper: #fffdf6;
+  --ink: #111;
+  --blue: #3a86ff;
+  --red: #ff3b30;
+  --yellow: #ffd400;
+  --dot: #f2d1c9;
+  --font: Impact, "Arial Narrow", "Arial Black", sans-serif;
+  /* kit (settings drawer) takes the same look */
+  --kit-bg: rgba(255, 253, 246, 0.95);
+  --kit-ink: #111;
+  --kit-accent: #3a86ff;
+  --kit-line: rgba(17, 17, 17, 0.2);
+  --kit-font: "Arial Narrow", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body {
+  background-color: var(--paper);
+  background-image: radial-gradient(var(--dot) 1px, transparent 1.5px);
+  background-size: 12px 12px;
+  color: var(--ink);
+  font-family: "Arial Narrow", Arial, sans-serif;
+  font-size: 16px;
+  -webkit-tap-highlight-color: transparent;
+}
+button, .btn { font-family: var(--font); text-transform: uppercase; }
+
+/* top bar */
+.bar {
+  position: fixed; top: 0; left: 0; right: 0; height: 60px; z-index: 20;
+  display: flex; align-items: center; gap: 10px; padding: 0 14px;
+  background: var(--paper); border-bottom: 3px solid var(--ink);
+}
+.logo { margin: 0 12px 0 0; font-family: var(--font); font-size: 24px; letter-spacing: 1px; }
+.search {
+  flex: 1; max-width: 300px; min-height: 40px; padding: 0 12px; margin-left: auto;
+  border: 3px solid var(--ink); border-radius: 0; background: #fff; font: 17px "Arial Narrow", Arial, sans-serif; color: var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+/* buttons: flat fill, 3px border, hard offset shadow */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; min-width: 44px; padding: 0 14px; cursor: pointer;
+  background: #fff; color: var(--ink); border: 3px solid var(--ink); border-radius: 0;
+  box-shadow: 4px 4px 0 var(--ink); font-weight: 700; font-size: 17px; text-decoration: none; letter-spacing: 0.5px;
+}
+.btn[hidden] { display: none; }
+.btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+.btn.blue { background: var(--blue); color: #fff; }
+.btn.red { background: var(--red); color: #fff; }
+.btn.yellow { background: var(--yellow); }
+.btn[aria-pressed="true"] { background: var(--yellow); }
+.btn:focus-visible, .search:focus-visible, .row:focus-visible, .close:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+/* the map */
+.stage { position: fixed; top: 60px; left: 0; right: 0; bottom: 0; overflow: hidden; touch-action: none; }
+#view { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+#view:active { cursor: grabbing; }
+/* icon badges sit on each district (no names on the far view) */
+.badges { position: absolute; inset: 0; pointer-events: none; }
+.badge {
+  position: absolute; left: 0; top: 0; width: 28px; height: 28px; padding: 5px; pointer-events: auto; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; color: var(--ink);
+  border: 3px solid var(--ink); border-radius: 50%; box-shadow: 3px 3px 0 var(--ink); background: #fff;
+}
+.badge svg, .chip svg { width: 100%; height: 100%; display: block; }
+.badge.stub { padding: 4px; background: #efeae0; color: #6f675b; border-color: #6f675b; box-shadow: 2px 2px 0 #6f675b; }
+.badge[hidden] { display: none; }
+.nogl { position: absolute; left: 20px; top: 20px; padding: 14px; background: #fff; border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+
+/* topic icon row: one compact strip, icons only; a name shows as the tooltip */
+.topic-row {
+  position: fixed; top: 70px; left: 50%; transform: translateX(-50%); z-index: 10;
+  display: flex; gap: 4px; padding: 5px; max-width: calc(100% - 20px); overflow-x: auto;
+  background: rgba(255, 253, 246, 0.94); border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink);
+}
+.chip {
+  flex: 0 0 auto; width: 30px; height: 30px; padding: 5px; cursor: pointer; color: var(--ink);
+  display: flex; align-items: center; justify-content: center; background: #fff;
+  border: 3px solid var(--ink); border-radius: 50%;
+}
+.chip.stub { background: #efeae0; color: #6f675b; border-color: #6f675b; }
+
+/* landmark card (right side, clear of the settings gear at bottom right) */
+.card {
+  position: fixed; top: 128px; right: 14px; width: 260px; max-height: calc(100% - 180px); z-index: 15;
+  padding: 16px; background: rgba(255, 253, 246, 0.96); border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); overflow-y: auto;
+}
+.card[hidden] { display: none; }
+.card h2 { margin: 0 30px 12px 0; font: 26px var(--font); text-transform: uppercase; }
+.card .btn { margin-top: 4px; }
+.card .none { padding: 8px; background: var(--yellow); border: 2px solid var(--ink); }
+.close {
+  position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; cursor: pointer;
+  background: var(--red); color: #fff; border: 3px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); font: 18px var(--font);
+}
+
+/* camera controls: bottom left, away from the gear */
+.controls { position: fixed; left: 14px; bottom: 14px; z-index: 12; display: flex; gap: 10px; flex-wrap: wrap; }
+.controls .btn { min-width: 52px; }
+
+@media (max-width: 760px) {
+  .topic-row { top: 66px; }
+  .card { top: auto; }
+  .card { left: 10px; right: 10px; width: auto; top: auto; bottom: 90px; max-height: 50%; }
+  .search { max-width: 150px; }
+  .logo { font-size: 18px; }
+}
+
+/* settings drawer (kit) in the same comic look */
+.kit-drawer { border-left: 3px solid var(--ink); }
+.kit-head, .kit-section { border-color: var(--ink); }
+.kit-close, .kit-btn, .kit-mini, .kit-select, .kit-text {
+  border: 3px solid var(--ink); border-radius: 0; box-shadow: 3px 3px 0 var(--ink); font-family: var(--font); text-transform: uppercase; letter-spacing: 0.5px;
+}
+.kit-btn { background: var(--blue); color: #fff; }
+.kit-close, .kit-mini { background: #fff; color: var(--ink); }
+.kit-text { font-family: "Arial Narrow", Arial, sans-serif; text-transform: none; }
+.kit-gear { border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); background: #fff; }

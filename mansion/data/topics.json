@@ -1,0 +1,2619 @@
+{
+  "_about": "Single source of truth for the Math Mansion. js/topics_data.js is generated from this file by tools/build_data.js. Adjacency is 0 (far apart) to 3 (very close). Each row: [topicA, topicB, score, reason, source]. Scores are judgement unless the source says otherwise; see research/adjacency.md.",
+  "strands": [
+    {
+      "id": "number",
+      "name": "Number and operations",
+      "wing": {
+        "x": -49.78,
+        "z": 62.625
+      },
+      "tint": "#f7d8a8",
+      "note": "NCTM content strand (Number and Operations)."
+    },
+    {
+      "id": "measurement",
+      "name": "Measurement",
+      "wing": {
+        "x": -79.125,
+        "z": -11.798
+      },
+      "tint": "#cfe8ff",
+      "note": "NCTM content strand (Measurement); money and time sit here by judgement."
+    },
+    {
+      "id": "geometry",
+      "name": "Geometry",
+      "wing": {
+        "x": 49.78,
+        "z": -62.625
+      },
+      "tint": "#f5c6d9",
+      "note": "NCTM content strand (Geometry)."
+    },
+    {
+      "id": "algebra",
+      "name": "Algebra",
+      "wing": {
+        "x": 79.125,
+        "z": 11.798
+      },
+      "tint": "#d8ccf5",
+      "note": "NCTM content strand (Algebra)."
+    },
+    {
+      "id": "data",
+      "name": "Data analysis",
+      "wing": {
+        "x": 29.345,
+        "z": 74.424
+      },
+      "tint": "#c9f0e3",
+      "note": "NCTM content strand (Data Analysis and Probability)."
+    },
+    {
+      "id": "reasoning",
+      "name": "Reasoning and puzzles",
+      "wing": {
+        "x": -29.345,
+        "z": -74.424
+      },
+      "tint": "#bfe0f7",
+      "note": "A process standard in NCTM (Problem Solving, Reasoning), not a content strand; kept as its own wing by judgement."
+    }
+  ],
+  "topics": [
+    {
+      "id": "roman",
+      "name": "Roman Numerals",
+      "strand": "number",
+      "status": "live",
+      "link": "../Roman-Numerals/index.html",
+      "colour": "#3a86ff",
+      "shape": "column",
+      "blurb": "Letters I V X L C D M: values, add and subtract, fix broken numerals.",
+      "landmark": {
+        "shape": "column",
+        "text": "A stone column with a capital and a row of letter blocks on top."
+      },
+      "x": -90.456,
+      "z": -12.035,
+      "icon": "column",
+      "district": "roman"
+    },
+    {
+      "id": "coins",
+      "name": "Coins",
+      "strand": "measurement",
+      "status": "live",
+      "link": "../Coins/index.html",
+      "colour": "#ffd400",
+      "shape": "stack",
+      "blurb": "Coin values, counting money, making change.",
+      "landmark": {
+        "shape": "stack",
+        "text": "Three stacks of round coins, the tallest in the middle."
+      },
+      "x": -11.429,
+      "z": 54.916,
+      "icon": "stack",
+      "district": "coins"
+    },
+    {
+      "id": "exponents",
+      "name": "Exponents",
+      "strand": "number",
+      "status": "live",
+      "link": "../Exponents/index.html",
+      "colour": "#ff3b30",
+      "shape": "tower",
+      "blurb": "Powers and the up-arrow, on a number line.",
+      "landmark": {
+        "shape": "tower",
+        "text": "A tall tower with a rising arrow beside it and a number line on the ground."
+      },
+      "x": -52.066,
+      "z": -20.722,
+      "icon": "tower",
+      "district": "exponents"
+    },
+    {
+      "id": "multiply",
+      "name": "Multiply",
+      "strand": "number",
+      "status": "live",
+      "link": "../Multiply/index.html",
+      "colour": "#2fbf71",
+      "shape": "grid",
+      "blurb": "Ten ways to see multiplication: groups, arrays, sticks.",
+      "landmark": {
+        "shape": "grid",
+        "text": "A flat board with a 4 by 4 grid of dots."
+      },
+      "x": 30.234,
+      "z": 15.554,
+      "icon": "grid",
+      "district": "multiply"
+    },
+    {
+      "id": "primes",
+      "name": "Primes",
+      "strand": "number",
+      "status": "live",
+      "link": "../Primes/index.html",
+      "colour": "#8e44ad",
+      "shape": "lighthouse",
+      "blurb": "Prime numbers, the sieve, factor trees and rainbows.",
+      "landmark": {
+        "shape": "lighthouse",
+        "text": "A small striped lighthouse with a lit lamp room."
+      },
+      "x": 63.832,
+      "z": -41.966,
+      "icon": "lighthouse",
+      "district": "primes"
+    },
+    {
+      "id": "rowboat",
+      "name": "Row-Boat",
+      "strand": "reasoning",
+      "status": "live",
+      "link": "../Row-Boat/index.html",
+      "colour": "#f39c12",
+      "shape": "boat",
+      "blurb": "A river-crossing logic puzzle.",
+      "landmark": {
+        "shape": "boat",
+        "text": "A boat with a sail on a river, under a bridge."
+      },
+      "x": -56.837,
+      "z": -83.793,
+      "icon": "boat",
+      "district": "rowboat"
+    },
+    {
+      "id": "fractions",
+      "name": "Fractions",
+      "strand": "number",
+      "status": "stub",
+      "page": null,
+      "colour": "#8c8377",
+      "shape": "flag",
+      "blurb": "Equal parts, halves, quarters, fractions on a number line.",
+      "landmark": {
+        "shape": "stone",
+        "text": "A petrified district, not made yet."
+      },
+      "x": 53.206,
+      "z": 8.604,
+      "icon": "pie",
+      "district": "tiles"
+    },
+    {
+      "id": "placevalue",
+      "name": "Place value",
+      "strand": "number",
+      "status": "stub",
+      "page": null,
+      "colour": "#8c8377",
+      "shape": "flag",
+      "blurb": "Tens and ones, hundreds, reading and building big numbers.",
+      "landmark": {
+        "shape": "stone",
+        "text": "A petrified district, not made yet."
+      },
+      "x": -38.013,
+      "z": 34.678,
+      "icon": "blocks",
+      "district": "pillars"
+    },
+    {
+      "id": "shapes",
+      "name": "Shapes and angles",
+      "strand": "geometry",
+      "status": "stub",
+      "page": null,
+      "colour": "#8c8377",
+      "shape": "flag",
+      "blurb": "Sides, corners, right angles, sorting shapes.",
+      "landmark": {
+        "shape": "stone",
+        "text": "A petrified district, not made yet."
+      },
+      "x": 18.426,
+      "z": -64.477,
+      "icon": "triangle",
+      "district": "ring"
+    },
+    {
+      "id": "measurement",
+      "name": "Measurement",
+      "strand": "measurement",
+      "status": "stub",
+      "page": null,
+      "colour": "#8c8377",
+      "shape": "flag",
+      "blurb": "Length, mass, capacity, using a ruler and scales.",
+      "landmark": {
+        "shape": "stone",
+        "text": "A petrified district, not made yet."
+      },
+      "x": -24.819,
+      "z": -23.238,
+      "icon": "ruler",
+      "district": "steps"
+    },
+    {
+      "id": "time",
+      "name": "Time",
+      "strand": "measurement",
+      "status": "stub",
+      "page": null,
+      "colour": "#8c8377",
+      "shape": "flag",
+      "blurb": "Clock faces, hours, half past, timetables.",
+      "landmark": {
+        "shape": "stone",
+        "text": "A petrified district, not made yet."
+      },
+      "x": 13.497,
+      "z": 69.345,
+      "icon": "clock",
+      "district": "ring"
+    },
+    {
+      "id": "patterns",
+      "name": "Patterns and algebra",
+      "strand": "algebra",
+      "status": "stub",
+      "page": null,
+      "colour": "#8c8377",
+      "shape": "flag",
+      "blurb": "Repeating patterns, skip counting, missing numbers.",
+      "landmark": {
+        "shape": "stone",
+        "text": "A petrified district, not made yet."
+      },
+      "x": 25.413,
+      "z": -22.587,
+      "icon": "wave",
+      "district": "bars"
+    },
+    {
+      "id": "data",
+      "name": "Data and graphs",
+      "strand": "data",
+      "status": "stub",
+      "page": null,
+      "colour": "#8c8377",
+      "shape": "flag",
+      "blurb": "Tallies, pictographs, bar graphs, asking questions of data.",
+      "landmark": {
+        "shape": "stone",
+        "text": "A petrified district, not made yet."
+      },
+      "x": 37.341,
+      "z": 52.744,
+      "icon": "bars",
+      "district": "bars"
+    },
+    {
+      "id": "counting",
+      "name": "Counting",
+      "strand": "number",
+      "status": "stub",
+      "page": null,
+      "colour": "#8c8377",
+      "shape": "stone",
+      "icon": "tally",
+      "district": "steps",
+      "blurb": "Counting on and back, skip counting, number words.",
+      "landmark": {
+        "shape": "stone",
+        "text": "A petrified district, not made yet."
+      },
+      "x": -25.998,
+      "z": 82.374
+    },
+    {
+      "id": "addition",
+      "name": "Addition",
+      "strand": "number",
+      "status": "stub",
+      "page": null,
+      "colour": "#8c8377",
+      "shape": "stone",
+      "icon": "plus",
+      "district": "pillars",
+      "blurb": "Putting groups together; adding with carrying.",
+      "landmark": {
+        "shape": "stone",
+        "text": "A petrified district, not made yet."
+      },
+      "x": -47.141,
+      "z": 71.018
+    },
+    {
+      "id": "subtraction",
+      "name": "Subtraction",
+      "strand": "number",
+      "status": "stub",
+      "page": null,
+      "colour": "#8c8377",
+      "shape": "stone",
+      "icon": "minus",
+      "district": "pyramid",
+      "blurb": "Taking away, difference, counting up.",
+      "landmark": {
+        "shape": "stone",
+        "text": "A petrified district, not made yet."
+      },
+      "x": -69.138,
+      "z": 61.419
+    },
+    {
+      "id": "division",
+      "name": "Division",
+      "strand": "number",
+      "status": "stub",
+      "page": null,
+      "colour": "#8c8377",
+      "shape": "stone",
+      "icon": "divide",
+      "district": "pyramid",
+      "blurb": "Sharing equally and grouping; the opposite of multiply.",
+      "landmark": {
+        "shape": "stone",
+        "text": "A petrified district, not made yet."
+      },
+      "x": 88.93,
+      "z": 5.546
+    },
+    {
+      "id": "factors",
+      "name": "Factors and multiples",
+      "strand": "number",
+      "status": "stub",
+      "page": null,
+      "colour": "#8c8377",
+      "shape": "stone",
+      "icon": "tree",
+      "district": "tiles",
+      "blurb": "Which numbers divide exactly; multiples in a list.",
+      "landmark": {
+        "shape": "stone",
+        "text": "A petrified district, not made yet."
+      },
+      "x": 84.008,
+      "z": -28.108
+    },
+    {
+      "id": "negative",
+      "name": "Negative numbers",
+      "strand": "number",
+      "status": "stub",
+      "page": null,
+      "colour": "#8c8377",
+      "shape": "stone",
+      "icon": "neg",
+      "district": "numberline",
+      "blurb": "Numbers below zero on a number line.",
+      "landmark": {
+        "shape": "stone",
+        "text": "A petrified district, not made yet."
+      },
+      "x": -98.166,
+      "z": 18.153
+    },
+    {
+      "id": "percentages",
+      "name": "Percentages",
+      "strand": "number",
+      "status": "stub",
+      "page": null,
+      "colour": "#8c8377",
+      "shape": "stone",
+      "icon": "percent",
+      "district": "tiles",
+      "blurb": "Parts of a hundred; per cent of a quantity.",
+      "landmark": {
+        "shape": "stone",
+        "text": "A petrified district, not made yet."
+      },
+      "x": 72.597,
+      "z": 47.751
+    },
+    {
+      "id": "symmetry",
+      "name": "Symmetry",
+      "strand": "geometry",
+      "status": "stub",
+      "page": null,
+      "colour": "#8c8377",
+      "shape": "stone",
+      "icon": "mirror",
+      "district": "ring",
+      "blurb": "Mirror lines and matching halves.",
+      "landmark": {
+        "shape": "stone",
+        "text": "A petrified district, not made yet."
+      },
+      "x": 36.05,
+      "z": -87.337
+    },
+    {
+      "id": "coordinates",
+      "name": "Coordinates",
+      "strand": "geometry",
+      "status": "stub",
+      "page": null,
+      "colour": "#8c8377",
+      "shape": "stone",
+      "icon": "axes",
+      "district": "numberline",
+      "blurb": "Finding a point with two numbers on a grid.",
+      "landmark": {
+        "shape": "stone",
+        "text": "A petrified district, not made yet."
+      },
+      "x": -5.911,
+      "z": -95.739
+    },
+    {
+      "id": "area",
+      "name": "Area and perimeter",
+      "strand": "measurement",
+      "status": "stub",
+      "page": null,
+      "colour": "#8c8377",
+      "shape": "stone",
+      "icon": "square",
+      "district": "tiles",
+      "blurb": "Squares to cover a shape; distance round it.",
+      "landmark": {
+        "shape": "stone",
+        "text": "A petrified district, not made yet."
+      },
+      "x": -17,
+      "z": -61.854
+    },
+    {
+      "id": "volume",
+      "name": "Volume",
+      "strand": "measurement",
+      "status": "stub",
+      "page": null,
+      "colour": "#8c8377",
+      "shape": "stone",
+      "icon": "cube",
+      "district": "pyramid",
+      "blurb": "Cubes that fill a box.",
+      "landmark": {
+        "shape": "stone",
+        "text": "A petrified district, not made yet."
+      },
+      "x": -62.663,
+      "z": -49.533
+    },
+    {
+      "id": "probability",
+      "name": "Probability",
+      "strand": "data",
+      "status": "stub",
+      "page": null,
+      "colour": "#8c8377",
+      "shape": "stone",
+      "icon": "die",
+      "district": "bars",
+      "blurb": "How likely: certain, even, impossible.",
+      "landmark": {
+        "shape": "stone",
+        "text": "A petrified district, not made yet."
+      },
+      "x": 57.739,
+      "z": 76.381
+    }
+  ],
+  "adjacency": [
+    [
+      "roman",
+      "coins",
+      1,
+      "Both use symbols for amounts; weak link",
+      "judgement"
+    ],
+    [
+      "roman",
+      "exponents",
+      1,
+      "Both are notations a child reads by rule",
+      "judgement"
+    ],
+    [
+      "roman",
+      "multiply",
+      1,
+      "Both use addition-like grouping; multiplication is not in Roman work",
+      "judgement"
+    ],
+    [
+      "roman",
+      "primes",
+      0,
+      "No shared step",
+      "judgement"
+    ],
+    [
+      "roman",
+      "rowboat",
+      0,
+      "No shared step",
+      "judgement"
+    ],
+    [
+      "roman",
+      "fractions",
+      0,
+      "No shared step",
+      "judgement"
+    ],
+    [
+      "roman",
+      "placevalue",
+      2,
+      "A symbol's value depends on its place (subtractive rule vs place value)",
+      "judgement"
+    ],
+    [
+      "roman",
+      "shapes",
+      0,
+      "No shared step",
+      "judgement"
+    ],
+    [
+      "roman",
+      "measurement",
+      0,
+      "No shared step",
+      "judgement"
+    ],
+    [
+      "roman",
+      "time",
+      0,
+      "No shared step",
+      "judgement"
+    ],
+    [
+      "roman",
+      "patterns",
+      1,
+      "Sequences of I, V, X follow rules",
+      "judgement"
+    ],
+    [
+      "roman",
+      "data",
+      0,
+      "No shared step",
+      "judgement"
+    ],
+    [
+      "coins",
+      "exponents",
+      0,
+      "No shared step",
+      "judgement"
+    ],
+    [
+      "coins",
+      "multiply",
+      2,
+      "Coins grouped in fives and tens are arrays of money",
+      "judgement"
+    ],
+    [
+      "coins",
+      "primes",
+      0,
+      "No shared step",
+      "judgement"
+    ],
+    [
+      "coins",
+      "rowboat",
+      0,
+      "No shared step",
+      "judgement"
+    ],
+    [
+      "coins",
+      "fractions",
+      2,
+      "Cents as parts of a dollar; halves and quarters of coins",
+      "judgement"
+    ],
+    [
+      "coins",
+      "placevalue",
+      2,
+      "Tens and ones of money",
+      "judgement"
+    ],
+    [
+      "coins",
+      "shapes",
+      0,
+      "No shared step",
+      "judgement"
+    ],
+    [
+      "coins",
+      "measurement",
+      3,
+      "Money is a measure of value with units; CCSS-style grouping by judgement",
+      "judgement"
+    ],
+    [
+      "coins",
+      "time",
+      1,
+      "Both are counted in units",
+      "judgement"
+    ],
+    [
+      "coins",
+      "patterns",
+      1,
+      "Skip counting in fives and tens",
+      "judgement"
+    ],
+    [
+      "coins",
+      "data",
+      1,
+      "Tallying coins makes a simple graph",
+      "judgement"
+    ],
+    [
+      "exponents",
+      "multiply",
+      3,
+      "A power is repeated multiplication; the next step after times tables",
+      "judgement"
+    ],
+    [
+      "exponents",
+      "primes",
+      2,
+      "Prime factors are written with powers",
+      "judgement"
+    ],
+    [
+      "exponents",
+      "rowboat",
+      0,
+      "No shared step",
+      "judgement"
+    ],
+    [
+      "exponents",
+      "fractions",
+      1,
+      "Fraction powers come later; a shared idea of 'repeated' only",
+      "judgement"
+    ],
+    [
+      "exponents",
+      "placevalue",
+      2,
+      "Powers of ten are the base of place value",
+      "judgement"
+    ],
+    [
+      "exponents",
+      "shapes",
+      1,
+      "Squares and cubes of lengths",
+      "judgement"
+    ],
+    [
+      "exponents",
+      "measurement",
+      1,
+      "Square and cubic units of area and volume",
+      "judgement"
+    ],
+    [
+      "exponents",
+      "time",
+      0,
+      "No shared step",
+      "judgement"
+    ],
+    [
+      "exponents",
+      "patterns",
+      2,
+      "Doubling and powers form a pattern to spot",
+      "judgement"
+    ],
+    [
+      "exponents",
+      "data",
+      0,
+      "No shared step",
+      "judgement"
+    ],
+    [
+      "multiply",
+      "primes",
+      2,
+      "Factors and multiples; a prime has only two factors",
+      "judgement"
+    ],
+    [
+      "multiply",
+      "rowboat",
+      0,
+      "No shared step",
+      "judgement"
+    ],
+    [
+      "multiply",
+      "fractions",
+      2,
+      "Equal groups of parts; multiplying a fraction by a whole",
+      "judgement"
+    ],
+    [
+      "multiply",
+      "placevalue",
+      3,
+      "Multi-digit multiplication uses place value (partial products)",
+      "judgement"
+    ],
+    [
+      "multiply",
+      "shapes",
+      1,
+      "Arrays and rectangles share a picture",
+      "judgement"
+    ],
+    [
+      "multiply",
+      "measurement",
+      3,
+      "Area of a rectangle is rows times columns (CCSS grade 3 links area to multiplication)",
+      "CCSS grade 3 Geometric measurement cluster (search result); strength is judgement"
+    ],
+    [
+      "multiply",
+      "time",
+      1,
+      "Skip counting in fives on a clock",
+      "judgement"
+    ],
+    [
+      "multiply",
+      "patterns",
+      3,
+      "Times tables are patterns to skip count and spot",
+      "judgement"
+    ],
+    [
+      "multiply",
+      "data",
+      2,
+      "Equal-group pictures and bar graphs",
+      "judgement"
+    ],
+    [
+      "primes",
+      "rowboat",
+      1,
+      "Sieve and puzzle steps follow rules",
+      "judgement"
+    ],
+    [
+      "primes",
+      "fractions",
+      2,
+      "Simplifying fractions uses common factors",
+      "judgement"
+    ],
+    [
+      "primes",
+      "placevalue",
+      1,
+      "Digits and divisibility by 10",
+      "judgement"
+    ],
+    [
+      "primes",
+      "shapes",
+      0,
+      "No shared step",
+      "judgement"
+    ],
+    [
+      "primes",
+      "measurement",
+      0,
+      "No shared step",
+      "judgement"
+    ],
+    [
+      "primes",
+      "time",
+      0,
+      "No shared step",
+      "judgement"
+    ],
+    [
+      "primes",
+      "patterns",
+      2,
+      "The sieve shows patterns on a grid",
+      "judgement"
+    ],
+    [
+      "primes",
+      "data",
+      0,
+      "No shared step",
+      "judgement"
+    ],
+    [
+      "rowboat",
+      "fractions",
+      0,
+      "No shared step",
+      "judgement"
+    ],
+    [
+      "rowboat",
+      "placevalue",
+      0,
+      "No shared step",
+      "judgement"
+    ],
+    [
+      "rowboat",
+      "shapes",
+      0,
+      "No shared step",
+      "judgement"
+    ],
+    [
+      "rowboat",
+      "measurement",
+      0,
+      "No shared step",
+      "judgement"
+    ],
+    [
+      "rowboat",
+      "time",
+      0,
+      "No shared step",
+      "judgement"
+    ],
+    [
+      "rowboat",
+      "patterns",
+      1,
+      "Sequences of moves to plan",
+      "judgement"
+    ],
+    [
+      "rowboat",
+      "data",
+      1,
+      "A table of states to organise",
+      "judgement"
+    ],
+    [
+      "fractions",
+      "placevalue",
+      2,
+      "Tenths and hundredths extend place value",
+      "judgement"
+    ],
+    [
+      "fractions",
+      "shapes",
+      3,
+      "Equal parts of shapes are the first fraction picture",
+      "judgement"
+    ],
+    [
+      "fractions",
+      "measurement",
+      3,
+      "Fractions on a ruler and number line of lengths",
+      "judgement"
+    ],
+    [
+      "fractions",
+      "time",
+      2,
+      "Half past and quarter past are fractions of an hour",
+      "judgement"
+    ],
+    [
+      "fractions",
+      "patterns",
+      1,
+      "Equivalent fractions follow a pattern",
+      "judgement"
+    ],
+    [
+      "fractions",
+      "data",
+      1,
+      "Fractions of a whole in a graph",
+      "judgement"
+    ],
+    [
+      "placevalue",
+      "shapes",
+      0,
+      "No shared step",
+      "judgement"
+    ],
+    [
+      "placevalue",
+      "measurement",
+      1,
+      "Centimetres and millimetres are base-ten units",
+      "judgement"
+    ],
+    [
+      "placevalue",
+      "time",
+      1,
+      "Clock time is base 60, not base 10",
+      "judgement"
+    ],
+    [
+      "placevalue",
+      "patterns",
+      2,
+      "Patterns on a hundreds chart",
+      "judgement"
+    ],
+    [
+      "placevalue",
+      "data",
+      1,
+      "Reading big numbers from a graph",
+      "judgement"
+    ],
+    [
+      "shapes",
+      "measurement",
+      3,
+      "Perimeter and area of shapes (CCSS grade 3 area cluster)",
+      "CCSS grade 3 Geometric measurement cluster (search result); strength is judgement"
+    ],
+    [
+      "shapes",
+      "time",
+      1,
+      "Angles on a clock face",
+      "judgement"
+    ],
+    [
+      "shapes",
+      "patterns",
+      1,
+      "Tiling patterns",
+      "judgement"
+    ],
+    [
+      "shapes",
+      "data",
+      0,
+      "No shared step",
+      "judgement"
+    ],
+    [
+      "measurement",
+      "time",
+      3,
+      "Time is measured in intervals (CCSS grade 3 Measurement and Data cluster)",
+      "CCSS grade 3 Measurement and Data (search result); strength is judgement"
+    ],
+    [
+      "measurement",
+      "patterns",
+      1,
+      "Measuring steps in a pattern",
+      "judgement"
+    ],
+    [
+      "measurement",
+      "data",
+      2,
+      "Measuring and graphing lengths",
+      "judgement"
+    ],
+    [
+      "time",
+      "patterns",
+      1,
+      "Timetables and sequences of times",
+      "judgement"
+    ],
+    [
+      "time",
+      "data",
+      2,
+      "Timetables and bar charts of times",
+      "judgement"
+    ],
+    [
+      "patterns",
+      "data",
+      2,
+      "Patterns in tables of data",
+      "judgement"
+    ],
+    [
+      "roman",
+      "counting",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "roman",
+      "addition",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "roman",
+      "subtraction",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "roman",
+      "division",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "roman",
+      "factors",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "roman",
+      "negative",
+      0,
+      "judgement",
+      "judgement"
+    ],
+    [
+      "roman",
+      "percentages",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "roman",
+      "symmetry",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "roman",
+      "coordinates",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "roman",
+      "area",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "roman",
+      "volume",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "roman",
+      "probability",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "coins",
+      "counting",
+      2,
+      "Counting money is counting in fives and tens",
+      "judgement"
+    ],
+    [
+      "coins",
+      "addition",
+      2,
+      "Adding coin values to a total",
+      "judgement"
+    ],
+    [
+      "coins",
+      "subtraction",
+      2,
+      "Making change is subtraction",
+      "judgement"
+    ],
+    [
+      "coins",
+      "division",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "coins",
+      "factors",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "coins",
+      "negative",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "coins",
+      "percentages",
+      2,
+      "Finding a percentage of an amount of money",
+      "judgement"
+    ],
+    [
+      "coins",
+      "symmetry",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "coins",
+      "coordinates",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "coins",
+      "area",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "coins",
+      "volume",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "coins",
+      "probability",
+      1,
+      "Flipping coins is a chance game",
+      "judgement"
+    ],
+    [
+      "exponents",
+      "counting",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "exponents",
+      "addition",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "exponents",
+      "subtraction",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "exponents",
+      "division",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "exponents",
+      "factors",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "exponents",
+      "negative",
+      1,
+      "Negative powers come after positive ones",
+      "judgement"
+    ],
+    [
+      "exponents",
+      "percentages",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "exponents",
+      "symmetry",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "exponents",
+      "coordinates",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "exponents",
+      "area",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "exponents",
+      "volume",
+      2,
+      "Cubes are powers of three",
+      "judgement"
+    ],
+    [
+      "exponents",
+      "probability",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "multiply",
+      "counting",
+      2,
+      "Skip counting in equal groups is repeated addition",
+      "judgement"
+    ],
+    [
+      "multiply",
+      "addition",
+      2,
+      "Multiplication is repeated addition",
+      "judgement"
+    ],
+    [
+      "multiply",
+      "subtraction",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "multiply",
+      "division",
+      3,
+      "Division is the inverse of multiplication",
+      "judgement"
+    ],
+    [
+      "multiply",
+      "factors",
+      3,
+      "Factors are the numbers that multiply to make a number",
+      "judgement"
+    ],
+    [
+      "multiply",
+      "negative",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "multiply",
+      "percentages",
+      2,
+      "Percent of a quantity is a multiplication",
+      "judgement"
+    ],
+    [
+      "multiply",
+      "symmetry",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "multiply",
+      "coordinates",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "multiply",
+      "area",
+      3,
+      "Area of a rectangle is rows times columns",
+      "judgement"
+    ],
+    [
+      "multiply",
+      "volume",
+      2,
+      "Volume is layers of rows times columns",
+      "judgement"
+    ],
+    [
+      "multiply",
+      "probability",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "primes",
+      "counting",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "primes",
+      "addition",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "primes",
+      "subtraction",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "primes",
+      "division",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "primes",
+      "factors",
+      3,
+      "A prime has exactly two factors",
+      "judgement"
+    ],
+    [
+      "primes",
+      "negative",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "primes",
+      "percentages",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "primes",
+      "symmetry",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "primes",
+      "coordinates",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "primes",
+      "area",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "primes",
+      "volume",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "primes",
+      "probability",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "rowboat",
+      "counting",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "rowboat",
+      "addition",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "rowboat",
+      "subtraction",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "rowboat",
+      "division",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "rowboat",
+      "factors",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "rowboat",
+      "negative",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "rowboat",
+      "percentages",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "rowboat",
+      "symmetry",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "rowboat",
+      "coordinates",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "rowboat",
+      "area",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "rowboat",
+      "volume",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "rowboat",
+      "probability",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "fractions",
+      "counting",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "fractions",
+      "addition",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "fractions",
+      "subtraction",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "fractions",
+      "division",
+      3,
+      "A division can be written as a fraction",
+      "judgement"
+    ],
+    [
+      "fractions",
+      "factors",
+      2,
+      "Simplifying fractions uses common factors",
+      "judgement"
+    ],
+    [
+      "fractions",
+      "negative",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "fractions",
+      "percentages",
+      3,
+      "A percentage is a fraction out of a hundred",
+      "judgement"
+    ],
+    [
+      "fractions",
+      "symmetry",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "fractions",
+      "coordinates",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "fractions",
+      "area",
+      1,
+      "Parts of a rectangle as fractions of its area",
+      "judgement"
+    ],
+    [
+      "fractions",
+      "volume",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "fractions",
+      "probability",
+      2,
+      "A chance is a fraction of all outcomes",
+      "judgement"
+    ],
+    [
+      "placevalue",
+      "counting",
+      2,
+      "Counting in tens builds place value",
+      "judgement"
+    ],
+    [
+      "placevalue",
+      "addition",
+      3,
+      "Column addition uses tens and ones",
+      "judgement"
+    ],
+    [
+      "placevalue",
+      "subtraction",
+      2,
+      "Subtracting with borrowing uses place value",
+      "judgement"
+    ],
+    [
+      "placevalue",
+      "division",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "placevalue",
+      "factors",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "placevalue",
+      "negative",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "placevalue",
+      "percentages",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "placevalue",
+      "symmetry",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "placevalue",
+      "coordinates",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "placevalue",
+      "area",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "placevalue",
+      "volume",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "placevalue",
+      "probability",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "shapes",
+      "counting",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "shapes",
+      "addition",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "shapes",
+      "subtraction",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "shapes",
+      "division",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "shapes",
+      "factors",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "shapes",
+      "negative",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "shapes",
+      "percentages",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "shapes",
+      "symmetry",
+      3,
+      "Mirror lines are a property of shapes",
+      "judgement"
+    ],
+    [
+      "shapes",
+      "coordinates",
+      1,
+      "Plotting the corners of a shape",
+      "judgement"
+    ],
+    [
+      "shapes",
+      "area",
+      3,
+      "Area and perimeter belong to shapes",
+      "judgement"
+    ],
+    [
+      "shapes",
+      "volume",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "shapes",
+      "probability",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "measurement",
+      "counting",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "measurement",
+      "addition",
+      1,
+      "Adding lengths end to end",
+      "judgement"
+    ],
+    [
+      "measurement",
+      "subtraction",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "measurement",
+      "division",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "measurement",
+      "factors",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "measurement",
+      "negative",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "measurement",
+      "percentages",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "measurement",
+      "symmetry",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "measurement",
+      "coordinates",
+      1,
+      "Distances across a grid",
+      "judgement"
+    ],
+    [
+      "measurement",
+      "area",
+      3,
+      "Area is a measure with square units",
+      "judgement"
+    ],
+    [
+      "measurement",
+      "volume",
+      3,
+      "Volume is a measure with cubic units",
+      "judgement"
+    ],
+    [
+      "measurement",
+      "probability",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "time",
+      "counting",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "time",
+      "addition",
+      1,
+      "Adding minutes to a time",
+      "judgement"
+    ],
+    [
+      "time",
+      "subtraction",
+      1,
+      "Finding how long between two times",
+      "judgement"
+    ],
+    [
+      "time",
+      "division",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "time",
+      "factors",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "time",
+      "negative",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "time",
+      "percentages",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "time",
+      "symmetry",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "time",
+      "coordinates",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "time",
+      "area",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "time",
+      "volume",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "time",
+      "probability",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "patterns",
+      "counting",
+      2,
+      "Skip counting is a pattern to hear and see",
+      "judgement"
+    ],
+    [
+      "patterns",
+      "addition",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "patterns",
+      "subtraction",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "patterns",
+      "division",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "patterns",
+      "factors",
+      1,
+      "Multiples form a pattern in a table",
+      "judgement"
+    ],
+    [
+      "patterns",
+      "negative",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "patterns",
+      "percentages",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "patterns",
+      "symmetry",
+      2,
+      "Mirror patterns repeat",
+      "judgement"
+    ],
+    [
+      "patterns",
+      "coordinates",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "patterns",
+      "area",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "patterns",
+      "volume",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "patterns",
+      "probability",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "data",
+      "counting",
+      1,
+      "Tallies count things into a graph",
+      "judgement"
+    ],
+    [
+      "data",
+      "addition",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "data",
+      "subtraction",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "data",
+      "division",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "data",
+      "factors",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "data",
+      "negative",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "data",
+      "percentages",
+      2,
+      "Percentages read from a graph",
+      "judgement"
+    ],
+    [
+      "data",
+      "symmetry",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "data",
+      "coordinates",
+      1,
+      "Points on a graph",
+      "judgement"
+    ],
+    [
+      "data",
+      "area",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "data",
+      "volume",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "data",
+      "probability",
+      3,
+      "Chance is read from data collected over trials",
+      "judgement"
+    ],
+    [
+      "counting",
+      "addition",
+      3,
+      "Counting on is the first way to add",
+      "judgement"
+    ],
+    [
+      "counting",
+      "subtraction",
+      2,
+      "Counting back is the first way to subtract",
+      "judgement"
+    ],
+    [
+      "counting",
+      "division",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "counting",
+      "factors",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "counting",
+      "negative",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "counting",
+      "percentages",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "counting",
+      "symmetry",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "counting",
+      "coordinates",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "counting",
+      "area",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "counting",
+      "volume",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "counting",
+      "probability",
+      1,
+      "Counting the outcomes of a chance game",
+      "judgement"
+    ],
+    [
+      "addition",
+      "subtraction",
+      3,
+      "The two are inverses; the same number line",
+      "judgement"
+    ],
+    [
+      "addition",
+      "division",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "addition",
+      "factors",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "addition",
+      "negative",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "addition",
+      "percentages",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "addition",
+      "symmetry",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "addition",
+      "coordinates",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "addition",
+      "area",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "addition",
+      "volume",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "addition",
+      "probability",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "subtraction",
+      "division",
+      1,
+      "Both take a number apart, in different ways",
+      "judgement"
+    ],
+    [
+      "subtraction",
+      "factors",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "subtraction",
+      "negative",
+      2,
+      "Taking away more than you have gives a negative number",
+      "judgement"
+    ],
+    [
+      "subtraction",
+      "percentages",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "subtraction",
+      "symmetry",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "subtraction",
+      "coordinates",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "subtraction",
+      "area",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "subtraction",
+      "volume",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "subtraction",
+      "probability",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "division",
+      "factors",
+      2,
+      "Division finds the factors of a number",
+      "judgement"
+    ],
+    [
+      "division",
+      "negative",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "division",
+      "percentages",
+      1,
+      "Sharing a quantity into parts",
+      "judgement"
+    ],
+    [
+      "division",
+      "symmetry",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "division",
+      "coordinates",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "division",
+      "area",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "division",
+      "volume",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "division",
+      "probability",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "factors",
+      "negative",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "factors",
+      "percentages",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "factors",
+      "symmetry",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "factors",
+      "coordinates",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "factors",
+      "area",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "factors",
+      "volume",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "factors",
+      "probability",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "negative",
+      "percentages",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "negative",
+      "symmetry",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "negative",
+      "coordinates",
+      2,
+      "Negative coordinates lie below and left of zero",
+      "judgement"
+    ],
+    [
+      "negative",
+      "area",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "negative",
+      "volume",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "negative",
+      "probability",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "percentages",
+      "symmetry",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "percentages",
+      "coordinates",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "percentages",
+      "area",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "percentages",
+      "volume",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "percentages",
+      "probability",
+      2,
+      "Chances written as percentages",
+      "judgement"
+    ],
+    [
+      "symmetry",
+      "coordinates",
+      1,
+      "Reflecting a point across an axis",
+      "judgement"
+    ],
+    [
+      "symmetry",
+      "area",
+      1,
+      "Halves of a shape have equal area when symmetric",
+      "judgement"
+    ],
+    [
+      "symmetry",
+      "volume",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "symmetry",
+      "probability",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "coordinates",
+      "area",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "coordinates",
+      "volume",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "coordinates",
+      "probability",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "area",
+      "volume",
+      3,
+      "Volume is area extended to three dimensions",
+      "judgement"
+    ],
+    [
+      "area",
+      "probability",
+      0,
+      "no close shared step",
+      "judgement"
+    ],
+    [
+      "volume",
+      "probability",
+      0,
+      "no close shared step",
+      "judgement"
+    ]
+  ]
+}
