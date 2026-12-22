@@ -25,3 +25,5 @@ Project rules:
 - Room size means "how much is kept", never "how well known". Keep that sentence on the room card.
 - Nothing is lost by a structural change: empty-only removal for rooms and worlds, undo for everything else.
 - The card, drawer and form keep a slightly see-through background (see the comment in `css/style.css`).
+
+Added 2026-12-21: Build has an Import connections panel (`js/mindmap.js` parses text; `model.js` `importMap` writes it). Version log: `js/versionlog.js`. Previous site: `Archive/V1/`. Research: `research/`. Convo: `convo/convo v0.6.md`.

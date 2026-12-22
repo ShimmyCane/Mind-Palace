@@ -298,6 +298,41 @@
       d.relationships.push(r); return r;
     });
   }
+  /* Import a parsed mind map (js/mindmap.js) into one room, as one undo step. Titles become memories
+     with the concept type; links become connections. Nothing existing is changed. */
+  function importMap(placeId, graph) {
+    return commit('import mind map', function (d) {
+      if (!graph || !graph.nodes.length) return null;
+      if (placeId === 'new') {
+        // A new world with one room, made inside this same step so one undo takes it all back.
+        var k = d.worlds.length, pos = [0, 0, 0];
+        if (k) { var a = (k - 1) * Math.PI / 3, r = 58 + 58 * Math.floor((k - 1) / 6); pos = [Math.round(Math.cos(a) * r), [3, -2, 5, 1, -3, 4][(k - 1) % 6], Math.round(Math.sin(a) * r)]; }
+        var w = { id: uid('world'), name: 'Imported map', style: WORLD_STYLES[k % WORLD_STYLES.length], transform: { position: pos }, created_at: now() };
+        d.worlds.push(w);
+        var rp = { id: uid('place'), name: 'Mind map room', type: 'room', parent_id: w.id,
+          transform: { position: [pos[0], pos[1], pos[2] + 14], rotation: [0, 0, 0], scale: [1, 1, 1] },
+          style: ROOM_STYLES[d.places.length % ROOM_STYLES.length], created_at: now() };
+        d.places.push(rp); placeId = rp.id;
+      }
+      if (!place(placeId)) return null;
+      var made = {}, out = { nodes: [], relationships: 0, placeId: placeId };
+      graph.nodes.forEach(function (item) {
+        var a = { id: uid('asset'), type: 'object', representation: 'procedural', kind: 'star', glyph: '', color: '', description: '' };
+        d.assets.push(a);
+        var n = { id: uid('node'), type: 'concept', title: item.title, description: '', tags: [], question: '', answer: '',
+          parent_id: null, place_id: placeId, asset_id: a.id, transform: { position: null }, created_at: now(), updated_at: now() };
+        n.transform.position = freeSlot(placeId, n.id);
+        d.nodes.push(n); made[item.key] = n.id; out.nodes.push(n.id);
+      });
+      graph.links.forEach(function (l) {
+        var a = made[l.from], b = made[l.to];
+        if (!a || !b || a === b) return;
+        d.relationships.push({ id: uid('rel'), source: a, target: b, type: l.type || 'related_to', strength: 0.6 });
+        out.relationships++;
+      });
+      return out;
+    });
+  }
   function disconnect(relId) { commit('disconnect', function (d) { d.relationships = d.relationships.filter(function (r) { return r.id !== relId; }); }); }
   function moveNode(id, placeId, local) {
     return commit('move memory', function () {
@@ -400,7 +435,7 @@
     tierFor: tierFor, relLabel: relLabel, roomLevel: roomLevel, freeSlot: freeSlot,
     addWorld: addWorld, addRoom: addRoom, addNode: addNode, updateNode: updateNode, removeNode: removeNode,
     updateRoom: updateRoom, removeRoom: removeRoom, updateWorld: updateWorld, removeWorld: removeWorld,
-    connect: connect, disconnect: disconnect, moveNode: moveNode, moveRoom: moveRoom, moveWorld: moveWorld,
+    connect: connect, disconnect: disconnect, importMap: importMap, moveNode: moveNode, moveRoom: moveRoom, moveWorld: moveWorld,
     search: search, recallState: recallState, record: record, practiceList: practiceList
   };
 })();

@@ -1,0 +1,28 @@
+/* Version log: newest first. Shown in the ⚙️ drawer on both pages. Edit this list when the version changes. */
+(function () {
+  'use strict';
+  var MP = window.MP = window.MP || {};
+  MP.VERSION_LOG = [
+    { version: '0.4.0', date: '2026-12-21', changes: [
+      'Import connections (Build): a mind map written as text (an outline, or A -> B lines) goes into a new world or an existing room, as one undo step.',
+      'Version log in the settings drawer.',
+      'The earlier site is kept in Archive/V1.'] },
+    { version: '0.3.1', date: '2026-11-18', changes: [
+      'Fog radius doubled. Lantern glow in little-me\'s hand. Fireflies circling each island.'] },
+    { version: '0.3.0', date: '2026-11-17', changes: [
+      'The splat view is the default page (index.html); the Build page is build.html.',
+      'Fog of war: beyond little-me\'s sight the palace fades to black (setting: on/off and how far).',
+      'More life: trees (round, pine, blossom), a windmill, three birds, a balloon, a walker and a gear, the moving ones on loops.'] }
+  ];
+  function render() {
+    var box = document.getElementById('versionLog'); if (!box) return;
+    box.textContent = '';
+    MP.VERSION_LOG.forEach(function (entry) {
+      var h = document.createElement('h4'); h.textContent = 'Version ' + entry.version + ' · ' + entry.date;
+      var ul = document.createElement('ul');
+      entry.changes.forEach(function (c) { var li = document.createElement('li'); li.textContent = c; ul.appendChild(li); });
+      box.appendChild(h); box.appendChild(ul);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render); else render();
+})();

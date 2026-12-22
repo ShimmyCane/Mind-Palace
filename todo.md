@@ -1,5 +1,10 @@
 # Mind Palace — to do
 
+## Done in 0.4.0 (2026-12-21)
+- [x] Import connections (Build): a mind map as text, into a new world or a room, one undo step. Research: `research/01-import-connections.md`.
+- [x] Version log in the ⚙️ drawer. Previous site in `Archive/V1/`.
+- [ ] Test the import on a real mind-map export (waiting on Jimmy, convo v0.6 q.1).
+
 ## Done in 0.3.0 (2026-11-17)
 - [x] The splat view is the default page (`index.html`); the Build page is `build.html`.
 - [x] Fog of war: beyond little-me's sight the palace fades to black (setting: on/off and how far).

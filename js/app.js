@@ -586,6 +586,32 @@
     $('addNode').addEventListener('click', function () { nodeForm(null); });
     $('addRoom').addEventListener('click', function () { roomForm(null); });
     $('addWorld').addEventListener('click', function () { worldForm(null); });
+    // Import connections: a mind map as text, into a new world or an existing room, as one undo step.
+    const importTargets = () => {
+      const sel = $('importTarget'), keep = sel.value;
+      sel.textContent = '';
+      const add = (v, t) => { const o = document.createElement('option'); o.value = v; o.textContent = t; sel.appendChild(o); };
+      add('new', 'A new world, with a room called Mind map');
+      M.data.places.forEach((p) => { const w = M.world(p.parent_id); add(p.id, (w ? w.name : 'World') + ' · ' + p.name); });
+      if (keep && [...sel.options].some((o) => o.value === keep)) sel.value = keep;
+    };
+    const importRun = (apply) => {
+      const msg = $('importMsg'), g = MP.MindMap.parse($('importText').value);
+      if (!g.nodes.length) { msg.textContent = g.warnings[0] || 'Nothing to import yet.'; return; }
+      const extra = g.warnings.length ? ' ' + g.warnings.join(' ') : '';
+      if (!apply) { msg.textContent = g.nodes.length + ' titles and ' + g.links.length + ' connections found.' + extra; return; }
+      const out = M.importMap($('importTarget').value, g);
+      if (!out) { msg.textContent = 'That room is no longer there. Choose another.'; importTargets(); return; }
+      const placeId = out.placeId;
+      importTargets(); $('importTarget').value = placeId;
+      msg.textContent = out.nodes.length + ' memories and ' + out.relationships + ' connections added to ' + M.place(placeId).name + '.' + extra;
+      view(() => V.frame('room', placeId));
+      toast('Imported ' + out.nodes.length + ' memories.');
+    };
+    $('importCheck').addEventListener('click', () => importRun(false));
+    $('importGo').addEventListener('click', () => importRun(true));
+    importTargets();
+    M.onChange(importTargets);
     $('bar').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b && !b.disabled) barAction(b.dataset.act, b); });
 
     // One listener for everything made from templates (results, outline, card).
