@@ -117,13 +117,14 @@ create policy mp_recall_add on public.mp_recall for insert to authenticated with
 drop policy if exists mp_palace_copies_read on public.mp_palace_copies;
 create policy mp_palace_copies_read on public.mp_palace_copies for select to authenticated using (true);
 
+-- access is 'owner' (this app owns the object) or 'reads'; the registry allows no other word.
 insert into public.app_table_registry (app, object_name, object_type, access, repo, description)
 select v.app, v.object_name, v.object_type, v.access, v.repo, v.description
 from (values
-  ('Mind Palace', 'mp_palace', 'table', 'authenticated: select, insert, update', 'Mind-Palace', 'One memory palace per family member, with a version counter'),
-  ('Mind Palace', 'mp_recall', 'table', 'authenticated: select, insert', 'Mind-Palace', 'Practice answers in a palace, kept per person'),
-  ('Mind Palace', 'mp_palace_copies', 'table', 'authenticated: select', 'Mind-Palace', 'The last 20 earlier versions of each palace'),
-  ('Mind Palace', 'mp_palace_guard', 'function', 'trigger only', 'Mind-Palace', 'Rejects a save from a stale version and keeps the earlier one')
+  ('mind-palace', 'mp_palace', 'table', 'owner', 'Mind-Palace', 'One memory palace per family member, with a version counter'),
+  ('mind-palace', 'mp_recall', 'table', 'owner', 'Mind-Palace', 'Practice answers in a palace, kept per person'),
+  ('mind-palace', 'mp_palace_copies', 'table', 'owner', 'Mind-Palace', 'The last 20 earlier versions of each palace'),
+  ('mind-palace', 'mp_palace_guard', 'function', 'owner', 'Mind-Palace', 'Rejects a save from a stale version and keeps the earlier one')
 ) as v(app, object_name, object_type, access, repo, description)
 where not exists (select 1 from public.app_table_registry r where r.app = v.app and r.object_name = v.object_name);
 
