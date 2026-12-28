@@ -35,7 +35,7 @@
     view(function () { V.setScene(desc); });
     pushFlags(); renderOutline(); renderCard(); renderPracticeInfo(); renderBar(); renderAbout();
     if ($('q').value.trim()) runSearch(false);
-    $('pill').textContent = MP.store.ok ? '💾 this device' : '⚠️ not saving';
+    MP.Account.paint();
   }
   function pushFlags(extra) {
     var f = { selected: sel && sel.kind === 'node' ? sel.id : null, hideNames: !!(practice && practice.hide) };
@@ -64,6 +64,7 @@
     MP.sound('go');
     V.travel(route, function () {
       MP.sound('arrive'); pushFlags({ route: null, beacons: [id], main: id });
+      if (kind === 'world') V.lookAtBuilding(id);
       if (after) after();
     }, kind === 'node' ? id : null);
   }
@@ -136,6 +137,7 @@
       var n = M.node(sel.id), a = M.asset(n.asset_id), p = M.place(n.place_id), w = p && M.world(p.parent_id), topic = parentName(n);
       var what = M.recallState(n.id, 'what'), where = M.recallState(n.id, 'where');
       html = '<div class="cardHead"><span class="big">' + kindEmoji(a) + '</span><h2>' + esc(n.title) + '</h2><button class="iconBtn" type="button" data-act="close" aria-label="Close">✖</button></div>' +
+        MP.Mansion.cardHTML(n) +
         (n.description ? '<p>' + esc(n.description) + '</p>' : '') +
         (n.tags.length ? '<div class="tags">' + n.tags.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
         '<p class="meta">🚪 Lives in <b>' + esc(p ? p.name : '?') + '</b>' + (w ? ', ' + esc(w.name) : '') + '<br>🗂️ Belongs to <b>' + esc(topic || 'no topic yet') + '</b></p>' +
@@ -493,9 +495,9 @@
       var ok = MP.store.set('mindpalace.check', { at: Date.now() }) && MP.store.get('mindpalace.check', null), size = 0;
       try { size = Math.round(JSON.stringify(M.data).length / 1024); } catch (e) {}
       var saved = MP.palaces.load();
-      $('dbLine').textContent = ok && saved ? '✅ Saving works on this device. The palace is ' + size + ' KB, with ' + (saved.nodes || []).length + ' memories saved. Nothing is sent anywhere.'
+      $('dbLine').textContent = ok && saved ? '✅ Saving works on this device. The palace is ' + size + ' KB, with ' + (saved.nodes || []).length + ' memories saved. A second copy goes to the family database only if you sign in.'
         : '❌ This browser is not keeping data (private mode, or storage is blocked). Use “Save a copy” to keep your palace.';
-      $('pill').textContent = ok ? '💾 this device' : '⚠️ not saving';
+      MP.Account.paint();
     });
     MP.onError = renderErrors;
     window.addEventListener('error', function (e) { MP.logError(e.message + (e.filename ? ' (' + e.filename.split('/').pop() + ':' + e.lineno + ')' : '')); });
@@ -521,7 +523,7 @@
       reader.readAsText(file);
     });
     $('sampleBtn').addEventListener('click', function () { openData(MP.sample(), 'The sample palace is back. Undo returns to yours.'); });
-    $('emptyBtn').addEventListener('click', function () { openData(M.empty(), 'An empty palace. Open Build to add a world. Undo returns to yours.'); });
+    $('emptyBtn').addEventListener('click', function () { openData(M.empty(), 'An empty palace. Open Build to add a world. Undo returns to yours.'); MP.Offer.close(); });
   }
   /* Whose palace: each person has their own, kept apart on this device. */
   function renderPalaces() {
@@ -530,19 +532,21 @@
     document.title = cur.name + ' · Mind Palace';
   }
   function switchPalace(msg) {
+    MP.Account.open(); toast(msg, 3600);
+  }
+  /* A palace has just been put on screen (start, switch, sync or a visit). */
+  function opened() {
     if (practice) endPractice(true);
-    sel = null; results = []; $('q').value = '';
-    var saved = MP.palaces.load();
-    M.load(saved && saved.worlds ? saved : M.empty()).forEach(function (p) { MP.logError('repair: ' + p); });
-    renderPalaces(); homeAvatar(); view(function () { V.frame('all'); }); toast(msg, 3600);
+    sel = null; results = []; $('q').value = ''; closeSheet(); setMode('walk', false); setMode('move', false);
+    rebuild(); renderPalaces(); homeAvatar(); view(function () { V.frame('all'); });
   }
   function initPalaces() {
     renderPalaces();
     $('palacePick').addEventListener('change', function (e) { MP.palaces.choose(e.target.value); switchPalace('This is ' + MP.palaces.current().name + '.'); });
     $('palaceNew').addEventListener('click', function () {
       openSheet('New palace', '<label>Whose palace is it? <small>a first name is enough</small><input type="text" name="name" maxlength="30" required></label>' +
-        '<p class="how">It starts empty. Open Build to add the first world. The other palaces stay as they are.</p>', 'Make it', function (f) {
-        MP.palaces.add(f.name); switchPalace('A new, empty palace: ' + f.name + '. Open Build to add a world.');
+        '<p class="how">It starts with the Math Mansion and nothing else. Open Build to add your own worlds. The other palaces stay as they are.</p>', 'Make it', function (f) {
+        MP.palaces.add(f.name); switchPalace('A new palace: ' + f.name + '. Open Build to add a world.');
       });
     });
     $('palaceRename').addEventListener('click', function () {
@@ -557,7 +561,7 @@
     var problems = M.load(data, true);
     problems.forEach(function (p) { MP.logError('repair: ' + p); });
     toast(msg + (problems.length ? ' ' + problems.length + ' thing(s) were repaired (see Show errors).' : ''), 4200);
-    homeAvatar(); view(function () { V.frame('all'); });
+    homeAvatar(); view(function () { V.frame('all'); }); MP.Offer.check(true);
   }
   function homeAvatar() {
     var w = desc && desc.worlds[0]; if (w) view(function () { V.placeAvatar([w.pos[0], w.pos[1], w.pos[2] + 4.5]); });
@@ -572,11 +576,9 @@
     V.on('spinEnd', function () { $('bar').querySelector('[data-act=spin]').setAttribute('aria-pressed', 'false'); });
     M.onChange(function (why) { rebuild(); if (why !== 'load' && why !== 'undo' && why !== 'recall') MP.sound('build'); });
 
+    MP.page = { toast: toast, show: function (id) { if (!wide()) setSide(false); goTo(id); }, opened: opened };
     initPalaces();
-    var saved = MP.palaces.load();
-    var problems = M.load(saved && saved.worlds ? saved : MP.sample());
-    problems.forEach(function (p) { MP.logError('repair: ' + p); });
-    homeAvatar(); view(function () { V.frame('all'); });
+    MP.Account.init(); MP.Account.open(); MP.Account.start();
 
     $('searchForm').addEventListener('submit', function (e) { e.preventDefault(); $('q').blur(); runSearch(true); });
     $('q').addEventListener('input', function () { runSearch(false); });
@@ -586,6 +588,9 @@
     $('addNode').addEventListener('click', function () { nodeForm(null); });
     $('addRoom').addEventListener('click', function () { roomForm(null); });
     $('addWorld').addEventListener('click', function () { worldForm(null); });
+    function mansionButton() { $('addMansion').hidden = MP.Mansion.has(M.data); }
+    $('addMansion').addEventListener('click', function () { var w = M.addMansion(); if (w) { MP.Offer.close(); select('world', w.id, true); view(function () { V.frame('world', w.id); }); toast('The Math Mansion is here. Undo takes it away.'); } });
+    M.onChange(mansionButton); mansionButton();
     // Import connections: a mind map as text, into a new world or an existing room, as one undo step.
     const importTargets = () => {
       const sel = $('importTarget'), keep = sel.value;
@@ -620,7 +625,7 @@
       if (b.dataset.go) { if (!wide()) setSide(false); goTo(b.dataset.go); }
       else if (b.dataset.pick) { var parts = b.dataset.pick.split(':'); if (practice) endPractice(true); select(parts[0], parts[1]); view(function () { V.frame(parts[0], parts[1]); }); if (!wide()) setSide(false); }
       else if (b.dataset.unlink) M.disconnect(b.dataset.unlink);
-      else if (b.dataset.pr) practiceAction(b.dataset.pr);
+      else if (b.dataset.pr && !M.visiting) practiceAction(b.dataset.pr);
       else if (b.dataset.act === 'cancel') closeSheet();
       else if (b.closest('#card')) cardAction(b.dataset.act);
     });

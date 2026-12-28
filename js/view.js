@@ -75,10 +75,13 @@
     mesh(g, new T.CylinderGeometry(w.plaza, w.plaza, 0.16, 36), '#fff6e0', 0, 0, 0, { cast: false, receive: true });
     // The landmark in the middle of the plaza. In Move, drag it to move the whole world.
     var h = new T.Group(); h.userData = { kind: 'worldHandle', id: w.id }; g.add(h);
-    mesh(h, new T.CylinderGeometry(0.75, 0.9, 0.4, 24), st.side, 0, 0.28, 0);
-    mesh(h, new T.CylinderGeometry(0.22, 0.28, 2.6, 16), '#fff6e0', 0, 1.7, 0);
-    mesh(h, new T.SphereGeometry(0.55, 20, 14), mat(st.bush, true), 0, 3.3, 0);
-    var sign = label(w.name, 2.4, { onTop: true, bg: '#ffe9a8', ref: 41, lo: 0.1, hi: 3.5 }); sign.position.set(0, 6, 0); g.add(sign);
+    if (w.landmark) buildLandmark(h, w);
+    else {
+      mesh(h, new T.CylinderGeometry(0.75, 0.9, 0.4, 24), st.side, 0, 0.28, 0);
+      mesh(h, new T.CylinderGeometry(0.22, 0.28, 2.6, 16), '#fff6e0', 0, 1.7, 0);
+      mesh(h, new T.SphereGeometry(0.55, 20, 14), mat(st.bush, true), 0, 3.3, 0);
+    }
+    var sign = label(w.name, 2.4, { onTop: true, bg: '#ffe9a8', ref: 41, lo: 0.1, hi: 3.5 }); if (w.landmark) sign.position.set(w.landmark.pos[0] - w.pos[0], 11.6, w.landmark.pos[2] - w.pos[2]); else sign.position.set(0, 6, 0); g.add(sign);
     // Bushes round the rim, so each island has an edge you can read.
     var n = 9, seed = hash(w.id);
     for (var i = 0; i < n; i++) {
@@ -86,6 +89,23 @@
       var b = mesh(g, new T.SphereGeometry(s, 12, 10), st.bush, Math.cos(a) * r, s * 0.55, Math.sin(a) * r); b.scale.y = 0.8;
     }
     return g;
+  }
+
+  /* A landmark building (js/landmarks.js), behind the plaza and facing it. In Move, dragging it moves the whole world. */
+  function buildLandmark(parent, w) {
+    var g = new T.Group(), at = w.landmark.pos;
+    g.position.set(at[0] - w.pos[0], at[1] - w.pos[1], at[2] - w.pos[2]); g.rotation.y = w.landmark.yaw; parent.add(g);
+    MP.Landmarks[w.landmark.kind].parts.forEach(function (q) {
+      var geo;
+      if (q.t === 'box') geo = new T.BoxGeometry(q.size[0], q.size[1], q.size[2]);
+      else if (q.t === 'cyl') geo = new T.CylinderGeometry(q.rt, q.rb, q.h, 20);
+      else if (q.t === 'sph') geo = new T.SphereGeometry(q.r, 16, 12);
+      else {
+        var shape = new T.Shape(); q.pts.forEach(function (p, i) { shape[i ? 'lineTo' : 'moveTo'](p[0], p[1]); });
+        geo = new T.ExtrudeGeometry(shape, { depth: q.depth, bevelEnabled: false }); geo.translate(0, 0, -q.depth / 2);
+      }
+      mesh(g, geo, q.c, q.p[0], q.p[1], q.p[2]);
+    });
   }
 
   function buildRoom(r, w) {
@@ -200,7 +220,7 @@
       m.material.opacity = touches ? 1 : 0.55;
     });
     flags.beacons.forEach(function (id) {
-      var o = desc.byId[id]; if (!o) return;
+      var o = desc.byId[id]; if (!o || o.landmark) return;
       var main = id === flags.main, top = o.half ? 4 : 1.2;
       var beam = new T.Mesh(new T.CylinderGeometry(main ? 0.5 : 0.3, main ? 0.5 : 0.3, 26, 16, 1, true),
         new T.MeshBasicMaterial({ color: lin(main ? '#ffcf4a' : '#ffe9a8'), transparent: true, opacity: main ? 0.5 : 0.3, depthWrite: false, side: T.DoubleSide }));
@@ -241,6 +261,12 @@
     g.userData.parts = P; return g;
   }
 
+  /* Arrived at a world with a building: stand back and look at it. */
+  function lookAtBuilding(id) {
+    var w = desc.byId[id]; if (!w || !w.landmark) return;
+    follow = false; goal.target.set(w.landmark.pos[0], w.landmark.pos[1] + 3.5, w.landmark.pos[2]); goal.yaw = nearestTurn(w.landmark.yaw); goal.pitch = 0.3;
+    goal.dist = 26 / Math.max(0.5, Math.min(1, aspectFit()));
+  }
   function travel(points, onArrive, faceId) {
     if (!points || points.length < 2) { if (onArrive) onArrive(); return; }
     var len = MP.Layout.routeLength(points), base = SPEED[MP.settings.speed] || 8;
@@ -484,7 +510,7 @@
   }
 
   MP.View = {
-    init: init, setScene: setScene, setFlags: setFlags, frame: frame, travel: travel, stopTravel: stopTravel, pick: pick,
+    lookAtBuilding: lookAtBuilding, init: init, setScene: setScene, setFlags: setFlags, frame: frame, travel: travel, stopTravel: stopTravel, pick: pick,
     followAvatar: followAvatar, spin: spin, resize: resize,
     setInset: function (left, bottom) { if (left === inset && (bottom || 0) === insetB) return; inset = left; insetB = bottom || 0; resize(); },
     on: function (name, fn) { handlers[name] = fn; },

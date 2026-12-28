@@ -36,7 +36,7 @@
     var meShapes = MP.Scene.avatar(); meShapes.forEach(function (sh) { sh.group = 1; });   // little-me is block 1
     var world = MP.Gauss.build(scene.shapes.concat(deco.shapes), { budget: BUDGET[MP.settings.quality] || BUDGET.medium, fuzzOf: fuzzOf,
       // Memory objects get the most splats, moving things many, rooms the usual amount, the big islands fewer.
-      detailOf: function (sh) { if (sh.group > 1) return 3; return sh.pick && M.node(sh.pick) ? 5 : sh.pick && M.world(sh.pick) ? 0.3 : 1; } });
+      detailOf: function (sh) { if (sh.group > 1 || sh.landmark) return 3; return sh.pick && M.node(sh.pick) ? 5 : sh.pick && M.world(sh.pick) ? 0.3 : 1; } });
     var me = MP.Gauss.build(meShapes, { budget: 6000, density: 1600, seed: 7 });
     gauss = MP.Gauss.join(world, me);
     if (ok) S.setData(gauss);
@@ -44,6 +44,12 @@
     $('howNumbers').textContent = 'This palace is ' + gauss.n.toLocaleString() + ' blobs made from ' + scene.shapes.length + ' simple shapes.';
     $('aboutLine').textContent = 'Mind Palace ' + MP.VERSION + ' · ' + M.data.worlds.length + ' worlds, ' + M.data.places.length + ' rooms, ' + M.data.nodes.length + ' memories.';
     $('whose').textContent = MP.palaces.current().name.toUpperCase();
+  }
+  /* The palace changed (loaded, the mansion added or undone): draw it again. */
+  function changed(why) {
+    if (why === 'recall') return;
+    if (selected && !M.node(selected) && !M.place(selected) && !M.world(selected)) selected = null;
+    av.travel = null; near = null; rebuild(); renderBubble(); dirty = true;
   }
   function buildSigns() {
     var box = $('signs'); box.textContent = ''; signs = [];
@@ -78,6 +84,7 @@
       if (tr.i >= tr.pts.length) {
         av.travel = null;
         var f = desc.byId[tr.face];
+        if (f && f.landmark) { goal.yaw = nearestTurn(f.landmark.yaw); goal.pitch = 0.3; goal.dist = 27; }      // stand back and look at the building
         if (f && f.roomId) { av.heading = Math.atan2(f.pos[0] - av.pos[0], f.pos[2] - av.pos[2]); var r = desc.byId[f.roomId]; goal.yaw = nearestTurn(Math.atan2(r.side[0], r.side[1]) + 0.35); goal.pitch = 0.62; goal.dist = 9; }
         MP.sound('arrive'); if (tr.done) tr.done();
       }
@@ -110,7 +117,7 @@
     if (!near || !M.node(near)) { b.hidden = true; MP.Notes.setContext({ page: 'index.html', item: '', label: 'Whole palace (splats)' }); return; }
     var n = M.node(near), a = M.asset(n.asset_id), p = M.place(n.place_id), w = p && M.world(p.parent_id);
     var first = (n.description || '').split(/(?<=[.!?])\s/)[0] || '';
-    var html = '<h2><span>' + esc(emojiOf(a)) + '</span>' + esc(n.title) + '</h2>';
+    var html = '<h2><span>' + esc(emojiOf(a)) + '</span>' + esc(n.title) + '</h2>' + MP.Mansion.cardHTML(n);
     if (!nearOpen) html += (first ? '<p>' + esc(first) + '</p>' : '') + '<div class="rowBtns"><button class="btn sun small" type="button" data-b="more">📖 Read more</button></div>';
     else {
       var topic = n.parent_id ? (M.world(n.parent_id) ? M.world(n.parent_id).name : (M.node(n.parent_id) || {}).title) : null;
@@ -163,7 +170,8 @@
   }
   function stepCamera(dt) {
     // On a phone the pop-up covers the lower half, so look a little below little-me to lift the scene above it.
-    if (follow) goal.target = [av.pos[0], av.pos[1] + 1.15 - (near && cssW <= 760 ? goal.dist * 0.26 : 0), av.pos[2]];
+    var there = selected && desc.byId[selected], house = there && there.landmark && !av.travel && Math.hypot(there.pos[0] - av.pos[0], there.pos[2] - av.pos[2]) < 1 ? there.landmark.pos : null;
+    if (follow) goal.target = house ? [house[0], house[1] + 3.5, house[2]] : [av.pos[0], av.pos[1] + 1.15 - (near && cssW <= 760 ? goal.dist * 0.26 : 0), av.pos[2]];
     goal.dist = Math.max(follow ? 2.2 : 2.5, Math.min(700, goal.dist)); goal.pitch = Math.max(0.08, Math.min(1.5, goal.pitch));
     var k = 1 - Math.exp(-dt * 7), kt = follow ? 1 - Math.exp(-dt * 12) : k, before = cam.yaw + cam.pitch + cam.dist + cam.target[0] + cam.target[1] + cam.target[2];
     for (var i = 0; i < 3; i++) cam.target[i] += (goal.target[i] - cam.target[i]) * kt;
@@ -238,9 +246,12 @@
   /* ---------- search ---------- */
   function runSearch(go) {
     var q = $('q').value.trim(), list = $('results');
-    results = q ? M.search(q).filter(function (r) { return r.type === 'node'; }) : [];
+    results = q ? M.search(q) : [];
     list.hidden = !results.length || go;
-    list.innerHTML = results.map(function (r) { return '<li><button type="button" class="item" data-go="' + esc(r.id) + '"><b>' + esc(emojiOf(M.asset(M.node(r.id).asset_id))) + ' ' + esc(r.title) + '</b><small>' + esc(r.sub) + '</small></button></li>'; }).join('');
+    list.innerHTML = results.map(function (r) {
+      var icon = r.type === 'node' ? emojiOf(M.asset(M.node(r.id).asset_id)) : r.type === 'place' ? '🚪' : '🏝️';
+      return '<li><button type="button" class="item" data-go="' + esc(r.id) + '"><b>' + esc(icon) + ' ' + esc(r.title) + '</b><small>' + esc(r.sub) + '</small></button></li>';
+    }).join('');
     if (!go) return;
     if (!results.length) return toast(q ? 'Nothing found for “' + q + '”' : 'Type a word first.');
     toast('Going to “' + results[0].title + '”' + (results.length > 1 ? ' (1 of ' + results.length + ' found)' : ''));
@@ -260,10 +271,6 @@
     $('palacePick').innerHTML = MP.palaces.list().map(function (p) { return '<option value="' + esc(p.id) + '"' + (p.id === cur.id ? ' selected' : '') + '>' + esc(p.name) + '</option>'; }).join('');
   }
   function renderErrors() { var box = $('errorsPanel'); box.hidden = !MP.settings.showErrors; box.textContent = MP.errors.length ? MP.errors.join('\n') : 'No problems so far.'; }
-  function loadPalace() {
-    var saved = MP.palaces.load();
-    M.load(saved && saved.worlds ? saved : (MP.palaces.list().length === 1 ? MP.sample() : M.empty())).forEach(function (p) { MP.logError('repair: ' + p); });
-  }
   var fuzzTimer = 0;
   function initGear() {
     var gear = $('gear'), drawer = $('drawer');
@@ -286,7 +293,7 @@
       MP.settings.sight = +e.target.value; $('sightVal').textContent = MP.settings.sight < 25 ? 'near' : MP.settings.sight > 75 ? 'far' : 'middle'; MP.saveSettings(); dirty = true;
     });
     $('palacePick').addEventListener('change', function (e) {
-      MP.palaces.choose(e.target.value); setWander(false); near = null; renderBubble(); loadPalace(); rebuild(); home(); frameAll(); toast('This is ' + MP.palaces.current().name + '.');
+      MP.palaces.choose(e.target.value); setWander(false); MP.Account.open(); toast('This is ' + MP.palaces.current().name + '.');
     });
     $('showErrors').addEventListener('change', function (e) { MP.settings.showErrors = e.target.checked; MP.saveSettings(); renderErrors(); });
     $('plyBtn').addEventListener('click', function () {
@@ -353,7 +360,9 @@
     initGear(); MP.Notes.init();
     try { ok = S.init(canvas); } catch (e) { ok = false; MP.logError('splats could not start: ' + e.message); }
     if (!ok) toast('This browser cannot draw splats (it needs WebGL 2). The Build page still works.', 8000);
-    loadPalace(); resize(); rebuild(); home(); frameAll();
+    MP.page = { toast: toast, show: function (id) { setWander(false); goTo(id); },
+      opened: function () { setWander(false); $('q').value = ''; runSearch(false); renderSettings(); if (desc) { home(); frameAll(); } } };
+    M.onChange(changed); resize(); MP.Account.init(); MP.Account.open(); MP.Account.start();
     cam.target = goal.target.slice(); cam.dist = goal.dist;
     canvas.addEventListener('pointerdown', onDown); canvas.addEventListener('pointermove', onMove); canvas.addEventListener('pointerup', onUp); canvas.addEventListener('pointercancel', onUp);
     canvas.addEventListener('wheel', function (e) { e.preventDefault(); goal.dist *= Math.exp(e.deltaY * 0.0012); }, { passive: false });

@@ -28,6 +28,7 @@
   var HISTORY_MAX = 60;
 
   var data = null, undoStack = [], redoStack = [], listeners = [];
+  var visiting = false;      // looking at someone else's palace: nothing is changed or saved
 
   function now() { return new Date().toISOString(); }
   function uid(prefix) { return prefix + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
@@ -55,9 +56,11 @@
     }
     arr(input.worlds).forEach(function (w, i) {
       if (!w || typeof w !== 'object') return;
-      d.worlds.push({ id: fresh(w.id, 'world'), name: str(w.name, 'World ' + (i + 1)),
+      var item = { id: fresh(w.id, 'world'), name: str(w.name, 'World ' + (i + 1)),
         style: WORLD_STYLES.indexOf(w.style) >= 0 ? w.style : 'grass',
-        transform: { position: vec3(w.transform && w.transform.position, [i * 55, 0, 0]) }, created_at: str(w.created_at, now()) });
+        transform: { position: vec3(w.transform && w.transform.position, [i * 55, 0, 0]) }, created_at: str(w.created_at, now()) };
+      if (w.landmark === 'mansion') { item.landmark = 'mansion'; item.yaw = num(w.yaw, 0); }
+      d.worlds.push(item);
     });
     var worldIds = {}; d.worlds.forEach(function (w) { worldIds[w.id] = true; });
     arr(input.places).forEach(function (p, i) {
@@ -104,6 +107,7 @@
         question: str(n.question), answer: str(n.answer), parent_id: n.parent_id ? String(n.parent_id) : null,
         place_id: place, asset_id: asset, transform: { position: pos ? vec3(pos) : null },
         created_at: str(n.created_at, now()), updated_at: str(n.updated_at, now()) });
+      if (typeof n.topic === 'string' && n.topic) d.nodes[d.nodes.length - 1].topic = n.topic;
     });
     var nodeIds = {}; d.nodes.forEach(function (n) { nodeIds[n.id] = true; });
     d.nodes.forEach(function (n) { if (n.parent_id && !nodeIds[n.parent_id] && !worldIds[n.parent_id]) n.parent_id = null; });
@@ -140,14 +144,17 @@
   function tierFor(count) { var t = 0; TIERS.forEach(function (x, i) { if (count >= x.min) t = i; }); return t; }
   function relLabel(type) { var t = find(REL_TYPES, type); return t ? t.label : 'goes with'; }
 
+  /* The standing spots of a room: edge spots first, like a gallery; the middle stays open to walk through. */
+  function slotList(half) {
+    var lim = half - 1.1, step = 2, slots = [];
+    for (var x = -Math.floor(lim / step) * step; x <= lim; x += step)
+      for (var z = -Math.floor(lim / step) * step; z <= lim; z += step) slots.push([x, 0, z]);
+    return slots.sort(function (a, b) { return Math.max(Math.abs(b[0]), Math.abs(b[2])) - Math.max(Math.abs(a[0]), Math.abs(a[2])) || a[2] - b[2] || a[0] - b[0]; });
+  }
   /* A free spot inside a room, as a position relative to the room's middle. */
   function freeSlot(placeId, ignoreId) {
     var others = data.nodes.filter(function (n) { return n.place_id === placeId && n.id !== ignoreId && n.transform.position; });
-    var half = TIERS[tierFor(others.length + 1)].half, lim = half - 1.1, step = 2, slots = [];
-    for (var x = -Math.floor(lim / step) * step; x <= lim; x += step)
-      for (var z = -Math.floor(lim / step) * step; z <= lim; z += step) slots.push([x, 0, z]);
-    // Edge spots first, like a gallery; the middle stays open to walk through.
-    slots.sort(function (a, b) { return Math.max(Math.abs(b[0]), Math.abs(b[2])) - Math.max(Math.abs(a[0]), Math.abs(a[2])) || a[2] - b[2] || a[0] - b[0]; });
+    var half = TIERS[tierFor(others.length + 1)].half, lim = half - 1.1, slots = slotList(half);
     for (var i = 0; i < slots.length; i++) {
       var s = slots[i], taken = others.some(function (n) {
         var p = n.transform.position; return Math.abs(p[0] - s[0]) < 1.4 && Math.abs(p[2] - s[2]) < 1.4;
@@ -159,8 +166,9 @@
 
   /* ---------- change, undo, redo ---------- */
   function emit(why) { listeners.forEach(function (fn) { try { fn(why); } catch (e) { MP.logError && MP.logError('listener: ' + e.message); } }); }
-  function persist() { data.updated_at = now(); if (MP.store) MP.store.set(MP.palaces ? MP.palaces.key() : MP.KEYS.palace, data); }
+  function persist() { if (visiting) return; data.updated_at = now(); if (MP.store) MP.store.set(MP.palaces ? MP.palaces.key() : MP.KEYS.palace, data); }
   function commit(label, fn) {
+    if (visiting) return null;
     var before = JSON.stringify(data);
     var out = fn(data);
     if (JSON.stringify(data) === before) return out;
@@ -179,9 +187,15 @@
   }
   function load(input, keepHistory) {
     var v = validate(input);
-    if (keepHistory && data) { undoStack.push({ label: 'load', snap: JSON.stringify(data) }); redoStack = []; }
+    if (keepHistory && data && !visiting) { undoStack.push({ label: 'load', snap: JSON.stringify(data) }); redoStack = []; }
     else { undoStack = []; redoStack = []; }
-    data = v.data; persist(); emit('load');
+    data = v.data; visiting = false; persist(); emit('load');
+    return v.problems;
+  }
+  /* Show another person's palace to walk through. It is not saved, and every change is refused until load() is called again. */
+  function visit(input) {
+    var v = validate(input);
+    undoStack = []; redoStack = []; visiting = true; data = v.data; emit('load');
     return v.problems;
   }
 
@@ -194,6 +208,8 @@
       d.worlds.push(w); return w;
     });
   }
+  /* The Math Mansion (js/mansion.js), as one undo step. Returns its world, or null when the palace already has it. */
+  function addMansion() { return commit('add the Math Mansion', function (d) { return MP.Mansion ? MP.Mansion.addTo(d) : null; }); }
   function addRoom(worldId, name, style) {
     return commit('add room', function (d) {
       var w = world(worldId); if (!w) return null;
@@ -377,7 +393,7 @@
       var p = place(n.place_id), w = p && world(p.parent_id), a = asset(n.asset_id), total = 0, hit = 0, why = {};
       keep.forEach(function (t) {
         var parts = [['name', scoreText(n.title, t, 5)], ['tag', scoreText(n.tags.join(' '), t, 4)], ['words', scoreText(n.description + ' ' + n.question + ' ' + n.answer, t, 2)],
-          ['room', scoreText(p && p.name, t, 2)], ['world', scoreText(w && w.name, t, 1)], ['object', scoreText(a && a.kind, t, 1)]];
+          ['room', scoreText(p && p.name, t, 2)], ['world', scoreText(w && w.name, t, 1)], ['object', scoreText(a && a.kind, t, 1)], ['maths', scoreText(n.topic ? 'maths' : '', t, 1)]];
         var s = 0; parts.forEach(function (x) { if (x[1] > 0) { s += x[1]; why[x[0]] = 1; } });
         if (s > 0) hit++; total += s;
       });
@@ -389,7 +405,7 @@
       if (s > 0) out.push({ type: 'place', id: p.id, title: p.name, sub: 'a room in ' + (w ? w.name : '?'), score: s, why: ['room'] });
     });
     data.worlds.forEach(function (w) {
-      var s = 0; keep.forEach(function (t) { s += scoreText(w.name, t, 2.5); });
+      var s = 0; keep.forEach(function (t) { s += scoreText(w.name + (w.landmark ? ' maths' : ''), t, 2.5); });
       if (s > 0) out.push({ type: 'world', id: w.id, title: w.name, sub: 'a world', score: s, why: ['world'] });
     });
     out.sort(function (a, b) { return b.score - a.score || (a.title < b.title ? -1 : 1); });
@@ -411,9 +427,22 @@
     return { box: box, count: count, last: last, due: due, isDue: due <= t, isNew: !count };
   }
   function record(nodeId, kind, result) {
-    if (!node(nodeId)) return;
+    if (visiting || !node(nodeId)) return;
     data.recall.push({ id: uid('rec'), node_id: nodeId, kind: kind, result: result, at: now() });
     persist(); emit('recall');
+  }
+  /* Practice answers from another device: add the ones not already here. Returns how many were new. */
+  function mergeRecall(rows) {
+    if (visiting) return 0;
+    var seen = {}, added = 0;
+    data.recall.forEach(function (r) { seen[r.id] = true; });
+    rows.forEach(function (r) {
+      if (!r || seen[r.id] || !node(r.node_id) || (r.kind !== 'what' && r.kind !== 'where')) return;
+      seen[r.id] = true; added++;
+      data.recall.push({ id: String(r.id), node_id: r.node_id, kind: r.kind, result: String(r.result), at: String(r.at) });
+    });
+    if (added) { data.recall.sort(function (a, b) { return Date.parse(a.at) - Date.parse(b.at); }); persist(); emit('recall'); }
+    return added;
   }
   /* The next things to practise: the most overdue first, then the never-practised, then the oldest. */
   function practiceList(kind, max, at) {
@@ -427,7 +456,9 @@
   MP.Model = {
     SCHEMA: SCHEMA, TIERS: TIERS, REL_TYPES: REL_TYPES, ROOM_STYLES: ROOM_STYLES, WORLD_STYLES: WORLD_STYLES, INTERVAL_DAYS: INTERVAL_DAYS,
     get data() { return data; },
-    empty: empty, validate: validate, load: load, uid: uid, clone: clone,
+    empty: empty, validate: validate, load: load, visit: visit, uid: uid, clone: clone,
+    get visiting() { return visiting; }, addMansion: addMansion, mergeRecall: mergeRecall, slotList: slotList,
+    lastStep: function () { return undoStack.length ? undoStack[undoStack.length - 1].label : null; },
     onChange: function (fn) { listeners.push(fn); },
     undo: function () { return swap(undoStack, redoStack); }, redo: function () { return swap(redoStack, undoStack); },
     canUndo: function () { return undoStack.length > 0; }, canRedo: function () { return redoStack.length > 0; },

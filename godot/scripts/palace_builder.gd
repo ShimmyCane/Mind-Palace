@@ -69,7 +69,7 @@ static func hash_of(s: String) -> int:
 	return h
 
 
-static func world_specs(out: Array, w: Dictionary) -> void:
+static func world_specs(out: Array, w: Dictionary, library := {}) -> void:
 	var st = WORLD.get(w["style"], WORLD["grass"])
 	var p: Vector3 = w["pos"]
 	var r: float = w["radius"]
@@ -78,15 +78,36 @@ static func world_specs(out: Array, w: Dictionary) -> void:
 	cyl(out, st["under"], r * 0.6, 0.0, r * 0.7, p + Vector3(0, -3.8 - r * 0.35, 0), 28)
 	cyl(out, "#fff6e0", 3.2, 3.2, 0.16, p, 36)
 	# The landmark in the middle of the plaza.
-	cyl(out, st["side"], 0.75, 0.9, 0.4, p + Vector3(0, 0.28, 0), 24)
-	cyl(out, "#fff6e0", 0.22, 0.28, 2.6, p + Vector3(0, 1.7, 0), 16, true, w["id"])
-	sph(out, st["bush"], 0.55, p + Vector3(0, 3.3, 0), Vector3.ONE, true)
-	add(out, "label", "#ffe9a8", Transform3D(Basis.IDENTITY, p + Vector3(0, 6, 0)), {"text": w["name"], "height": 2.4})
+	if w.has("landmark"):
+		landmark_specs(out, w, library)
+	else:
+		cyl(out, st["side"], 0.75, 0.9, 0.4, p + Vector3(0, 0.28, 0), 24)
+		cyl(out, "#fff6e0", 0.22, 0.28, 2.6, p + Vector3(0, 1.7, 0), 16, true, w["id"])
+		sph(out, st["bush"], 0.55, p + Vector3(0, 3.3, 0), Vector3.ONE, true)
+	add(out, "label", "#ffe9a8", Transform3D(Basis.IDENTITY, w["landmark"]["pos"] + Vector3(0, 11.6, 0) if w.has("landmark") else p + Vector3(0, 6, 0)), {"text": w["name"], "height": 2.4})
 	var sd = hash_of(w["id"])
 	for i in range(9):
 		var a = (i + (sd % 7) / 7.0) * TAU / 9.0
 		var s = 0.8 + ((sd >> (i % 5)) % 5) * 0.18
 		sph(out, st["bush"], s, p + Vector3(cos(a) * r * 0.9, s * 0.55, sin(a) * r * 0.9), Vector3(1, 0.8, 1))
+
+
+## A landmark building: the part list made from js/landmarks.js, turned to face its plaza.
+static func landmark_specs(out: Array, w: Dictionary, library: Dictionary) -> void:
+	var mark: Dictionary = w["landmark"]
+	var frame = Transform3D(Basis(Vector3.UP, float(mark["yaw"])), mark["pos"])
+	for part in library.get("landmarks", {}).get(mark["kind"], {}).get("parts", []):
+		var extra = {"pick": w["id"], "solid": part["t"] == "box" or part["t"] == "cyl"}
+		match part["t"]:
+			"box":
+				extra["size"] = vec3_of(part["size"])
+			"cyl":
+				extra["rt"] = float(part["rt"]); extra["rb"] = float(part["rb"]); extra["h"] = float(part["h"]); extra["seg"] = 20
+			"sph":
+				extra["r"] = float(part["r"])
+			"prism":
+				extra["pts"] = part["pts"]; extra["depth"] = float(part["depth"])
+		add(out, part["t"], part["c"], frame * Transform3D(Basis.IDENTITY, vec3_of(part["p"])), extra)
 
 
 static func room_specs(out: Array, r: Dictionary, w: Dictionary) -> void:
@@ -197,7 +218,7 @@ static func vec3_of(a) -> Vector3:
 static func build(desc: Dictionary, library: Dictionary) -> Array:
 	var out = []
 	for w in desc["worlds"]:
-		world_specs(out, w)
+		world_specs(out, w, library)
 	for r in desc["rooms"]:
 		room_specs(out, r, desc["by_id"][r["world_id"]])
 	for o in desc["objects"]:

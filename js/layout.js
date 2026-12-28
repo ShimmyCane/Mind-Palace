@@ -21,6 +21,12 @@
         radius = Math.max(radius, dist2(pos, p.transform.position) + M.TIERS[M.tierFor(count)].half * 1.45 + 1.5);
       });
       var item = { id: w.id, name: w.name, style: w.style, pos: pos, radius: radius, plaza: PLAZA };
+      var mark = w.landmark && MP.Landmarks && MP.Landmarks[w.landmark];
+      if (mark) {      // a building behind the plaza, facing it
+        var yaw = w.yaw || 0;
+        item.landmark = { kind: w.landmark, yaw: yaw, pos: [pos[0] - Math.sin(yaw) * mark.distance, pos[1], pos[2] - Math.cos(yaw) * mark.distance] };
+        item.radius = Math.max(radius, mark.distance + 9);
+      }
       desc.worlds.push(item); desc.byId[w.id] = item;
     });
 

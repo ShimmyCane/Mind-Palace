@@ -60,6 +60,10 @@ static func build(data: Dictionary) -> Dictionary:
 			var half = float(TIERS[tier_for(int(counts.get(p["id"], 0)))]["half"])
 			radius = maxf(radius, flat_dist(pos, v3(p.get("transform", {}).get("position"))) + half * 1.45 + 1.5)
 		var world = {"type": "world", "id": w["id"], "name": w.get("name", "World"), "style": w.get("style", "grass"), "pos": pos, "radius": radius}
+		if w.get("landmark", "") == "mansion":      # a building behind the plaza, facing it (11 = its distance in js/landmarks.js)
+			var yaw = float(w.get("yaw", 0.0))
+			world["landmark"] = {"kind": "mansion", "yaw": yaw, "pos": pos - Vector3(sin(yaw), 0, cos(yaw)) * 11.0}
+			world["radius"] = maxf(radius, 20.0)
 		desc["worlds"].append(world)
 		desc["by_id"][w["id"]] = world
 

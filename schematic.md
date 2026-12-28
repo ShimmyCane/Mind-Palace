@@ -2,7 +2,7 @@
 
 **Track: A. Family play** (a palace for each family member; Jimmy's first, for the others to walk through), with studio-level depth kept in collapsed panels.
 
-Status (2026-12-21), version 0.4.0 (import connections, version log; previous site in Archive/V1). Earlier status (2026-11-18), version 0.3.1 (fog radius doubled; lantern and fireflies added), headless-tested, not yet tried on an iPad:
+Status (2026-12-28), version 0.5.0: the Math Mansion is a world inside each palace, and family saving is built. The database tables (`supabase/001_palaces.sql`) were applied on 2026-12-28; a real sign-in from the page has not been tried yet. Tested in headless Chromium against a pretend server, never against the family database. Earlier status (2026-12-21), version 0.4.0 (import connections, version log; previous site in Archive/V1). Earlier status (2026-11-18), version 0.3.1 (fog radius doubled; lantern and fireflies added), headless-tested, not yet tried on an iPad:
 - **`index.html`** (the default page): the palace drawn with Gaussian splats in plain WebGL 2 (no three.js). Walk, search, walk-up pop-ups, Wander, a fuzziness slider, fog of war, moving things on loops.
 - **`build.html`** (three.js): the Build page, where things are added, changed, connected and practised.
 - **`godot/`**: a Godot 4.3 application, written and never run (`godot/schematic.md`). Jimmy tests it himself.
@@ -39,7 +39,8 @@ The two share the data schema and the object library: `tools/export_godot_data.j
 | Panels (☰) | Find · Map of my mind · Practise · Build · Save and open. Collapsible. Hidden behind ☰ on a phone |
 | Under the scene | All, Look, Walk, Move, Spin, Undo, Redo |
 | ⚙️ holds | Sound, name tags, connection lines, walking speed, shadows, storage check, notes, Show errors, version |
-| Database | Family database, planned (see Family sync). Device storage only today |
+| Database | Device first. A second copy in the family database after sign-in (see Family saving), once the SQL is applied |
+| Family login | One shared email login, then "I am" from `family_members`. Publishable key only, in `js/cloud.js` |
 | Private data | None in the repo. The sample palace is made-up school facts. A real palace stays on the device |
 
 ## Data (schema 1)
@@ -48,9 +49,9 @@ One JSON object. `js/model.js` `validate()` repairs anything loaded from outside
 
 | Entity | Fields | Notes |
 |---|---|---|
-| World | `id, name, style, transform.position` | A big subject. Drawn as a floating island |
+| World | `id, name, style, transform.position`, and for the mansion `landmark, yaw` | A big subject. Drawn as a floating island. A `landmark` is a building from `js/landmarks.js` behind the plaza, turned by `yaw` |
 | Place | `id, name, type, parent_id, transform, style` | A room. `parent_id` is its world. Position is absolute |
-| Node | `id, type, title, description, tags, question, answer, parent_id, place_id, asset_id, transform.position` | A memory. `parent_id` is the **logical** topic (a world or a node). `place_id` is the **physical** room. They are separate on purpose. Position is relative to the room |
+| Node | `id, type, title, description, tags, question, answer, parent_id, place_id, asset_id, transform.position`, and for a maths topic `topic` | A memory. `parent_id` is the **logical** topic (a world or a node). `place_id` is the **physical** room. They are separate on purpose. Position is relative to the room |
 | Relationship | `id, source, target, type, strength` | Types: goes with, leads to, is part of, is the opposite of, reminds me of |
 | Asset | `id, type, representation, kind, glyph, color` | `procedural` (one of 29 built objects) or `emoji` |
 | Recall record | `id, node_id, kind, result, at` | `kind`: what or where. `result`: knew, almost, forgot |
@@ -86,6 +87,9 @@ Differences from the specification's example: a world does not store `places` an
 | `js/objects_data.js` | The object library as simple shapes. Made by `tools/export_godot_data.js` |
 | `js/audio.js` | Sounds made with Web Audio |
 | `js/notes.js` | Notes for improvement |
+| `js/mansion.js`, `js/landmarks.js`, `js/offer.js` | The Math Mansion: its world, its building, the one-time offer |
+| `js/cloud.js`, `js/sync.js`, `js/account.js` | Family saving (see above) |
+| `supabase/001_palaces.sql` | The family tables. Applied by the caretaker, not by a build session |
 | `js/app.js` | Panels, search, card, practice, forms, saving, ⚙️ |
 | `js/vendor/three.min.js` | three.js r128 (MIT), copied in so the page opens from `file://` |
 | `tools/export_godot_data.js` | Node script: writes the object library and the sample palace for Godot |
@@ -138,21 +142,47 @@ Little-me is the last block of splats; the shader moves and turns that block. Th
 
 Not this: not trained from photos, no view-dependent colour, no walls in the way, no editing (use Build).
 
-## Family sync (planned, nothing applied)
+## The Math Mansion (0.5.0)
 
-Jimmy's answers: sync with the family database; **a palace for each family member**; the others can walk through his.
+Jimmy (2026-12-28): "the math mansion should be coming out from my mind palace... different users will have their own."
 
-| Table | Holds | Rule |
+| Part | How |
+|---|---|
+| Place | A world over a bridge, with the mansion building behind its plaza. A room for each of the 6 strands; 25 topics as objects |
+| One source | `mansion/js/topics_data.js` (made from `mansion/data/topics.json`). `js/mansion.js` reads it. A card looks up the topic by id, so a topic that becomes live updates without changing any palace |
+| Cards | Live topic: a button opens its site. Stub: "This topic is not built yet." |
+| Each palace has its own | A copy of ordinary worlds, rooms and memories: move them, add to them, practise them. Topics added to `topics.json` later do not appear in a mansion already made |
+| Who gets it | The sample and new palaces. A palace already on a device is offered it once (one undo step), and Build has "Add the Math Mansion" while it is missing. "Empty palace" stays empty |
+
+The separate `mansion/` map page is unchanged.
+
+## Family saving (0.5.0; SQL applied 2026-12-28)
+
+Jimmy's answers: sync with the family database, **a palace for each family member**, the others can walk through; yes to a login.
+
+| Table (`supabase/001_palaces.sql`) | Holds | Rule |
 |---|---|---|
-| `mp_palace` | One row per palace: `id`, `owner` (a family member), `name`, `data` (the JSON without practice), `version` (a counter), `updated_at` | Only the owner writes. Every family member reads. A save sends the version it started from; if the row has moved on, the newer save wins and the older one is kept in `mp_palace_copies` |
-| `mp_recall` | One row per practice answer: `id`, `palace_id`, `node_id`, `kind`, `result`, `at`, `member` | Added only, never overwritten, so two devices can practise at once |
-| `mp_notes` | Notes for improvement, in the shape `/start-project` step 8 gives | Same as the other family apps |
+| `mp_palace` | One row per family member: `id, member_id, name, data` (JSON without practice), `version, updated_at` | A save must be exactly one version on from the row, or it is rejected (409) |
+| `mp_recall` | One row per practice answer, keyed by palace and answer id, with `member_id` (who answered) | Added only |
+| `mp_palace_copies` | The last 20 earlier versions of each palace, written by a database trigger | Read only through the API |
 
-- Family project, family sign-in, row-level security on, `anon` revoked, registered in `app_table_registry`. Publishable key only.
-- Device first: the palace always works signed out. Signed in, it pulls on open and pushes after a change.
-- `member` on a practice answer lets each person have their own "known" rings (and their own fuzziness) in someone else's palace.
-- Next step: write the paste files with `/supabase-link`, test in a rolled-back transaction, apply only when Jimmy says.
-- A real palace (childhood) is personal. It lives in the database and on devices, never in this repo.
+Row-level security on, `anon` revoked, `authenticated` only, rows in `app_table_registry`. No notes table.
+
+**What the database does not do:** the family shares one login, so it cannot keep family members apart. Only the page does: it writes your own palace and shows the others read only. Separate logins could come later: rows are already keyed by member, so only the policies would change.
+
+| In the page | Rule |
+|---|---|
+| No sign-in | As before. Everything works and stays on the device |
+| Order | The device copy is always saved first. The family copy is a second one. One save in flight at a time; a pause of 1.5 s gathers quick edits |
+| First sign-in | "Who are you?", then "Whose palace is this?" for each palace already on the device, before anything is sent |
+| Different copies | If the family copy moved on since this device last saw it, or was never seen, you are asked which to keep. The other is kept on the device (last 5), and can be brought back in ⚙️ |
+| Offline or refused | The sign at the top and ⚙️ say so. Nothing is lost; it is sent later |
+| Others' palaces | ⚙️, "Walk through another palace": read only, and `model.js` refuses changes. Visitors' practice is not recorded |
+| Sign out | This device only |
+
+Files: `js/cloud.js` (fetch only), `js/sync.js` (the rules, no DOM), `js/account.js` (the drawer section, questions, visiting).
+
+Not built: notes in the database; a visitor's own practice rings; deleting a family palace; Godot sign-in.
 
 ## Decisions from convo v0.1 (2026-11-17)
 
@@ -188,7 +218,7 @@ Jimmy's answers: sync with the family database; **a palace for each family membe
 - Not real architecture: rooms are open-topped boxes on floating islands. No stairs, hidden rooms, portals or changing scale yet.
 - No collisions. Little-me walks through walls and floats over gaps.
 - Device storage is `localStorage`, not IndexedDB. Enough for text; it changes when pictures or sounds are added.
-- No sync between devices yet. Palaces are kept apart on one device.
+- Sync between devices waits on the SQL being applied.
 - No floor plans yet: rooms are still squares that grow by count.
 
 ## Import connections (version 0.4.0, 2026-12-21)

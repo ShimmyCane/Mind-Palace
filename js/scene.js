@@ -66,15 +66,31 @@
     cyl(out, st.side, r * 0.93, r * 0.6, 2.6, add3(p, 0, -2.5, 0), w.id);
     cyl(out, st.under, r * 0.6, 0, r * 0.7, add3(p, 0, -3.8 - r * 0.35, 0), w.id);
     cyl(out, '#fff6e0', 3.2, 3.2, 0.16, p, w.id);
-    cyl(out, st.side, 0.75, 0.9, 0.4, add3(p, 0, 0.28, 0), w.id);
-    cyl(out, '#fff6e0', 0.22, 0.28, 2.6, add3(p, 0, 1.7, 0), w.id);
-    sph(out, st.bush, 0.55, add3(p, 0, 3.3, 0), null, true, w.id);
-    signs.push({ kind: 'world', id: w.id, text: w.name, pos: add3(p, 0, 6, 0) });
+    if (w.landmark) buildingShapes(out, w);
+    else {
+      cyl(out, st.side, 0.75, 0.9, 0.4, add3(p, 0, 0.28, 0), w.id);
+      cyl(out, '#fff6e0', 0.22, 0.28, 2.6, add3(p, 0, 1.7, 0), w.id);
+      sph(out, st.bush, 0.55, add3(p, 0, 3.3, 0), null, true, w.id);
+    }
+    signs.push({ kind: 'world', id: w.id, text: w.name, pos: w.landmark ? add3(w.landmark.pos, 0, 11.6, 0) : add3(p, 0, 6, 0) });
     var seed = hash(w.id);
     for (var i = 0; i < 9; i++) {
       var a = (i + (seed % 7) / 7) * Math.PI * 2 / 9, s = 0.8 + ((seed >> (i % 5)) % 5) * 0.18;
       sph(out, st.bush, s, add3(p, Math.cos(a) * r * 0.9, s * 0.55, Math.sin(a) * r * 0.9), [1, 0.8, 1], false, w.id);
     }
+  }
+
+  /* A landmark building (js/landmarks.js), turned to face its plaza. */
+  function buildingShapes(out, w) {
+    var turn = rotY(w.landmark.yaw), frame = { b: turn, o: w.landmark.pos };
+    MP.Landmarks[w.landmark.kind].parts.forEach(function (q) {
+      var s = { t: q.t, color: q.c, xf: mul(frame, at(q.p)), pick: w.id, landmark: true };
+      if (q.t === 'box') s.size = q.size;
+      else if (q.t === 'cyl') { s.rt = q.rt; s.rb = q.rb; s.h = q.h; }
+      else if (q.t === 'sph') s.r = q.r;
+      else { s.pts = q.pts; s.depth = q.depth; }
+      out.push(s);
+    });
   }
 
   function roomShapes(out, signs, r, w) {
@@ -187,6 +203,7 @@
       var a = rand() * Math.PI * 2, r = w.radius * (lo + (hi - lo) * rand());
       var x = w.pos[0] + Math.cos(a) * r, z = w.pos[2] + Math.sin(a) * r;
       if (Math.hypot(x - w.pos[0], z - w.pos[2]) < 5) continue;
+      if (w.landmark && Math.hypot(x - w.landmark.pos[0], z - w.landmark.pos[2]) < MP.Landmarks[w.landmark.kind].clear) continue;
       var clash = rooms.some(function (q) { return Math.abs(x - q.pos[0]) < q.half + margin && Math.abs(z - q.pos[2]) < q.half + margin; });
       if (!clash) return [x, w.pos[1], z];
     }

@@ -11,7 +11,7 @@ html, body { height: 100%; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; overflow: hidden; color: var(--ink); font: 500 16px/1.45 Quicksand, "Avenir Next", system-ui, sans-serif;
-  background: linear-gradient(#bfe3f7 0%, #e4f3fb 55%, #fff3dc 100%); touch-action: manipulation;
+  background: linear-gradient(#c5ddf8 0%, #e9eefc 55%, #fdefe4 100%); touch-action: manipulation;
   -webkit-user-select: none; user-select: none;
 }
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -165,4 +165,34 @@ textarea { resize: vertical; min-height: 76px; }
   .stick { bottom: calc(var(--bar) + 22px + env(safe-area-inset-bottom)); }
   .two { grid-template-columns: 1fr; }
 }
+/* The Math Mansion: its topic cards, and the one-time offer to add it. */
+.topicLink { text-decoration: none; color: var(--ink); }
+.notBuilt { background: #eceae3; border: 2px dashed var(--ink); border-radius: 12px; padding: 8px 10px; font-weight: 700; }
+.offer { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--bar) + 24px + env(safe-area-inset-bottom)); width: min(460px, 94vw); z-index: 25;
+  background: rgba(255, 253, 247, .985); border: 2.5px solid var(--ink); border-radius: var(--r); box-shadow: var(--shadow); padding: 10px 14px; }
+.offer p { margin: 0 0 4px; font-weight: 700; }
+/* Family saving: the drawer section, its questions, the status sign and visiting. */
+.pill.bad { background: var(--coral); }
+.accountBox { border-bottom: 2.5px dashed var(--ink); margin-bottom: 8px; padding-bottom: 8px; }
+.accountBox label { display: block; font-weight: 700; margin: 8px 0; }
+.accountBox input { display: block; width: 100%; min-height: 52px; padding: 10px 12px; border: 2.5px solid var(--ink); border-radius: 14px 10px 13px 9px; background: #fff; font-weight: 500; }
+.accountBox select { width: 100%; }
+.accountBox .info.bad { background: var(--rose); border: 2px solid var(--ink); border-radius: 12px; padding: 6px 10px; font-weight: 700; }
+.backups summary { font-weight: 700; min-height: 48px; display: flex; align-items: center; cursor: pointer; }
+.backups ul { list-style: none; padding: 0; margin: 0; }
+.backups li { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin: 6px 0; }
+.backups small { display: block; color: var(--soft); }
+.accountAsk { z-index: 60; }
+.choices { display: grid; gap: 10px; margin-top: 12px; }
+.choices .btn { flex-direction: column; gap: 0; white-space: normal; padding: 8px 14px; }
+.choices small { font-weight: 500; }
+.visitBar { position: fixed; left: 50%; transform: translateX(-50%); top: calc(var(--top) + env(safe-area-inset-top)); z-index: 19; display: flex; align-items: center; gap: 10px; width: max-content; max-width: 94vw;
+  background: rgba(255, 233, 168, .97); border: 2.5px solid var(--ink); border-radius: var(--r); box-shadow: 3px 4px 0 var(--ink); padding: 6px 10px 6px 14px; }
+/* While visiting, nothing that would change the palace is offered. The database (model.js) refuses changes too. */
+.visiting [data-panel=build], .visiting [data-panel=import], .visiting [data-panel=practice], .visiting #palaceRename, .visiting #exportBtn, .visiting .fileBtn,
+.visiting #sampleBtn, .visiting #emptyBtn, .visiting #bar [data-act=move], .visiting #bar [data-act=undo], .visiting #bar [data-act=redo], .visiting .links .x,
+.visiting #card [data-act=edit], .visiting #card [data-act=connect], .visiting #card [data-act=remove], .visiting #card [data-act=practise], .visiting #card [data-act=addHere],
+.visiting #card [data-act=addRoomHere], .visiting #card [data-act=up], .visiting #card [data-act=down], .visiting #card .meter { display: none !important; }
+.visiting .side, .visiting .results { top: calc(var(--top) + 64px); }
+.visiting .toast { top: calc(var(--top) + 72px); }
 @media print { .gear, .drawer, .errorsPanel, .bar, .side, .stick, .top { display: none !important; } }

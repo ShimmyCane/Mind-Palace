@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Patrick+Hand&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=0.5.0">
 </head>
 <body>
   <canvas id="scene" aria-label="Your mind palace in 3-D"></canvas>
@@ -57,6 +57,7 @@
           <button class="btn" type="button" id="addRoom">➕ Room</button>
           <button class="btn" type="button" id="addWorld">➕ World</button>
         </div>
+        <div class="rowBtns"><button class="btn" type="button" id="addMansion" hidden>🏰 Add the Math Mansion</button></div>
         <p class="how"><b>To move things:</b> turn on <b>Move</b> below. Drag an object to another spot or another room. Drag a floor to move the room. Drag the ball in the middle of a world to move the world. Connections stay. <b>Undo</b> takes back any change.</p>
         <p class="how"><b>Rooms grow by themselves:</b> Nook, Room (3), Hall (6), Library (10), Tower (16). Size shows how much is kept there, not how well you know it. A gold ring on a stand shows what you have practised.</p>
       </div>
@@ -144,17 +145,24 @@
   </aside>
   <div id="errorsPanel" class="errorsPanel" hidden></div>
 
-  <script src="js/vendor/three.min.js"></script>
-  <script src="js/core.js"></script>
-  <script src="js/model.js"></script>
-  <script src="js/sample.js"></script>
-  <script src="js/layout.js"></script>
-  <script src="js/objects.js"></script>
-  <script src="js/view.js"></script>
-  <script src="js/audio.js"></script>
-  <script src="js/mindmap.js"></script>
-  <script src="js/versionlog.js"></script>
-  <script src="js/notes.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/vendor/three.min.js?v=0.5.0"></script>
+  <script src="js/core.js?v=0.5.0"></script>
+  <script src="js/model.js?v=0.5.0"></script>
+  <script src="mansion/js/topics_data.js?v=0.5.0"></script>
+  <script src="js/landmarks.js?v=0.5.0"></script>
+  <script src="js/mansion.js?v=0.5.0"></script>
+  <script src="js/sample.js?v=0.5.0"></script>
+  <script src="js/layout.js?v=0.5.0"></script>
+  <script src="js/objects.js?v=0.5.0"></script>
+  <script src="js/view.js?v=0.5.0"></script>
+  <script src="js/audio.js?v=0.5.0"></script>
+  <script src="js/mindmap.js?v=0.5.0"></script>
+  <script src="js/versionlog.js?v=0.5.0"></script>
+  <script src="js/notes.js?v=0.5.0"></script>
+  <script src="js/offer.js?v=0.5.0"></script>
+  <script src="js/cloud.js?v=0.5.0"></script>
+  <script src="js/sync.js?v=0.5.0"></script>
+  <script src="js/account.js?v=0.5.0"></script>
+  <script src="js/app.js?v=0.5.0"></script>
 </body>
 </html>
