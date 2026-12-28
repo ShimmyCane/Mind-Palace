@@ -155,6 +155,21 @@ Little-me is the last block of splats; the shader moves and turns that block. Th
 
 Not this: not trained from photos, no view-dependent colour, no walls in the way, no editing (use Build).
 
+## Mind maps (0.6.0)
+
+⚙️ → Mind map (XMind reader), on both pages.
+
+| What | Rule | File |
+|---|---|---|
+| Mirror | The palace drawn as a tree (world, room, memory; connections listed), made from the palace each time it is opened. Save as `.xmind` | `js/xmind.js` `fromPalace`, `write` |
+| Read | Any `.xmind` (`content.json`, or the older `content.xml`), on the device only. Only `http(s)` links are kept | `js/xmind.js` `read`; `js/mindview.js` |
+| Add | A branch, or the whole map, becomes a world: its branches are rooms (25 to a room), their leaves memories. One undo step; adding twice adds nothing | `js/model.js` `importTree` |
+| Links | A memory may carry `link`; its card has an Open button | `js/model.js`, `js/mansion.js` `cardHTML` |
+
+A file does not flow back by itself: editing in XMind changes nothing until it is added, and adding never renames or removes. A person's list of interests lives in their own file and palace, never in this repo.
+
+Settings are in panels that open and close.
+
 ## The Math Mansion (0.5.0)
 
 Jimmy (2026-12-28): "the math mansion should be coming out from my mind palace... different users will have their own."

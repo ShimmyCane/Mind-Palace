@@ -3,6 +3,10 @@
   'use strict';
   var MP = window.MP = window.MP || {};
   MP.VERSION_LOG = [
+    { version: '0.6.0', date: '2026-12-28', changes: [
+      'Mind map reader in ⚙️: your palace as a mind map, or any XMind file, with branches that open and close.',
+      'Save your palace as an .xmind file. Add a branch of a file to your palace, links included; Undo takes it out.',
+      'The settings drawer is in panels that open and close.'] },
     { version: '0.5.1', date: '2026-12-28', changes: [
       'The splat view is clear close up: walking to a memory shows the thing, the room and little-me instead of a blur.',
       'On arrival the view turns so little-me does not stand in front of the thing.',

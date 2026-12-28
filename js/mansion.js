@@ -75,11 +75,12 @@
 
   /* The lines a topic's card carries. Text only; the page puts it in the card. */
   function cardHTML(node) {
-    var t = node && node.topic && topic(node.topic); if (!t) return '';
+    var t = node && node.topic && topic(node.topic);
+    if (!t) return node && node.link ? '<p><a class="btn sun wide topicLink" href="' + MP.esc(node.link) + '" target="_blank" rel="noopener">▶ Open</a></p>' : '';
     var href = linkOf(t);
     return href ? '<p><a class="btn sun wide topicLink" href="' + MP.esc(href) + '" target="_blank" rel="noopener">▶ Open ' + MP.esc(t.name) + '</a></p>'
       : '<p class="notBuilt">🚧 This topic is not built yet.</p>';
   }
 
-  MP.Mansion = { addTo: addTo, has: has, topic: topic, newPalace: newPalace, cardHTML: cardHTML, linkOf: linkOf };
+  MP.Mansion = { addTo: addTo, freeGround: freeGround, has: has, topic: topic, newPalace: newPalace, cardHTML: cardHTML, linkOf: linkOf };
 })();

@@ -195,4 +195,24 @@ textarea { resize: vertical; min-height: 76px; }
 .visiting #card [data-act=addRoomHere], .visiting #card [data-act=up], .visiting #card [data-act=down], .visiting #card .meter { display: none !important; }
 .visiting .side, .visiting .results { top: calc(var(--top) + 64px); }
 .visiting .toast { top: calc(var(--top) + 72px); }
+/* Collapsible panels in ⚙️, and the mind map reader. */
+.btn.lilac { background: var(--lilac); }
+.fold { border: 2.5px solid var(--ink); border-radius: var(--r); background: var(--card); margin: 10px 0; padding: 0 12px; }
+.fold > summary { font-weight: 700; min-height: 52px; display: flex; align-items: center; cursor: pointer; }
+.fold[open] { padding-bottom: 10px; }
+.fold .notesBox { border-top: 0; margin-top: 0; padding-top: 0; }
+.fold .notesBox h3 { display: none; }
+.fold .accountBox { border-bottom: 0; margin: 0; padding: 0; }
+.mindMap { position: fixed; inset: 0; z-index: 48; overflow: auto; background: var(--paper); padding: calc(14px + env(safe-area-inset-top)) 16px 40px; }
+.mmTree, .mmTree ul { list-style: none; margin: 0; padding: 0; }
+.mmTree ul { margin-left: 9px; padding-left: 12px; border-left: 2.5px solid var(--lilac); }
+.mmTree li { margin: 4px 0; }
+.mmTree summary { min-height: 44px; display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 700; }
+.mmTree summary::before { content: '▸'; flex: none; }
+.mmTree details[open] > summary::before { content: '▾'; }
+.mmTree li > .mmName { display: flex; min-height: 34px; align-items: center; }
+.mmName { min-width: 0; overflow-wrap: anywhere; }
+.mmLink { margin-left: 10px; color: var(--ink); font-weight: 700; white-space: nowrap; padding: 8px 4px; }
+.mmCount { background: var(--sun2); border-radius: 999px; padding: 0 8px; font-size: .8rem; }
+.mmLinks { padding-left: 18px; }
 @media print { .gear, .drawer, .errorsPanel, .bar, .side, .stick, .top { display: none !important; } }

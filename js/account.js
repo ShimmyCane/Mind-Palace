@@ -294,7 +294,7 @@
   function init() {
     var drawer = $('drawer');
     box = document.createElement('section'); box.id = 'accountBox'; box.className = 'accountBox';
-    drawer.insertBefore(box, drawer.children[1]);
+    var slot = $('accountSlot'); if (slot) slot.appendChild(box); else drawer.insertBefore(box, drawer.children[1]);
     box.addEventListener('click', function (e) { var b = e.target.closest('[data-restore]'); if (b) restore(+b.dataset.restore); });
     Y.start(host);
     M.onChange(function () { if (!M.visiting) Y.changed(); });

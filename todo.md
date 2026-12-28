@@ -1,5 +1,12 @@
 # Mind Palace — to do
 
+## 0.6.0 (2026-12-28)
+- [x] XMind reader in ⚙️: the palace as a mind map, any `.xmind` file, save, and add a branch to the palace.
+- [x] Settings in collapsible panels.
+- [ ] Jimmy: add the interests file to your palace and sign in, so it is saved.
+- [ ] Try opening a saved `.xmind` in XMind itself, and the file picker on a real iPad.
+- [ ] With about 100 memories the close-up view is softer (the splats are shared out). Decide whether to draw only nearby rooms in detail.
+
 ## 0.5.1 (2026-12-28)
 - [x] Close up, the splat view shows the thing walked to. Cause: the splat budget went to the detailed shapes and left floors and islands as huge blobs around the camera (`schematic.md`, Close up).
 - [x] The `mansion/` page's links to Coins, Primes and the rest.
