@@ -7,7 +7,7 @@
 ## What was built (version 0.5.0)
 - **Math Mansion.** A world in each palace, over a bridge, with a mansion building, six rooms (the maths strands) and 25 topics as objects. Six open their site; the others say they are not built yet. A palace already on a device is offered it once, and Undo takes it away. Rooms are strands, not the mansion map's districts, because the map has one district per topic.
 - **Family saving.** Sign in with the family login, say who you are, get your own palace; walk through the others without changing them. The device copy is always saved first. If the two copies differ you choose, and the other is kept.
-- **Not live yet.** `supabase/001_palaces.sql` is written and tried on a throwaway local Postgres. It is not applied. The page was tested against a pretend server only.
+- **Tables added.** `supabase/001_palaces.sql` was applied to the family database on 2026-12-28 and its rules were tested with rows that were undone. No real sign-in from the page has been tried yet.
 - **Honest limit.** One shared login means the database cannot keep family members apart. Only the page does.
 
 ## Questions for Jimmy

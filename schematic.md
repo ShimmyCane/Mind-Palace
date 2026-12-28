@@ -2,7 +2,7 @@
 
 **Track: A. Family play** (a palace for each family member; Jimmy's first, for the others to walk through), with studio-level depth kept in collapsed panels.
 
-Status (2026-12-28), version 0.5.0: the Math Mansion is a world inside each palace, and family saving is built. The database tables (`supabase/001_palaces.sql`) are **not applied**, so signing in cannot save yet. Tested in headless Chromium against a pretend server, never against the family database. Earlier status (2026-12-21), version 0.4.0 (import connections, version log; previous site in Archive/V1). Earlier status (2026-11-18), version 0.3.1 (fog radius doubled; lantern and fireflies added), headless-tested, not yet tried on an iPad:
+Status (2026-12-28), version 0.5.0: the Math Mansion is a world inside each palace, and family saving is built. The database tables (`supabase/001_palaces.sql`) were applied on 2026-12-28; a real sign-in from the page has not been tried yet. Tested in headless Chromium against a pretend server, never against the family database. Earlier status (2026-12-21), version 0.4.0 (import connections, version log; previous site in Archive/V1). Earlier status (2026-11-18), version 0.3.1 (fog radius doubled; lantern and fireflies added), headless-tested, not yet tried on an iPad:
 - **`index.html`** (the default page): the palace drawn with Gaussian splats in plain WebGL 2 (no three.js). Walk, search, walk-up pop-ups, Wander, a fuzziness slider, fog of war, moving things on loops.
 - **`build.html`** (three.js): the Build page, where things are added, changed, connected and practised.
 - **`godot/`**: a Godot 4.3 application, written and never run (`godot/schematic.md`). Jimmy tests it himself.
@@ -156,7 +156,7 @@ Jimmy (2026-12-28): "the math mansion should be coming out from my mind palace..
 
 The separate `mansion/` map page is unchanged.
 
-## Family saving (0.5.0; SQL not applied)
+## Family saving (0.5.0; SQL applied 2026-12-28)
 
 Jimmy's answers: sync with the family database, **a palace for each family member**, the others can walk through; yes to a login.
 

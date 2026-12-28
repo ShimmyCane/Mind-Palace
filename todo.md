@@ -2,7 +2,7 @@
 
 ## Done in 0.5.0 (2026-12-28)
 - [x] The Math Mansion is a world inside each palace.
-- [x] Family saving: sign-in, one palace per person, visiting, `supabase/001_palaces.sql` (not applied).
+- [x] Family saving: sign-in, one palace per person, visiting, `supabase/001_palaces.sql` (applied 2026-12-28).
 
 ## Next for 0.5.0
 - [ ] Caretaker: review and apply `supabase/001_palaces.sql`. It reads the type of `family_members.id` itself.

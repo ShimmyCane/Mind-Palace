@@ -1,5 +1,5 @@
 -- Mind Palace: one palace per family member, saved in the family database.
--- NOT applied by the build session. The caretaker reviews and applies it. Safe to run twice.
+-- Applied to the family database on 2026-12-28. Safe to run twice.
 --
 -- The family shares ONE login. The database can therefore only tell "signed in" from "not signed in":
 -- it cannot keep family members apart. Only the page does that (it writes your own palace and shows the
