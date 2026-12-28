@@ -61,6 +61,7 @@
         parent_id: n[9], place_id: n[1], asset_id: 'a_' + n[0] });
     });
     links.forEach(function (l, i) { d.relationships.push({ id: 'r_' + i, source: l[0], target: l[1], type: l[2], strength: l[3] }); });
+    if (MP.Mansion) MP.Mansion.addTo(d);
     return d;
   };
 })();

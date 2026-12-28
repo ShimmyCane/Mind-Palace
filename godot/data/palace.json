@@ -38,6 +38,20 @@
      52
     ]
    }
+  },
+  {
+   "id": "w_mansion",
+   "name": "Math Mansion",
+   "style": "candy",
+   "transform": {
+    "position": [
+     -60,
+     2,
+     0
+    ]
+   },
+   "landmark": "mansion",
+   "yaw": 1.571
   }
  ],
  "places": [
@@ -184,6 +198,150 @@
     ]
    },
    "style": "sand"
+  },
+  {
+   "id": "p_mm_number",
+   "name": "Number and operations",
+   "type": "room",
+   "parent_id": "w_mansion",
+   "transform": {
+    "position": [
+     -40.2,
+     2,
+     -9.6
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "style": "sand"
+  },
+  {
+   "id": "p_mm_measurement",
+   "name": "Measurement",
+   "type": "room",
+   "parent_id": "w_mansion",
+   "transform": {
+    "position": [
+     -40.2,
+     2,
+     9.6
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "style": "sky"
+  },
+  {
+   "id": "p_mm_geometry",
+   "name": "Geometry",
+   "type": "room",
+   "parent_id": "w_mansion",
+   "transform": {
+    "position": [
+     -55.1,
+     2,
+     -21.4
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "style": "peach"
+  },
+  {
+   "id": "p_mm_algebra",
+   "name": "Algebra",
+   "type": "room",
+   "parent_id": "w_mansion",
+   "transform": {
+    "position": [
+     -55,
+     2,
+     21.4
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "style": "lilac"
+  },
+  {
+   "id": "p_mm_data",
+   "name": "Data analysis",
+   "type": "room",
+   "parent_id": "w_mansion",
+   "transform": {
+    "position": [
+     -73.8,
+     2,
+     -17.1
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "style": "meadow"
+  },
+  {
+   "id": "p_mm_reasoning",
+   "name": "Reasoning and puzzles",
+   "type": "room",
+   "parent_id": "w_mansion",
+   "transform": {
+    "position": [
+     -73.8,
+     2,
+     17.1
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "style": "night"
   }
  ],
  "nodes": [
@@ -630,6 +788,556 @@
      -2
     ]
    }
+  },
+  {
+   "id": "n_mm_roman",
+   "type": "concept",
+   "title": "Roman Numerals",
+   "description": "Letters I V X L C D M: values, add and subtract, fix broken numerals.",
+   "tags": [
+    "number and operations"
+   ],
+   "question": "",
+   "answer": "",
+   "parent_id": "w_mansion",
+   "place_id": "p_mm_number",
+   "asset_id": "a_mm_roman",
+   "transform": {
+    "position": [
+     -4,
+     0,
+     -4
+    ]
+   },
+   "topic": "roman"
+  },
+  {
+   "id": "n_mm_exponents",
+   "type": "concept",
+   "title": "Exponents",
+   "description": "Powers and the up-arrow, on a number line.",
+   "tags": [
+    "number and operations"
+   ],
+   "question": "",
+   "answer": "",
+   "parent_id": "w_mansion",
+   "place_id": "p_mm_number",
+   "asset_id": "a_mm_exponents",
+   "transform": {
+    "position": [
+     -2,
+     0,
+     -4
+    ]
+   },
+   "topic": "exponents"
+  },
+  {
+   "id": "n_mm_multiply",
+   "type": "concept",
+   "title": "Multiply",
+   "description": "Ten ways to see multiplication: groups, arrays, sticks.",
+   "tags": [
+    "number and operations"
+   ],
+   "question": "",
+   "answer": "",
+   "parent_id": "w_mansion",
+   "place_id": "p_mm_number",
+   "asset_id": "a_mm_multiply",
+   "transform": {
+    "position": [
+     0,
+     0,
+     -4
+    ]
+   },
+   "topic": "multiply"
+  },
+  {
+   "id": "n_mm_primes",
+   "type": "concept",
+   "title": "Primes",
+   "description": "Prime numbers, the sieve, factor trees and rainbows.",
+   "tags": [
+    "number and operations"
+   ],
+   "question": "",
+   "answer": "",
+   "parent_id": "w_mansion",
+   "place_id": "p_mm_number",
+   "asset_id": "a_mm_primes",
+   "transform": {
+    "position": [
+     2,
+     0,
+     -4
+    ]
+   },
+   "topic": "primes"
+  },
+  {
+   "id": "n_mm_fractions",
+   "type": "concept",
+   "title": "Fractions",
+   "description": "Equal parts, halves, quarters, fractions on a number line.",
+   "tags": [
+    "number and operations"
+   ],
+   "question": "",
+   "answer": "",
+   "parent_id": "w_mansion",
+   "place_id": "p_mm_number",
+   "asset_id": "a_mm_fractions",
+   "transform": {
+    "position": [
+     4,
+     0,
+     -4
+    ]
+   },
+   "topic": "fractions"
+  },
+  {
+   "id": "n_mm_placevalue",
+   "type": "concept",
+   "title": "Place value",
+   "description": "Tens and ones, hundreds, reading and building big numbers.",
+   "tags": [
+    "number and operations"
+   ],
+   "question": "",
+   "answer": "",
+   "parent_id": "w_mansion",
+   "place_id": "p_mm_number",
+   "asset_id": "a_mm_placevalue",
+   "transform": {
+    "position": [
+     -4,
+     0,
+     -2
+    ]
+   },
+   "topic": "placevalue"
+  },
+  {
+   "id": "n_mm_counting",
+   "type": "concept",
+   "title": "Counting",
+   "description": "Counting on and back, skip counting, number words.",
+   "tags": [
+    "number and operations"
+   ],
+   "question": "",
+   "answer": "",
+   "parent_id": "w_mansion",
+   "place_id": "p_mm_number",
+   "asset_id": "a_mm_counting",
+   "transform": {
+    "position": [
+     4,
+     0,
+     -2
+    ]
+   },
+   "topic": "counting"
+  },
+  {
+   "id": "n_mm_addition",
+   "type": "concept",
+   "title": "Addition",
+   "description": "Putting groups together; adding with carrying.",
+   "tags": [
+    "number and operations"
+   ],
+   "question": "",
+   "answer": "",
+   "parent_id": "w_mansion",
+   "place_id": "p_mm_number",
+   "asset_id": "a_mm_addition",
+   "transform": {
+    "position": [
+     -4,
+     0,
+     0
+    ]
+   },
+   "topic": "addition"
+  },
+  {
+   "id": "n_mm_subtraction",
+   "type": "concept",
+   "title": "Subtraction",
+   "description": "Taking away, difference, counting up.",
+   "tags": [
+    "number and operations"
+   ],
+   "question": "",
+   "answer": "",
+   "parent_id": "w_mansion",
+   "place_id": "p_mm_number",
+   "asset_id": "a_mm_subtraction",
+   "transform": {
+    "position": [
+     4,
+     0,
+     0
+    ]
+   },
+   "topic": "subtraction"
+  },
+  {
+   "id": "n_mm_division",
+   "type": "concept",
+   "title": "Division",
+   "description": "Sharing equally and grouping; the opposite of multiply.",
+   "tags": [
+    "number and operations"
+   ],
+   "question": "",
+   "answer": "",
+   "parent_id": "w_mansion",
+   "place_id": "p_mm_number",
+   "asset_id": "a_mm_division",
+   "transform": {
+    "position": [
+     -4,
+     0,
+     2
+    ]
+   },
+   "topic": "division"
+  },
+  {
+   "id": "n_mm_factors",
+   "type": "concept",
+   "title": "Factors and multiples",
+   "description": "Which numbers divide exactly; multiples in a list.",
+   "tags": [
+    "number and operations"
+   ],
+   "question": "",
+   "answer": "",
+   "parent_id": "w_mansion",
+   "place_id": "p_mm_number",
+   "asset_id": "a_mm_factors",
+   "transform": {
+    "position": [
+     4,
+     0,
+     2
+    ]
+   },
+   "topic": "factors"
+  },
+  {
+   "id": "n_mm_negative",
+   "type": "concept",
+   "title": "Negative numbers",
+   "description": "Numbers below zero on a number line.",
+   "tags": [
+    "number and operations"
+   ],
+   "question": "",
+   "answer": "",
+   "parent_id": "w_mansion",
+   "place_id": "p_mm_number",
+   "asset_id": "a_mm_negative",
+   "transform": {
+    "position": [
+     -4,
+     0,
+     4
+    ]
+   },
+   "topic": "negative"
+  },
+  {
+   "id": "n_mm_percentages",
+   "type": "concept",
+   "title": "Percentages",
+   "description": "Parts of a hundred; per cent of a quantity.",
+   "tags": [
+    "number and operations"
+   ],
+   "question": "",
+   "answer": "",
+   "parent_id": "w_mansion",
+   "place_id": "p_mm_number",
+   "asset_id": "a_mm_percentages",
+   "transform": {
+    "position": [
+     -2,
+     0,
+     4
+    ]
+   },
+   "topic": "percentages"
+  },
+  {
+   "id": "n_mm_coins",
+   "type": "concept",
+   "title": "Coins",
+   "description": "Coin values, counting money, making change.",
+   "tags": [
+    "measurement"
+   ],
+   "question": "",
+   "answer": "",
+   "parent_id": "w_mansion",
+   "place_id": "p_mm_measurement",
+   "asset_id": "a_mm_coins",
+   "transform": {
+    "position": [
+     -2,
+     0,
+     -2
+    ]
+   },
+   "topic": "coins"
+  },
+  {
+   "id": "n_mm_measurement",
+   "type": "concept",
+   "title": "Measurement",
+   "description": "Length, mass, capacity, using a ruler and scales.",
+   "tags": [
+    "measurement"
+   ],
+   "question": "",
+   "answer": "",
+   "parent_id": "w_mansion",
+   "place_id": "p_mm_measurement",
+   "asset_id": "a_mm_measurement",
+   "transform": {
+    "position": [
+     0,
+     0,
+     -2
+    ]
+   },
+   "topic": "measurement"
+  },
+  {
+   "id": "n_mm_time",
+   "type": "concept",
+   "title": "Time",
+   "description": "Clock faces, hours, half past, timetables.",
+   "tags": [
+    "measurement"
+   ],
+   "question": "",
+   "answer": "",
+   "parent_id": "w_mansion",
+   "place_id": "p_mm_measurement",
+   "asset_id": "a_mm_time",
+   "transform": {
+    "position": [
+     2,
+     0,
+     -2
+    ]
+   },
+   "topic": "time"
+  },
+  {
+   "id": "n_mm_area",
+   "type": "concept",
+   "title": "Area and perimeter",
+   "description": "Squares to cover a shape; distance round it.",
+   "tags": [
+    "measurement"
+   ],
+   "question": "",
+   "answer": "",
+   "parent_id": "w_mansion",
+   "place_id": "p_mm_measurement",
+   "asset_id": "a_mm_area",
+   "transform": {
+    "position": [
+     -2,
+     0,
+     0
+    ]
+   },
+   "topic": "area"
+  },
+  {
+   "id": "n_mm_volume",
+   "type": "concept",
+   "title": "Volume",
+   "description": "Cubes that fill a box.",
+   "tags": [
+    "measurement"
+   ],
+   "question": "",
+   "answer": "",
+   "parent_id": "w_mansion",
+   "place_id": "p_mm_measurement",
+   "asset_id": "a_mm_volume",
+   "transform": {
+    "position": [
+     2,
+     0,
+     0
+    ]
+   },
+   "topic": "volume"
+  },
+  {
+   "id": "n_mm_shapes",
+   "type": "concept",
+   "title": "Shapes and angles",
+   "description": "Sides, corners, right angles, sorting shapes.",
+   "tags": [
+    "geometry"
+   ],
+   "question": "",
+   "answer": "",
+   "parent_id": "w_mansion",
+   "place_id": "p_mm_geometry",
+   "asset_id": "a_mm_shapes",
+   "transform": {
+    "position": [
+     -2,
+     0,
+     -2
+    ]
+   },
+   "topic": "shapes"
+  },
+  {
+   "id": "n_mm_symmetry",
+   "type": "concept",
+   "title": "Symmetry",
+   "description": "Mirror lines and matching halves.",
+   "tags": [
+    "geometry"
+   ],
+   "question": "",
+   "answer": "",
+   "parent_id": "w_mansion",
+   "place_id": "p_mm_geometry",
+   "asset_id": "a_mm_symmetry",
+   "transform": {
+    "position": [
+     0,
+     0,
+     -2
+    ]
+   },
+   "topic": "symmetry"
+  },
+  {
+   "id": "n_mm_coordinates",
+   "type": "concept",
+   "title": "Coordinates",
+   "description": "Finding a point with two numbers on a grid.",
+   "tags": [
+    "geometry"
+   ],
+   "question": "",
+   "answer": "",
+   "parent_id": "w_mansion",
+   "place_id": "p_mm_geometry",
+   "asset_id": "a_mm_coordinates",
+   "transform": {
+    "position": [
+     2,
+     0,
+     -2
+    ]
+   },
+   "topic": "coordinates"
+  },
+  {
+   "id": "n_mm_patterns",
+   "type": "concept",
+   "title": "Patterns and algebra",
+   "description": "Repeating patterns, skip counting, missing numbers.",
+   "tags": [
+    "algebra"
+   ],
+   "question": "",
+   "answer": "",
+   "parent_id": "w_mansion",
+   "place_id": "p_mm_algebra",
+   "asset_id": "a_mm_patterns",
+   "transform": {
+    "position": [
+     -2,
+     0,
+     -2
+    ]
+   },
+   "topic": "patterns"
+  },
+  {
+   "id": "n_mm_data",
+   "type": "concept",
+   "title": "Data and graphs",
+   "description": "Tallies, pictographs, bar graphs, asking questions of data.",
+   "tags": [
+    "data analysis"
+   ],
+   "question": "",
+   "answer": "",
+   "parent_id": "w_mansion",
+   "place_id": "p_mm_data",
+   "asset_id": "a_mm_data",
+   "transform": {
+    "position": [
+     -2,
+     0,
+     -2
+    ]
+   },
+   "topic": "data"
+  },
+  {
+   "id": "n_mm_probability",
+   "type": "concept",
+   "title": "Probability",
+   "description": "How likely: certain, even, impossible.",
+   "tags": [
+    "data analysis"
+   ],
+   "question": "",
+   "answer": "",
+   "parent_id": "w_mansion",
+   "place_id": "p_mm_data",
+   "asset_id": "a_mm_probability",
+   "transform": {
+    "position": [
+     0,
+     0,
+     -2
+    ]
+   },
+   "topic": "probability"
+  },
+  {
+   "id": "n_mm_rowboat",
+   "type": "concept",
+   "title": "Row-Boat",
+   "description": "A river-crossing logic puzzle.",
+   "tags": [
+    "reasoning and puzzles"
+   ],
+   "question": "",
+   "answer": "",
+   "parent_id": "w_mansion",
+   "place_id": "p_mm_reasoning",
+   "asset_id": "a_mm_rowboat",
+   "transform": {
+    "position": [
+     -2,
+     0,
+     -2
+    ]
+   },
+   "topic": "rowboat"
   }
  ],
  "relationships": [
@@ -874,6 +1582,231 @@
    "kind": "note",
    "glyph": "",
    "color": "#b9a6e8",
+   "description": ""
+  },
+  {
+   "id": "a_mm_roman",
+   "type": "object",
+   "representation": "procedural",
+   "kind": "crown",
+   "glyph": "",
+   "color": "#3a86ff",
+   "description": ""
+  },
+  {
+   "id": "a_mm_exponents",
+   "type": "object",
+   "representation": "procedural",
+   "kind": "rocket",
+   "glyph": "",
+   "color": "#ff3b30",
+   "description": ""
+  },
+  {
+   "id": "a_mm_multiply",
+   "type": "object",
+   "representation": "procedural",
+   "kind": "gear",
+   "glyph": "",
+   "color": "#2fbf71",
+   "description": ""
+  },
+  {
+   "id": "a_mm_primes",
+   "type": "object",
+   "representation": "procedural",
+   "kind": "lamp",
+   "glyph": "",
+   "color": "#8e44ad",
+   "description": ""
+  },
+  {
+   "id": "a_mm_fractions",
+   "type": "object",
+   "representation": "procedural",
+   "kind": "apple",
+   "glyph": "",
+   "color": "#aeb4c6",
+   "description": ""
+  },
+  {
+   "id": "a_mm_placevalue",
+   "type": "object",
+   "representation": "procedural",
+   "kind": "book",
+   "glyph": "",
+   "color": "#aeb4c6",
+   "description": ""
+  },
+  {
+   "id": "a_mm_counting",
+   "type": "object",
+   "representation": "procedural",
+   "kind": "drum",
+   "glyph": "",
+   "color": "#aeb4c6",
+   "description": ""
+  },
+  {
+   "id": "a_mm_addition",
+   "type": "object",
+   "representation": "procedural",
+   "kind": "tree",
+   "glyph": "",
+   "color": "#aeb4c6",
+   "description": ""
+  },
+  {
+   "id": "a_mm_subtraction",
+   "type": "object",
+   "representation": "procedural",
+   "kind": "cup",
+   "glyph": "",
+   "color": "#aeb4c6",
+   "description": ""
+  },
+  {
+   "id": "a_mm_division",
+   "type": "object",
+   "representation": "procedural",
+   "kind": "heart",
+   "glyph": "",
+   "color": "#aeb4c6",
+   "description": ""
+  },
+  {
+   "id": "a_mm_factors",
+   "type": "object",
+   "representation": "procedural",
+   "kind": "key",
+   "glyph": "",
+   "color": "#aeb4c6",
+   "description": ""
+  },
+  {
+   "id": "a_mm_negative",
+   "type": "object",
+   "representation": "procedural",
+   "kind": "fish",
+   "glyph": "",
+   "color": "#aeb4c6",
+   "description": ""
+  },
+  {
+   "id": "a_mm_percentages",
+   "type": "object",
+   "representation": "procedural",
+   "kind": "globe",
+   "glyph": "",
+   "color": "#aeb4c6",
+   "description": ""
+  },
+  {
+   "id": "a_mm_coins",
+   "type": "object",
+   "representation": "procedural",
+   "kind": "chest",
+   "glyph": "",
+   "color": "#ffd400",
+   "description": ""
+  },
+  {
+   "id": "a_mm_measurement",
+   "type": "object",
+   "representation": "procedural",
+   "kind": "desk",
+   "glyph": "",
+   "color": "#aeb4c6",
+   "description": ""
+  },
+  {
+   "id": "a_mm_time",
+   "type": "object",
+   "representation": "procedural",
+   "kind": "clock",
+   "glyph": "",
+   "color": "#aeb4c6",
+   "description": ""
+  },
+  {
+   "id": "a_mm_area",
+   "type": "object",
+   "representation": "procedural",
+   "kind": "castle",
+   "glyph": "",
+   "color": "#aeb4c6",
+   "description": ""
+  },
+  {
+   "id": "a_mm_volume",
+   "type": "object",
+   "representation": "procedural",
+   "kind": "robot",
+   "glyph": "",
+   "color": "#aeb4c6",
+   "description": ""
+  },
+  {
+   "id": "a_mm_shapes",
+   "type": "object",
+   "representation": "procedural",
+   "kind": "house",
+   "glyph": "",
+   "color": "#aeb4c6",
+   "description": ""
+  },
+  {
+   "id": "a_mm_symmetry",
+   "type": "object",
+   "representation": "procedural",
+   "kind": "flower",
+   "glyph": "",
+   "color": "#aeb4c6",
+   "description": ""
+  },
+  {
+   "id": "a_mm_coordinates",
+   "type": "object",
+   "representation": "procedural",
+   "kind": "telescope",
+   "glyph": "",
+   "color": "#aeb4c6",
+   "description": ""
+  },
+  {
+   "id": "a_mm_patterns",
+   "type": "object",
+   "representation": "procedural",
+   "kind": "note",
+   "glyph": "",
+   "color": "#aeb4c6",
+   "description": ""
+  },
+  {
+   "id": "a_mm_data",
+   "type": "object",
+   "representation": "procedural",
+   "kind": "mountain",
+   "glyph": "",
+   "color": "#aeb4c6",
+   "description": ""
+  },
+  {
+   "id": "a_mm_probability",
+   "type": "object",
+   "representation": "procedural",
+   "kind": "planet",
+   "glyph": "",
+   "color": "#aeb4c6",
+   "description": ""
+  },
+  {
+   "id": "a_mm_rowboat",
+   "type": "object",
+   "representation": "procedural",
+   "kind": "boat",
+   "glyph": "",
+   "color": "#f39c12",
    "description": ""
   }
  ],

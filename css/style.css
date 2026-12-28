@@ -165,4 +165,10 @@ textarea { resize: vertical; min-height: 76px; }
   .stick { bottom: calc(var(--bar) + 22px + env(safe-area-inset-bottom)); }
   .two { grid-template-columns: 1fr; }
 }
+/* The Math Mansion: its topic cards, and the one-time offer to add it. */
+.topicLink { text-decoration: none; color: var(--ink); }
+.notBuilt { background: #eceae3; border: 2px dashed var(--ink); border-radius: 12px; padding: 8px 10px; font-weight: 700; }
+.offer { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--bar) + 24px + env(safe-area-inset-bottom)); width: min(460px, 94vw); z-index: 25;
+  background: rgba(255, 253, 247, .985); border: 2.5px solid var(--ink); border-radius: var(--r); box-shadow: var(--shadow); padding: 10px 14px; }
+.offer p { margin: 0 0 4px; font-weight: 700; }
 @media print { .gear, .drawer, .errorsPanel, .bar, .side, .stick, .top { display: none !important; } }
