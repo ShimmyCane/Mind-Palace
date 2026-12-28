@@ -11,7 +11,7 @@ html, body { height: 100%; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; overflow: hidden; color: var(--ink); font: 500 16px/1.45 Quicksand, "Avenir Next", system-ui, sans-serif;
-  background: linear-gradient(#c5ddf8 0%, #e9eefc 55%, #fdefe4 100%); touch-action: manipulation;
+  background: linear-gradient(#c3e2ee 0%, #e8f2f0 55%, #fdf0e2 100%); touch-action: manipulation;
   -webkit-user-select: none; user-select: none;
 }
 button, input, select, textarea { font: inherit; color: inherit; }

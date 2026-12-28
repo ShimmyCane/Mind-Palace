@@ -17,7 +17,7 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; overflow: hidden; }
 body {
-  background-color: var(--paper);
+  background-color: #f4f4ea;
   background-image: radial-gradient(var(--dot) 1px, transparent 1.5px);
   background-size: 12px 12px;
   color: var(--ink);

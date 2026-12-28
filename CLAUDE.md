@@ -5,7 +5,7 @@ Purpose: a memory palace to walk through. Each memory is a recognisable object i
 Track: A. Family play (studio depth in collapsed panels)
 
 - Design: `schematic.md` · Open work: `todo.md`
-- Q&A history: `convo/` (never compact; start a new version instead; latest v0.7)
+- Q&A history: `convo/` (never compact; start a new version instead; latest v0.8)
 - AI notes: `04 AI/Mind Palace/brief.md` and `lessons.md`
 - Shared conventions: root `CLAUDE.md` (public repo, privacy)
 

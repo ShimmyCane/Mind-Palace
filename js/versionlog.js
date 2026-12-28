@@ -3,6 +3,10 @@
   'use strict';
   var MP = window.MP = window.MP || {};
   MP.VERSION_LOG = [
+    { version: '0.5.1', date: '2026-12-28', changes: [
+      'The splat view is clear close up: walking to a memory shows the thing, the room and little-me instead of a blur.',
+      'On arrival the view turns so little-me does not stand in front of the thing.',
+      'The links to the topic sites on the Math Mansion map page work again.'] },
     { version: '0.5.0', date: '2026-12-28', changes: [
       'The Math Mansion is a world in your palace, over a bridge, with a room for each strand and a memory for each topic. A palace already on the device is offered it once, and Undo takes it away.',
       'Sign in with the family login to keep a second copy of your own palace in the family database and walk through the others (needs the database tables to be set up first).'] },

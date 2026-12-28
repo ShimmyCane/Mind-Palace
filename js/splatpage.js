@@ -4,7 +4,7 @@
   'use strict';
   var MP = window.MP, M = MP.Model, L = MP.Layout, S = MP.Splat, esc = MP.esc;
   var $ = function (id) { return document.getElementById(id); };
-  var BUDGET = { low: 80000, medium: 170000, high: 300000 }, FOV = 48 * Math.PI / 180, NEAR_TO_READ = 3.4;
+  var BUDGET = { low: 120000, medium: 200000, high: 300000 }, FOV = 48 * Math.PI / 180, NEAR_TO_READ = 3.4;
 
   var desc = null, scene = null, signs = [], gauss = null, ok = true;
   var cam = { target: [0, 0, 0], yaw: 0.6, pitch: 0.8, dist: 120 }, goal = { target: [0, 0, 0], yaw: 0.6, pitch: 0.8, dist: 120 }, eye = [0, 0, 0];
@@ -70,6 +70,25 @@
     follow = true; goal.dist = Math.min(Math.max(goal.dist, 8), 13); goal.pitch = Math.max(0.4, Math.min(goal.pitch, 0.75)); cam.dist = Math.min(cam.dist, 60);
     MP.sound('go');
   }
+  /* Where to look from on arrival: round to one side of little-me, so little-me does not stand in front of the thing.
+     Of the sides tried: the one with the fewest other objects in the way, then with open floor between the thing and
+     the camera (a wall or door frame close by would cover it), then the one nearest the room's door. */
+  function besideYaw(o) {
+    var r = desc.byId[o.roomId], door = Math.atan2(r.side[0], r.side[1]), mine = Math.atan2(av.pos[0] - o.pos[0], av.pos[2] - o.pos[2]);
+    var score = function (a) {
+      var sx = Math.sin(a), sz = Math.cos(a), blockers = 0;
+      desc.objects.forEach(function (q) {
+        if (q === o) return;
+        var dx = q.pos[0] - o.pos[0], dz = q.pos[2] - o.pos[2], along = dx * sx + dz * sz;
+        if (along > 0.5 && along < 7 && Math.abs(dx * sz - dz * sx) < 1.3) blockers++;
+      });
+      // How far from the thing to its room's wall, going that way. Past about 4, the wall is below the line of sight.
+      var exit = Math.min(Math.abs(sx) > 0.01 ? (r.half - (sx > 0 ? 1 : -1) * (o.pos[0] - r.pos[0])) / Math.abs(sx) : 99,
+        Math.abs(sz) > 0.01 ? (r.half - (sz > 0 ? 1 : -1) * (o.pos[2] - r.pos[2])) / Math.abs(sz) : 99);
+      return blockers * 10 + Math.max(0, 4 - exit) * 4 + Math.abs(Math.atan2(Math.sin(a - door), Math.cos(a - door)));
+    };
+    return [0.9, -0.9, 1.5, -1.5].map(function (k) { return mine + k; }).sort(function (a, b) { return score(a) - score(b); })[0];
+  }
   function stepAvatar(dt) {
     var moved = false, F = MP.Scene.FLOOR;
     if (av.travel) {
@@ -85,7 +104,7 @@
         av.travel = null;
         var f = desc.byId[tr.face];
         if (f && f.landmark) { goal.yaw = nearestTurn(f.landmark.yaw); goal.pitch = 0.3; goal.dist = 27; }      // stand back and look at the building
-        if (f && f.roomId) { av.heading = Math.atan2(f.pos[0] - av.pos[0], f.pos[2] - av.pos[2]); var r = desc.byId[f.roomId]; goal.yaw = nearestTurn(Math.atan2(r.side[0], r.side[1]) + 0.35); goal.pitch = 0.62; goal.dist = 9; }
+        if (f && f.roomId) { av.heading = Math.atan2(f.pos[0] - av.pos[0], f.pos[2] - av.pos[2]); goal.yaw = nearestTurn(besideYaw(f)); goal.pitch = 0.72; goal.dist = 9; }
         MP.sound('arrive'); if (tr.done) tr.done();
       }
     } else if (walk && (av.input[0] || av.input[1])) {
@@ -171,7 +190,11 @@
   function stepCamera(dt) {
     // On a phone the pop-up covers the lower half, so look a little below little-me to lift the scene above it.
     var there = selected && desc.byId[selected], house = there && there.landmark && !av.travel && Math.hypot(there.pos[0] - av.pos[0], there.pos[2] - av.pos[2]) < 1 ? there.landmark.pos : null;
-    if (follow) goal.target = house ? [house[0], house[1] + 3.5, house[2]] : [av.pos[0], av.pos[1] + 1.15 - (near && cssW <= 760 ? goal.dist * 0.26 : 0), av.pos[2]];
+    // Standing by a memory, look mostly at the memory: on a narrow screen a view centred on little-me leaves it at the edge.
+    var by = !av.travel && near && desc.byId[near], lean = by && by.roomId && near === selected && !walk ? 0.75 : 0;
+    var lift = near && cssW <= 760 ? goal.dist * (lean ? 0.14 : 0.26) : 0;
+    if (follow) goal.target = house ? [house[0], house[1] + 3.5, house[2]] : [av.pos[0] + (lean ? (by.pos[0] - av.pos[0]) * lean : 0),
+      av.pos[1] + 1.15 - lift, av.pos[2] + (lean ? (by.pos[2] - av.pos[2]) * lean : 0)];
     goal.dist = Math.max(follow ? 2.2 : 2.5, Math.min(700, goal.dist)); goal.pitch = Math.max(0.08, Math.min(1.5, goal.pitch));
     var k = 1 - Math.exp(-dt * 7), kt = follow ? 1 - Math.exp(-dt * 12) : k, before = cam.yaw + cam.pitch + cam.dist + cam.target[0] + cam.target[1] + cam.target[2];
     for (var i = 0; i < 3; i++) cam.target[i] += (goal.target[i] - cam.target[i]) * kt;
@@ -352,6 +375,7 @@
       S.setBlocks(blockMats());
       // Fog of war: what little-me can see stays lit; beyond it the palace fades to black. Zooming out widens the view a little.
       S.setFog(fogRadius(), [av.pos[0], av.pos[1] + 1, av.pos[2]]);
+      S.setNear(Math.min(cam.dist * 0.72, 8));
       S.draw(); placeSigns();
     } catch (e) { MP.logError('draw: ' + e.message); ok = false; }
   }
