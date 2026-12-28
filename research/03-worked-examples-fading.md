@@ -11,12 +11,16 @@ For a parent: do one together, let the child finish the next one's last step, th
 
 ## Sources
 
+**Barbieri, Miller-Cotto, Clerjuste and Chawla 2023** ([record](https://eric.ed.gov/?id=EJ1364058)). Review (meta-analysis). Abstract only.
+- Says: across 55 studies, from primary school to college, worked examples helped maths performance by a medium amount (g = 0.48). Correct examples alone did better than wrong ones. Adding "explain this step to yourself" prompts went with a smaller benefit.
+- Does not show: the figure for young children alone, or anything about fading.
+
 **US Institute of Education Sciences practice guide 2007** ([link](https://files.eric.ed.gov/fulltext/ED498555.pdf)). Teaching body guidance. Full text.
 - Says: alternate solved examples with problems to try, and fade the steps as skill grows. The panel rated the evidence for alternating "moderate". Its example study is algebra with 13 to 15 year olds.
 - Does not show: how fast to fade, or results for early primary years.
 
 **Booth, McGinn, Young and Barbieri 2015** ([link](https://files.eric.ed.gov/fulltext/ED566953.pdf)). Review (narrative, not a pooled analysis). Full text (author copy).
-- Says: studying examples beats long strings of practice for newcomers. Fading, asking "why does this step work?", showing a wrong solution to find, and comparing two solutions each help with different aims.
+- Says: studying examples beats long strings of practice for newcomers. Fading, asking "why does this step work?" (but see the self-explanation result above), showing a wrong solution to find, and comparing two solutions each help with different aims.
 - Does not show: effect sizes for young children. It mainly draws on laboratory and secondary work.
 
 **Miller-Cotto and Medrano 2025** ([link](https://pmc.ncbi.nlm.nih.gov/articles/PMC12879535/)). Single study, pupils randomly assigned. Full text.
@@ -24,7 +28,7 @@ For a parent: do one together, let the child finish the next one's last step, th
 - Does not show: a firm ranking. Only 73 finished, the authors say the study was underpowered, and those figures are each group's own gain, not a head-to-head difference.
 
 ## Not opened
-- Barbieri and others 2023, meta-analysis of worked examples in maths ([link](https://link.springer.com/article/10.1007/s10648-023-09745-1)): the site returned an error. This is the most important one to read next.
+- The full text of Barbieri and others ([link](https://link.springer.com/article/10.1007/s10648-023-09745-1)): the site returned an error. Read it next, for results by age.
 - Tetzlaff and others 2025, meta-analysis of "help that suits beginners can hinder experts" ([link](https://doi.org/10.1016/j.learninstruc.2025.102142)): the publisher's site is blocked here.
 - Renkl and others 2002, the classic fading study: not reached.
 

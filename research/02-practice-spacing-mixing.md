@@ -4,7 +4,7 @@ Checked 2026-12-28. "Full text" means the whole document was downloaded and the 
 
 ## Short answer
 - **Spreading practice out helps in classrooms on average, but less surely for young children.**
-- **Mixing kinds of problem has one large, good trial, with 12 to 13 year olds.** Nothing opened here tests it in the early years.
+- **Mixing kinds of problem has one large, good trial, with 12 to 13 year olds.** One smaller trial with 8 to 10 year olds also points that way. Nothing opened here tests it in maths below age 8.
 - **Piling on more of the same in one sitting fades fast** (shown with college students and facts, not children and sums).
 - **No source gives a right number of sums.** Treat any such number as a guess.
 
@@ -19,6 +19,10 @@ For a parent: a few questions now, the same kind again next week, and once a chi
 **Rohrer, Dedrick, Hartwig and Cheung 2020, mixed practice** ([link](https://files.eric.ed.gov/fulltext/ED595322.pdf)). Single study, randomised by class, planned in advance. Full text (author copy).
 - Says: 787 pupils aged about 12 to 13. A month later, on a surprise test, mixed practice scored 61% and blocked practice 38% (d = 0.83). Teachers said it felt a bit harder and took longer.
 - Does not show: anything about younger children, or how much is due to mixing and how much to the spacing that mixing brings with it.
+
+**Nemeth and others 2019, subtraction at ages 8 to 10** ([link](https://pmc.ncbi.nlm.nih.gov/articles/PMC6385790/), [correction](https://pmc.ncbi.nlm.nih.gov/articles/PMC6813467/)). Single study, pupils randomly assigned. Abstract and parts of the full text.
+- Says: 236 German third graders learned several ways to subtract over 14 lessons, mixed or one at a time. The mixed group chose a fitting method more often, still visible five weeks later. The correction changes how an earlier review is reported, not the trial's results.
+- Does not show: that they got more sums right (choice of method and accuracy were measured apart). The mixed group was also prompted to compare methods, so mixing alone was not tested.
 
 **Ebersbach and Barzagar Nazari 2020** ([link](https://pmc.ncbi.nlm.nih.gov/articles/PMC7201105/)). Single study. Abstract.
 - Says: 235 university students practising one maths procedure got no benefit from spacing after one or five weeks.
