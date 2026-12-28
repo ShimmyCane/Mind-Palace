@@ -1,0 +1,464 @@
+{
+ "_about": {
+  "updated": "2026-12-28",
+  "note": "A register of things to explore next. The order of the top ten is judgement: it rests on the Index survey of 2026-12-25, not on studies of which topic to teach first.",
+  "who": "alone, family, or \"alone or family\"",
+  "screen": "true if a screen is needed",
+  "state": "stub (a flag on the map, not built), planned (in that repo's own list), suggested (from the survey or research, not yet in the repo's list)",
+  "left_out": "Repositories whose names contain a first name, and games."
+ },
+ "top_ten": [
+  {
+   "rank": 1,
+   "id": "child-feedback",
+   "reason": "Cheap, and every later choice gets easier once we know what was finished, skipped or asked for again."
+  },
+  {
+   "rank": 2,
+   "id": "mansion-division",
+   "reason": "Not taught anywhere; the Multiply pictures give a ready starting point. Do it with real objects first."
+  },
+  {
+   "rank": 3,
+   "id": "mansion-fractions",
+   "reason": "Not taught anywhere; percentages and recipes build on it."
+  },
+  {
+   "rank": 4,
+   "id": "mansion-placevalue",
+   "reason": "Missing as its own idea, and later sums lean on it."
+  },
+  {
+   "rank": 5,
+   "id": "kangaroo-spatial",
+   "reason": "Already planned, and works with paper and cubes."
+  },
+  {
+   "rank": 6,
+   "id": "kangaroo-try-sheets",
+   "reason": "Hundreds of sheets exist; a few tried ones beat more new ones."
+  },
+  {
+   "rank": 7,
+   "id": "planes-fold-fly",
+   "reason": "Guess, fly, measure: ready to try off screen."
+  },
+  {
+   "rank": 8,
+   "id": "voice-next-tale",
+   "reason": "Telling a tale back practises meaning, which the survey finds thin."
+  },
+  {
+   "rank": 9,
+   "id": "chinese-sentences",
+   "reason": "Fills the gap between words and stories."
+  },
+  {
+   "rank": 10,
+   "id": "coins-pay-exactly",
+   "reason": "Small, researched already, and feeds subtraction."
+  }
+ ],
+ "stubs": [
+  {
+   "id": "mansion-fractions",
+   "name": "Fractions",
+   "repo": "Mind-Palace",
+   "file": "mansion/data/topics.json",
+   "why": "Named in the survey as not taught anywhere; equal parts can be cut from real food and paper.",
+   "who": "family",
+   "screen": false,
+   "state": "stub"
+  },
+  {
+   "id": "mansion-placevalue",
+   "name": "Place value",
+   "repo": "Mind-Palace",
+   "file": "mansion/data/topics.json",
+   "why": "Its own idea that later number work leans on; the survey says no repo teaches it on its own.",
+   "who": "family",
+   "screen": false,
+   "state": "stub"
+  },
+  {
+   "id": "mansion-shapes",
+   "name": "Shapes and angles",
+   "repo": "Mind-Palace",
+   "file": "mansion/data/topics.json",
+   "why": "Sorting shapes and finding right angles around the house.",
+   "who": "family",
+   "screen": false,
+   "state": "stub"
+  },
+  {
+   "id": "mansion-measurement",
+   "name": "Measurement",
+   "repo": "Mind-Palace",
+   "file": "mansion/data/topics.json",
+   "why": "Guess, then measure real things; the survey lists this as a gap.",
+   "who": "family",
+   "screen": false,
+   "state": "stub"
+  },
+  {
+   "id": "mansion-time",
+   "name": "Time",
+   "repo": "Mind-Palace",
+   "file": "mansion/data/topics.json",
+   "why": "Reading a real clock and planning the day.",
+   "who": "family",
+   "screen": false,
+   "state": "stub"
+  },
+  {
+   "id": "mansion-patterns",
+   "name": "Patterns and algebra",
+   "repo": "Mind-Palace",
+   "file": "mansion/data/topics.json",
+   "why": "Make and continue patterns; a first step towards missing numbers.",
+   "who": "alone or family",
+   "screen": false,
+   "state": "stub"
+  },
+  {
+   "id": "mansion-data",
+   "name": "Data and graphs",
+   "repo": "Mind-Palace",
+   "file": "mansion/data/topics.json",
+   "why": "Tally something real, then ask a question of it.",
+   "who": "family",
+   "screen": false,
+   "state": "stub"
+  },
+  {
+   "id": "mansion-counting",
+   "name": "Counting",
+   "repo": "Mind-Palace",
+   "file": "mansion/data/topics.json",
+   "why": "The ground under addition; counting on and back with objects.",
+   "who": "family",
+   "screen": false,
+   "state": "stub"
+  },
+  {
+   "id": "mansion-addition",
+   "name": "Addition",
+   "repo": "Mind-Palace",
+   "file": "mansion/data/topics.json",
+   "why": "A good first trial of a solved example that fades, one step at a time.",
+   "who": "alone or family",
+   "screen": true,
+   "state": "stub"
+  },
+  {
+   "id": "mansion-subtraction",
+   "name": "Subtraction",
+   "repo": "Mind-Palace",
+   "file": "mansion/data/topics.json",
+   "why": "Taking away and difference; counting up links it to coin change.",
+   "who": "alone or family",
+   "screen": true,
+   "state": "stub"
+  },
+  {
+   "id": "mansion-division",
+   "name": "Division",
+   "repo": "Mind-Palace",
+   "file": "mansion/data/topics.json",
+   "why": "Named in the survey as not taught anywhere; sharing and grouping can reuse the Multiply pictures.",
+   "who": "family",
+   "screen": false,
+   "state": "stub"
+  },
+  {
+   "id": "mansion-factors",
+   "name": "Factors and multiples",
+   "repo": "Mind-Palace",
+   "file": "mansion/data/topics.json",
+   "why": "Which numbers divide exactly; bridges Multiply, division and Primes.",
+   "who": "alone or family",
+   "screen": true,
+   "state": "stub"
+  },
+  {
+   "id": "mansion-negative",
+   "name": "Negative numbers",
+   "repo": "Mind-Palace",
+   "file": "mansion/data/topics.json",
+   "why": "Numbers below zero; can reuse a number line.",
+   "who": "alone",
+   "screen": true,
+   "state": "stub"
+  },
+  {
+   "id": "mansion-percentages",
+   "name": "Percentages",
+   "repo": "Mind-Palace",
+   "file": "mansion/data/topics.json",
+   "why": "Parts of a hundred; better after fractions.",
+   "who": "family",
+   "screen": true,
+   "state": "stub"
+  },
+  {
+   "id": "mansion-symmetry",
+   "name": "Symmetry",
+   "repo": "Mind-Palace",
+   "file": "mansion/data/topics.json",
+   "why": "Mirror a drawing or fold paper and check.",
+   "who": "alone or family",
+   "screen": false,
+   "state": "stub"
+  },
+  {
+   "id": "mansion-coordinates",
+   "name": "Coordinates",
+   "repo": "Mind-Palace",
+   "file": "mansion/data/topics.json",
+   "why": "Hide and find on a grid.",
+   "who": "family",
+   "screen": false,
+   "state": "stub"
+  },
+  {
+   "id": "mansion-area",
+   "name": "Area and perimeter",
+   "repo": "Mind-Palace",
+   "file": "mansion/data/topics.json",
+   "why": "Cover with squares, walk round the edge; keeps the two ideas apart.",
+   "who": "family",
+   "screen": false,
+   "state": "stub"
+  },
+  {
+   "id": "mansion-volume",
+   "name": "Volume",
+   "repo": "Mind-Palace",
+   "file": "mansion/data/topics.json",
+   "why": "Fill a box with cubes and guess first.",
+   "who": "family",
+   "screen": false,
+   "state": "stub"
+  },
+  {
+   "id": "mansion-probability",
+   "name": "Probability",
+   "repo": "Mind-Palace",
+   "file": "mansion/data/topics.json",
+   "why": "Roll, tally, compare with the guess.",
+   "who": "family",
+   "screen": false,
+   "state": "stub"
+  },
+  {
+   "id": "child-feedback",
+   "name": "Record what a child thought, by sheet code",
+   "repo": "Index",
+   "file": "03 Projects/My Curiosities/planning/repo_map.md",
+   "why": "The survey ranks it the biggest gap; it tells us which other entry to build. No names, scores or photos.",
+   "who": "family",
+   "screen": false,
+   "state": "suggested"
+  },
+  {
+   "id": "chinese-sentences",
+   "name": "Sentences in Chinese, between words and stories",
+   "repo": "Index",
+   "file": "03 Projects/My Curiosities/capabilities/Chinese/README.md",
+   "why": "The survey finds nothing between words and stories. The card lists what the worksheet tools can make.",
+   "who": "family",
+   "screen": false,
+   "state": "suggested"
+  },
+  {
+   "id": "palace-real-recall",
+   "name": "Test a memory palace against a plain list, days later",
+   "repo": "Mind-Palace",
+   "file": "research/04-memory-palaces.md",
+   "why": "Evidence for children is thin; a small home trial would show whether it helps here.",
+   "who": "family",
+   "screen": false,
+   "state": "suggested"
+  },
+  {
+   "id": "palace-import-real",
+   "name": "Try the mind-map import on a real export",
+   "repo": "Mind-Palace",
+   "file": "todo.md",
+   "why": "Built and tried only on made-up text.",
+   "who": "alone",
+   "screen": true,
+   "state": "planned"
+  },
+  {
+   "id": "multiply-hint",
+   "name": "A hint button in each Multiply view",
+   "repo": "Multiply",
+   "file": "TODO.md",
+   "why": "Help only when asked, one sentence, never the answer.",
+   "who": "alone",
+   "screen": true,
+   "state": "planned"
+  },
+  {
+   "id": "multiply-skipcount",
+   "name": "Skip-count aloud with number-line hops",
+   "repo": "Multiply",
+   "file": "TODO.md",
+   "why": "Joins counting to multiplying.",
+   "who": "alone or family",
+   "screen": true,
+   "state": "planned"
+  },
+  {
+   "id": "primes-hundred-chart",
+   "name": "Hundred-chart sieve",
+   "repo": "Primes",
+   "file": "TODO.md",
+   "why": "Crossing out multiples shows what a prime is.",
+   "who": "alone",
+   "screen": true,
+   "state": "planned"
+  },
+  {
+   "id": "primes-factor-pairs",
+   "name": "Find all the factor pairs",
+   "repo": "Primes",
+   "file": "TODO.md",
+   "why": "Bridges to the factors stub.",
+   "who": "alone or family",
+   "screen": true,
+   "state": "planned"
+  },
+  {
+   "id": "exponents-guess",
+   "name": "Guess where a number sits before the line slides there",
+   "repo": "Exponents",
+   "file": "TODO.md",
+   "why": "Guess first, then see.",
+   "who": "alone",
+   "screen": true,
+   "state": "planned"
+  },
+  {
+   "id": "roman-merge",
+   "name": "Merging tiles with Roman numerals",
+   "repo": "Roman-Numerals",
+   "file": "TODO.md",
+   "why": "Practice inside a game; idea only so far.",
+   "who": "alone",
+   "screen": true,
+   "state": "planned"
+  },
+  {
+   "id": "coins-watch",
+   "name": "Watch a child use the Coins start screen",
+   "repo": "Coins",
+   "file": "TODO.md",
+   "why": "The repo itself says to build nothing else on guesses.",
+   "who": "family",
+   "screen": true,
+   "state": "planned"
+  },
+  {
+   "id": "coins-pay-exactly",
+   "name": "A \"pay exactly\" stage before change-making",
+   "repo": "Coins",
+   "file": "TODO.md",
+   "why": "A smaller step before giving change; already researched in that repo.",
+   "who": "alone",
+   "screen": true,
+   "state": "planned"
+  },
+  {
+   "id": "rowboat-preview",
+   "name": "Show who would be left on each bank before the boat leaves",
+   "repo": "Row-Boat",
+   "file": "TODO.md",
+   "why": "Plan before moving; only on request.",
+   "who": "alone",
+   "screen": true,
+   "state": "planned"
+  },
+  {
+   "id": "kangaroo-spatial",
+   "name": "Spatial questions: folding, cubes, mirror pictures",
+   "repo": "Learning-Kangaroo",
+   "file": "todo.md",
+   "why": "A large part of the contest; can be done with real paper and cubes.",
+   "who": "alone or family",
+   "screen": false,
+   "state": "planned"
+  },
+  {
+   "id": "kangaroo-try-sheets",
+   "name": "Print one sheet per level, try them, mark the results",
+   "repo": "Learning-Kangaroo",
+   "file": "todo.md",
+   "why": "Turns a large stock of sheets into evidence.",
+   "who": "family",
+   "screen": false,
+   "state": "planned"
+  },
+  {
+   "id": "planes-fold-fly",
+   "name": "Fold test planes, guess, fly and log",
+   "repo": "Paper-Airplanes",
+   "file": "todo.md",
+   "why": "Real measuring with a prediction; away from the screen.",
+   "who": "family",
+   "screen": false,
+   "state": "planned"
+  },
+  {
+   "id": "drawing-values",
+   "name": "A light-to-dark value scale sheet",
+   "repo": "Learning-to-Draw",
+   "file": "todo.md",
+   "why": "Short and hands-on. New sheets are paused there until the owner says what was wrong with old ones.",
+   "who": "alone",
+   "screen": false,
+   "state": "planned"
+  },
+  {
+   "id": "story-openings",
+   "name": "More story openings for older readers",
+   "repo": "StoryTime",
+   "file": "todo.md",
+   "why": "Keeps telling stories fresh.",
+   "who": "family",
+   "screen": true,
+   "state": "planned"
+  },
+  {
+   "id": "voice-next-tale",
+   "name": "Write the next tale, then ask for it to be told back",
+   "repo": "Voice",
+   "file": "story_list.md",
+   "why": "The tale list is in the repo; telling it back is the survey's suggested next step.",
+   "who": "family",
+   "screen": true,
+   "state": "planned"
+  },
+  {
+   "id": "adventure-story-page",
+   "name": "A page to rebuild old made-up car-ride stories",
+   "repo": "Adventure",
+   "file": "todo.md",
+   "why": "The child helps write the world.",
+   "who": "family",
+   "screen": true,
+   "state": "planned"
+  },
+  {
+   "id": "growth-rabbit-3d",
+   "name": "Run the rabbit world in 3-D, with a guess first",
+   "repo": "Growth",
+   "file": "todo.md",
+   "why": "Cause and effect over time.",
+   "who": "family",
+   "screen": true,
+   "state": "planned"
+  }
+ ]
+}
