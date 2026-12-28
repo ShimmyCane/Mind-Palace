@@ -6,7 +6,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var BUDGET = { low: 120000, medium: 200000, high: 300000 }, FOV = 48 * Math.PI / 180, NEAR_TO_READ = 3.4;
 
-  var desc = null, scene = null, signs = [], gauss = null, ok = true;
+  var open = null, desc = null, scene = null, signs = [], gauss = null, ok = true;
   var cam = { target: [0, 0, 0], yaw: 0.6, pitch: 0.8, dist: 120 }, goal = { target: [0, 0, 0], yaw: 0.6, pitch: 0.8, dist: 120 }, eye = [0, 0, 0];
   var av = { pos: [0, MP.Scene.FLOOR, 4.5], heading: 0, travel: null, input: [0, 0], bob: 0 };
   var follow = false, walk = false, wander = null, dirty = true, lastT = 0, near = null, nearOpen = false, results = [], selected = null, cssW = 1, cssH = 1;
@@ -30,13 +30,15 @@
   }
   function rebuild() {
     desc = L.build(M.data);
-    scene = MP.Scene.build(desc, MP.objectShapes);
-    var deco = MP.Scene.decorate(desc);                 // trees, and the things that move
+    open = MP.settings.foldWorlds ? worldHere() : null;
+    scene = MP.Scene.build(folded(desc), MP.objectShapes);
+    if (open) foldAway(scene);
+    var deco = MP.Scene.decorate(open ? { worlds: [desc.byId[open]], rooms: desc.rooms } : desc);     // trees, and the things that move
     motions = deco.motions;
     var meShapes = MP.Scene.avatar(); meShapes.forEach(function (sh) { sh.group = 1; });   // little-me is block 1
     var world = MP.Gauss.build(scene.shapes.concat(deco.shapes), { budget: BUDGET[MP.settings.quality] || BUDGET.medium, fuzzOf: fuzzOf,
       // Memory objects get the most splats, moving things many, rooms the usual amount, the big islands fewer.
-      detailOf: function (sh) { if (sh.group > 1 || sh.landmark) return 3; return sh.pick && M.node(sh.pick) ? 5 : sh.pick && M.world(sh.pick) ? 0.3 : 1; } });
+      detailOf: function (sh) { if (sh.folded) return 0.3; if (sh.group > 1 || sh.landmark) return 3; return sh.pick && M.node(sh.pick) ? 5 : sh.pick && M.world(sh.pick) ? 0.3 : 1; } });
     var me = MP.Gauss.build(meShapes, { budget: 6000, density: 1600, seed: 7 });
     gauss = MP.Gauss.join(world, me);
     if (ok) S.setData(gauss);
@@ -44,6 +46,41 @@
     $('howNumbers').textContent = 'This palace is ' + gauss.n.toLocaleString() + ' blobs made from ' + scene.shapes.length + ' simple shapes.';
     $('aboutLine').textContent = 'Mind Palace ' + MP.VERSION + ' · ' + M.data.worlds.length + ' worlds, ' + M.data.places.length + ' rooms, ' + M.data.nodes.length + ' memories.';
     $('whose').textContent = MP.palaces.current().name.toUpperCase();
+  }
+  /* ---------- folded worlds: only the world little-me is in is drawn in full, like a mind map's closed branches ---------- */
+  function worldHere() {
+    var w = desc.byId[open] && desc.byId[open].radius ? desc.byId[open] : null, at = L.worldAt(desc, av.pos[0], av.pos[2]);
+    return (at || w || desc.worlds[0] || {}).id || null;      // on a bridge the last world stays open
+  }
+  function shown(worldId) { return !open || worldId === open; }
+  function folded(d) {
+    if (!open) return d;
+    var keep = function (x) { return shown(x.worldId); };
+    return { worlds: d.worlds, rooms: d.rooms.filter(keep), objects: d.objects.filter(keep), paths: d.paths.filter(keep), bridges: d.bridges, byId: d.byId };
+  }
+  function dim(hex) {
+    var n = parseInt(hex.slice(1), 16), f = function (v) { return Math.round(v * 0.45 + 12); };
+    return '#' + ((1 << 24) + (f(n >> 16) << 16) + (f((n >> 8) & 255) << 8) + f(n & 255)).toString(16).slice(1);
+  }
+  /* A closed world keeps its island, building and name, dimmed, with its rooms as bare floors and a count of what is inside. */
+  function foldAway(sc) {
+    sc.shapes.forEach(function (sh) { var w = desc.byId[sh.pick]; if (w && w.radius && !shown(w.id)) { sh.color = dim(sh.color); sh.folded = true; sh.landmark = false; } });
+    desc.rooms.forEach(function (r) {
+      if (!shown(r.worldId)) sc.shapes.push({ t: 'box', color: '#8f89a8', xf: { b: [1, 0, 0, 0, 1, 0, 0, 0, 1], o: [r.pos[0], r.pos[1] + 0.1, r.pos[2]] }, size: [r.half * 2, 0.16, r.half * 2], pick: r.worldId, folded: true });
+    });
+    sc.signs.forEach(function (s) {
+      if (s.kind !== 'world' || shown(s.id)) return;
+      var n = desc.objects.filter(function (o) { return o.worldId === s.id; }).length;
+      s.text += ' ▸ ' + n; s.kind = 'world closed';
+    });
+  }
+  /* Little-me has walked into another world: open it. A world only passed through on the way is left closed. */
+  function openWorld() {
+    if (!MP.settings.foldWorlds || !desc.worlds.length) return;
+    var w = worldHere(); if (w === open) return;
+    var to = av.travel && av.travel.face && desc.byId[av.travel.face];
+    if (to && (to.worldId || to.id) !== w) return;
+    rebuild();
   }
   /* The palace changed (loaded, the mansion added or undone): draw it again. */
   function changed(why) {
@@ -256,9 +293,11 @@
   function tap(x, y) {
     var best = null, bd = 46;
     desc.objects.forEach(function (o) {
+      if (!shown(o.worldId)) return;
       var p = S.toScreen([o.pos[0], o.pos[1] + 1.1, o.pos[2]], cssW, cssH); if (!p) return;
       var d = Math.hypot(p.x - x, p.y - y); if (d < bd) { bd = d; best = o.id; }
     });
+    if (!best) signs.forEach(function (s) { if (s.kind === 'world closed' && s.screen && Math.abs(s.screen.x - x) < 70 && Math.abs(s.screen.y - y) < 40) best = s.id; });
     if (best) { goTo(best); return; }
     if (!walk) return;
     var r = S.ray(x, y, cssW, cssH, eye), floor = av.pos[1] - MP.Scene.FLOOR; if (r.d[1] > -0.02) return;
@@ -305,7 +344,7 @@
       b.addEventListener('click', function () {
         var key = b.parentElement.dataset.key, v = b.dataset.v; MP.settings[key] = (v === '0' || v === '1') ? +v : v;
         MP.saveSettings(); renderSettings(); MP.sound('tap');
-        if (key === 'quality' || key === 'fuzzByPractice') { resize(); rebuild(); } else dirty = true;
+        if (key === 'quality' || key === 'fuzzByPractice' || key === 'foldWorlds') { resize(); rebuild(); } else dirty = true;
       });
     });
     $('fuzz').addEventListener('input', function (e) {
@@ -368,7 +407,7 @@
     var dt = Math.min(0.05, (t - lastT) / 1000 || 0.016); lastT = t;
     if (!desc || !ok) return;
     try {
-      stepAvatar(dt); stepCamera(dt); updateNear();
+      stepAvatar(dt); openWorld(); stepCamera(dt); updateNear();
       if (MP.settings.animate && motions.length) { clock += dt; dirty = true; }     // moving things keep the picture changing
       if (!dirty) return;
       dirty = false;
@@ -429,7 +468,7 @@
     stick.addEventListener('pointerup', stickEnd); stick.addEventListener('pointercancel', stickEnd);
 
     MP.debug = function () {
-      return { version: MP.VERSION, ok: ok, splats: gauss ? gauss.n : 0, shapes: scene ? scene.shapes.length : 0, signs: signs.filter(function (s) { return s.shown; }).length,
+      return { version: MP.VERSION, ok: ok, open: open, splats: gauss ? gauss.n : 0, shapes: scene ? scene.shapes.length : 0, signs: signs.filter(function (s) { return s.shown; }).length,
         cam: { yaw: goal.yaw, pitch: goal.pitch, dist: goal.dist, target: goal.target.slice() }, avatar: av.pos.slice(), traveling: !!av.travel, follow: follow, walk: walk,
         wander: !!wander, near: near, nearOpen: nearOpen, moving: motions.length, clock: +clock.toFixed(2), fogR: fogRadius(), results: results.map(function (r) { return r.id; }), errors: MP.errors.slice(), palace: MP.palaces.current() };
     };

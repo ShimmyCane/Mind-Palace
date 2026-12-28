@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Patrick+Hand&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=0.6.0">
-  <link rel="stylesheet" href="css/splat.css?v=0.6.0">
+  <link rel="stylesheet" href="css/style.css?v=0.7.0">
+  <link rel="stylesheet" href="css/splat.css?v=0.7.0">
 </head>
 <body class="splatPage">
   <canvas id="scene" aria-label="Your mind palace, drawn with Gaussian splats"></canvas>
@@ -54,6 +54,8 @@
     <div class="setting"><label for="fuzz">Fuzziness <b id="fuzzVal"></b></label>
       <input id="fuzz" type="range" min="0" max="100" step="5">
       <small>How vague the palace looks. 0 is crisp.</small></div>
+    <div class="setting"><label>Other worlds</label><div class="seg" data-key="foldWorlds"><button type="button" data-v="1">Folded</button><button type="button" data-v="0">Open</button></div>
+      <small>Folded: only the world you are in shows its things. Walk into another to open it.</small></div>
     <div class="setting"><label>Fog of war</label><div class="seg" data-key="fog"><button type="button" data-v="1">On</button><button type="button" data-v="0">Off</button></div>
       <small>Outside what little-me can see, the palace fades to black.</small></div>
     <div class="setting"><label for="sight">How far you can see <b id="sightVal"></b></label><input id="sight" type="range" min="10" max="100" step="5"></div>
@@ -89,26 +91,26 @@
   </aside>
   <div id="errorsPanel" class="errorsPanel" hidden></div>
 
-  <script src="js/core.js?v=0.6.0"></script>
-  <script src="js/model.js?v=0.6.0"></script>
-  <script src="mansion/js/topics_data.js?v=0.6.0"></script>
-  <script src="js/landmarks.js?v=0.6.0"></script>
-  <script src="js/mansion.js?v=0.6.0"></script>
-  <script src="js/sample.js?v=0.6.0"></script>
-  <script src="js/layout.js?v=0.6.0"></script>
-  <script src="js/objects_data.js?v=0.6.0"></script>
-  <script src="js/scene.js?v=0.6.0"></script>
-  <script src="js/gauss.js?v=0.6.0"></script>
-  <script src="js/splatview.js?v=0.6.0"></script>
-  <script src="js/audio.js?v=0.6.0"></script>
-  <script src="js/versionlog.js?v=0.6.0"></script>
-  <script src="js/notes.js?v=0.6.0"></script>
-  <script src="js/offer.js?v=0.6.0"></script>
-  <script src="js/xmind.js?v=0.6.0"></script>
-  <script src="js/mindview.js?v=0.6.0"></script>
-  <script src="js/cloud.js?v=0.6.0"></script>
-  <script src="js/sync.js?v=0.6.0"></script>
-  <script src="js/account.js?v=0.6.0"></script>
-  <script src="js/splatpage.js?v=0.6.0"></script>
+  <script src="js/core.js?v=0.7.0"></script>
+  <script src="js/model.js?v=0.7.0"></script>
+  <script src="mansion/js/topics_data.js?v=0.7.0"></script>
+  <script src="js/landmarks.js?v=0.7.0"></script>
+  <script src="js/mansion.js?v=0.7.0"></script>
+  <script src="js/sample.js?v=0.7.0"></script>
+  <script src="js/layout.js?v=0.7.0"></script>
+  <script src="js/objects_data.js?v=0.7.0"></script>
+  <script src="js/scene.js?v=0.7.0"></script>
+  <script src="js/gauss.js?v=0.7.0"></script>
+  <script src="js/splatview.js?v=0.7.0"></script>
+  <script src="js/audio.js?v=0.7.0"></script>
+  <script src="js/versionlog.js?v=0.7.0"></script>
+  <script src="js/notes.js?v=0.7.0"></script>
+  <script src="js/offer.js?v=0.7.0"></script>
+  <script src="js/xmind.js?v=0.7.0"></script>
+  <script src="js/mindview.js?v=0.7.0"></script>
+  <script src="js/cloud.js?v=0.7.0"></script>
+  <script src="js/sync.js?v=0.7.0"></script>
+  <script src="js/account.js?v=0.7.0"></script>
+  <script src="js/splatpage.js?v=0.7.0"></script>
 </body>
 </html>

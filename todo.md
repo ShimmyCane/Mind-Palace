@@ -1,5 +1,10 @@
 # Mind Palace — to do
 
+## 0.7.0 (2026-12-28)
+- [x] Worlds fold: only the one little-me is in is drawn in full.
+- [ ] On a real iPad: is there a pause on entering a world?
+- [ ] Interests as one world is still crowded. Adding each group as its own world lets folding thin it.
+
 ## 0.6.0 (2026-12-28)
 - [x] XMind reader in ⚙️: the palace as a mind map, any `.xmind` file, save, and add a branch to the palace.
 - [x] Settings in collapsible panels.

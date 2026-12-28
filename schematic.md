@@ -155,6 +155,17 @@ Little-me is the last block of splats; the shader moves and turns that block. Th
 
 Not this: not trained from photos, no view-dependent colour, no walls in the way, no editing (use Build).
 
+## Folded worlds (0.7.0)
+
+Jimmy (2026-12-28): explore worlds without everything showing at once, like collapsed branches in XMind.
+
+| World | Drawn as |
+|---|---|
+| The one little-me is in (on a bridge: the last one) | Everything: rooms, objects, names, trees and moving things |
+| Every other | Island, building and name, dimmed; rooms as bare floors; the number of memories after the name |
+
+It opens when little-me walks in (a world only passed through stays closed). Tapping a closed name walks there. ⚙️, How it looks, Other worlds: Folded / Open. Search and the mind map still cover everything. Splat view only (`splatpage.js` `folded`, `foldAway`, `openWorld`); not Build, not Godot. The splats are built again on entering, which may pause briefly on a slow device.
+
 ## Mind maps (0.6.0)
 
 ⚙️ → Mind map (XMind reader), on both pages.

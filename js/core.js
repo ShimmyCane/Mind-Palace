@@ -4,7 +4,7 @@
   var root = typeof window !== 'undefined' ? window : globalThis;
   var MP = root.MP = root.MP || {};
 
-  MP.VERSION = '0.6.0';
+  MP.VERSION = '0.7.0';
   MP.KEYS = { palace: 'mindpalace.palace', settings: 'mindpalace.settings', notes: 'mindpalace.notes', panels: 'mindpalace.panels' };
 
   // Storage: every call is guarded, so the page works when storage is blocked.
@@ -20,7 +20,7 @@
     }
   };
 
-  MP.DEFAULTS = { sound: 1, labels: 'all', links: 'selected', shadows: 1, speed: 'normal', showErrors: false, quality: 'medium', fuzz: 20, fuzzByPractice: 1, fog: 1, sight: 60, animate: 1 };
+  MP.DEFAULTS = { sound: 1, labels: 'all', links: 'selected', shadows: 1, speed: 'normal', showErrors: false, quality: 'medium', fuzz: 20, fuzzByPractice: 1, fog: 1, sight: 60, animate: 1, foldWorlds: 1 };
   MP.settings = Object.assign({}, MP.DEFAULTS);
   (function () {
     var saved = MP.store.get(MP.KEYS.settings, {}) || {};

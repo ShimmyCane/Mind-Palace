@@ -3,6 +3,8 @@
   'use strict';
   var MP = window.MP = window.MP || {};
   MP.VERSION_LOG = [
+    { version: '0.7.0', date: '2026-12-28', changes: [
+      'Worlds fold: only the one little-me is in is drawn in full. The others are dim, with their name and how many memories are inside. Walk in, or tap the name, to open one.'] },
     { version: '0.6.0', date: '2026-12-28', changes: [
       'Mind map reader in ⚙️: your palace as a mind map, or any XMind file, with branches that open and close.',
       'Save your palace as an .xmind file. Add a branch of a file to your palace, links included; Undo takes it out.',
