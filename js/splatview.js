@@ -14,7 +14,7 @@
   var VERT = '#version 300 es\n' +
     'precision highp float; precision highp int; precision highp sampler2D;\n' +
     'uniform sampler2D uData; uniform mat4 uView; uniform mat4 uProj; uniform vec2 uFocal; uniform vec2 uViewport;\n' +
-    'uniform mat3 uBR[40]; uniform vec3 uBP[40]; uniform vec3 uSeeAt; uniform float uSeeR; uniform float uSize;\n' +
+    'uniform mat3 uBR[40]; uniform vec3 uBP[40]; uniform vec3 uSeeAt; uniform float uSeeR; uniform float uSize; uniform float uNear;\n' +
     'in vec2 aQuad; in uint aIndex;\n' +
     'out vec4 vColor; out vec2 vPos;\n' +
     'void main() {\n' +
@@ -26,7 +26,8 @@
     '  if (blk > 0) { mat3 R = uBR[blk]; c = R * c + uBP[blk]; V = R * V * transpose(R); }\n' +
     '  vec4 cam = uView * vec4(c, 1.0);\n' +
     '  float d = -cam.z;\n' +
-    '  if (d < 0.25) { gl_Position = vec4(0.0, 0.0, 2.0, 1.0); return; }\n' +
+    '  float clear = uNear > 0.0 ? smoothstep(uNear * 0.6, uNear, d) : 1.0;\n' +     // things right in front of the eye fade away
+    '  if (d < 0.25 || clear <= 0.0) { gl_Position = vec4(0.0, 0.0, 2.0, 1.0); return; }\n' +
     '  mat3 J = mat3(uFocal.x / d, 0.0, 0.0,  0.0, uFocal.y / d, 0.0,  uFocal.x * cam.x / (d * d), uFocal.y * cam.y / (d * d), 0.0);\n' +
     '  mat3 T = J * mat3(uView);\n' +
     '  mat3 S = T * (V * uSize * uSize) * transpose(T);\n' +
@@ -39,7 +40,7 @@
     '  vPos = aQuad;\n' +
     '  float rgb = t0.w;\n' +
     '  float vis = uSeeR > 0.0 ? 1.0 - smoothstep(uSeeR * 0.55, uSeeR, distance(c, uSeeAt)) : 1.0;\n' +
-    '  vColor = vec4(vis * vec3(mod(rgb, 256.0), mod(floor(rgb / 256.0), 256.0), floor(rgb / 65536.0)) / 255.0, vis * t1.w);\n' +
+    '  vColor = vec4(vis * vec3(mod(rgb, 256.0), mod(floor(rgb / 256.0), 256.0), floor(rgb / 65536.0)) / 255.0, vis * clear * t1.w);\n' +
     '  gl_Position = vec4(clip.xy / clip.w + (aQuad.x * major + aQuad.y * minor) * 2.0 / uViewport, clip.z / clip.w, 1.0);\n' +
     '}\n';
   var FRAG = '#version 300 es\n' +
@@ -54,7 +55,7 @@
 
   var gl, canvas, prog, loc = {}, vao, indexBuf, tex, data = null, order = null, sortCenter = null, depth = null, counts = new Uint32Array(65536), starts = new Uint32Array(65536);
   var view = new Float32Array(16), proj = new Float32Array(16), size = 1;
-  var BR = new Float32Array(9 * NB), BP = new Float32Array(3 * NB), blockIdx = [], fogR = 0, fogAt = [0, 0, 0];
+  var BR = new Float32Array(9 * NB), BP = new Float32Array(3 * NB), blockIdx = [], fogR = 0, fogAt = [0, 0, 0], nearFade = 0;
 
   function shader(type, src) {
     var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
@@ -67,7 +68,7 @@
     if (!gl) return false;
     prog = gl.createProgram(); gl.attachShader(prog, shader(gl.VERTEX_SHADER, VERT)); gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(prog);
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error('link: ' + gl.getProgramInfoLog(prog));
-    ['uData', 'uView', 'uProj', 'uFocal', 'uViewport', 'uSeeAt', 'uSeeR', 'uSize'].forEach(function (n) { loc[n] = gl.getUniformLocation(prog, n); });
+    ['uData', 'uView', 'uProj', 'uFocal', 'uViewport', 'uSeeAt', 'uSeeR', 'uSize', 'uNear'].forEach(function (n) { loc[n] = gl.getUniformLocation(prog, n); });
     loc.uBR = gl.getUniformLocation(prog, 'uBR[0]'); loc.uBP = gl.getUniformLocation(prog, 'uBP[0]');
     vao = gl.createVertexArray(); gl.bindVertexArray(vao);
     var quad = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-2, -2, 2, -2, -2, 2, 2, 2]), gl.STATIC_DRAW);
@@ -135,7 +136,7 @@
     gl.uniformMatrix4fv(loc.uView, false, view); gl.uniformMatrix4fv(loc.uProj, false, proj);
     gl.uniform2f(loc.uFocal, proj[0] * w / 2, proj[5] * h / 2); gl.uniform2f(loc.uViewport, w, h);
     gl.uniformMatrix3fv(loc.uBR, false, BR); gl.uniform3fv(loc.uBP, BP);
-    gl.uniform3f(loc.uSeeAt, fogAt[0], fogAt[1], fogAt[2]); gl.uniform1f(loc.uSeeR, fogR); gl.uniform1f(loc.uSize, size);
+    gl.uniform3f(loc.uSeeAt, fogAt[0], fogAt[1], fogAt[2]); gl.uniform1f(loc.uSeeR, fogR); gl.uniform1f(loc.uSize, size); gl.uniform1f(loc.uNear, nearFade);
     gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, data.n);
   }
 
@@ -177,6 +178,8 @@
     },
     setFog: function (radius, at) { fogR = radius; fogAt = at; },
     setSize: function (s) { size = s; },
+    // Splats nearer the eye than this fade out, so a wall between the camera and little-me does not fill the view.
+    setNear: function (d) { nearFade = d; },
     count: function () { return data ? data.n : 0; },
     pixel: function (x, y) { var b = new Uint8Array(4); gl.readPixels(x, canvas.height - y, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, b); return Array.prototype.slice.call(b); }
   };

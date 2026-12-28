@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Patrick+Hand&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=0.5.0">
-  <link rel="stylesheet" href="css/splat.css?v=0.5.0">
+  <link rel="stylesheet" href="css/style.css?v=0.8.0">
+  <link rel="stylesheet" href="css/splat.css?v=0.8.0">
 </head>
 <body class="splatPage">
   <canvas id="scene" aria-label="Your mind palace, drawn with Gaussian splats"></canvas>
@@ -42,11 +42,20 @@
   <button class="gear" id="gear" type="button" aria-label="Settings" aria-expanded="false" aria-controls="drawer">⚙️</button>
   <aside class="drawer" id="drawer" hidden>
     <div class="drawerHead"><h2>Settings</h2><button class="iconBtn" id="closeDrawer" type="button" aria-label="Close">✖</button></div>
+    <button class="btn lilac wide" type="button" id="mindMapBtn">🗺️ Mind map (reads XMind)</button>
+    <details class="fold" open><summary>👪 Family sign-in</summary>
+      <div id="accountSlot"></div>
+    </details>
+    <details class="fold"><summary>🏰 Whose palace?</summary>
     <div class="setting"><label for="palacePick">Whose palace?</label><select id="palacePick"></select>
       <small>To add or change things, use Build.</small></div>
+    </details>
+    <details class="fold"><summary>👀 How it looks</summary>
     <div class="setting"><label for="fuzz">Fuzziness <b id="fuzzVal"></b></label>
       <input id="fuzz" type="range" min="0" max="100" step="5">
       <small>How vague the palace looks. 0 is crisp.</small></div>
+    <div class="setting"><label>Other worlds</label><div class="seg" data-key="foldWorlds"><button type="button" data-v="1">Folded</button><button type="button" data-v="0">Open</button></div>
+      <small>Folded: only the world you are in shows its things. Walk into another to open it.</small></div>
     <div class="setting"><label>Fog of war</label><div class="seg" data-key="fog"><button type="button" data-v="1">On</button><button type="button" data-v="0">Off</button></div>
       <small>Outside what little-me can see, the palace fades to black.</small></div>
     <div class="setting"><label for="sight">How far you can see <b id="sightVal"></b></label><input id="sight" type="range" min="10" max="100" step="5"></div>
@@ -57,11 +66,12 @@
     <div class="setting"><label>Number of splats</label><div class="seg" data-key="quality"><button type="button" data-v="low">Fewer</button><button type="button" data-v="medium">Middle</button><button type="button" data-v="high">More</button></div>
       <small>Fewer is faster on an older iPad.</small></div>
     <div class="setting"><label>Name tags on objects</label><div class="seg" data-key="labels"><button type="button" data-v="all">On</button><button type="button" data-v="off">Off</button></div></div>
-    <div class="setting"><label>Sound</label><div class="seg" data-key="sound"><button type="button" data-v="1">On</button><button type="button" data-v="0">Off</button></div></div>
-    <div class="setting"><label>Splat file</label><button class="btn wide" type="button" id="plyBtn">⬇ Save the splats (.ply)</button>
-      <small>The usual Gaussian splat file. Other splat viewers can open it.</small></div>
     <p class="how"><b>How to read this picture.</b> Nothing here is a solid shape. Each surface is thousands of soft blobs: a middle, a spread, a colour. <span id="howNumbers"></span> They are sorted from far to near and blended, so the picture is always a little soft, like a memory.</p>
-    <details class="versionLog"><summary>Version log</summary><div id="versionLog"></div></details>
+    </details>
+    <details class="fold"><summary>🔊 Sound</summary>
+    <div class="setting"><label>Sound</label><div class="seg" data-key="sound"><button type="button" data-v="1">On</button><button type="button" data-v="0">Off</button></div></div>
+    </details>
+    <details class="fold"><summary>📝 Notes for improvement</summary>
     <section id="notesBox" class="notesBox">
       <h3>Notes for improvement</h3>
       <p id="noteWhere" class="info"></p>
@@ -70,29 +80,38 @@
         <select id="noteFilter" aria-label="Which notes"><option value="open">Open</option><option value="all">All</option></select></div>
       <ul id="noteList" class="noteList"></ul>
     </section>
+    </details>
+    <details class="fold"><summary>ℹ️ Version, files and errors</summary>
+    <div class="setting"><label>Splat file</label><button class="btn wide" type="button" id="plyBtn">⬇ Save the splats (.ply)</button>
+      <small>The usual Gaussian splat file. Other splat viewers can open it.</small></div>
+    <details class="versionLog"><summary>Version log</summary><div id="versionLog"></div></details>
     <label class="toggle"><input type="checkbox" id="showErrors"> Show errors</label>
     <p class="info" id="aboutLine"></p>
+    </details>
   </aside>
   <div id="errorsPanel" class="errorsPanel" hidden></div>
 
-  <script src="js/core.js?v=0.5.0"></script>
-  <script src="js/model.js?v=0.5.0"></script>
-  <script src="mansion/js/topics_data.js?v=0.5.0"></script>
-  <script src="js/landmarks.js?v=0.5.0"></script>
-  <script src="js/mansion.js?v=0.5.0"></script>
-  <script src="js/sample.js?v=0.5.0"></script>
-  <script src="js/layout.js?v=0.5.0"></script>
-  <script src="js/objects_data.js?v=0.5.0"></script>
-  <script src="js/scene.js?v=0.5.0"></script>
-  <script src="js/gauss.js?v=0.5.0"></script>
-  <script src="js/splatview.js?v=0.5.0"></script>
-  <script src="js/audio.js?v=0.5.0"></script>
-  <script src="js/versionlog.js?v=0.5.0"></script>
-  <script src="js/notes.js?v=0.5.0"></script>
-  <script src="js/offer.js?v=0.5.0"></script>
-  <script src="js/cloud.js?v=0.5.0"></script>
-  <script src="js/sync.js?v=0.5.0"></script>
-  <script src="js/account.js?v=0.5.0"></script>
-  <script src="js/splatpage.js?v=0.5.0"></script>
+  <script src="js/core.js?v=0.8.0"></script>
+  <script src="js/model.js?v=0.8.0"></script>
+  <script src="mansion/js/topics_data.js?v=0.8.0"></script>
+  <script src="js/landmarks.js?v=0.8.0"></script>
+  <script src="js/mansion.js?v=0.8.0"></script>
+  <script src="js/sample.js?v=0.8.0"></script>
+  <script src="js/layout.js?v=0.8.0"></script>
+  <script src="js/objects_data.js?v=0.8.0"></script>
+  <script src="js/scene.js?v=0.8.0"></script>
+  <script src="js/gauss.js?v=0.8.0"></script>
+  <script src="js/splatview.js?v=0.8.0"></script>
+  <script src="js/audio.js?v=0.8.0"></script>
+  <script src="js/versionlog.js?v=0.8.0"></script>
+  <script src="js/notes.js?v=0.8.0"></script>
+  <script src="js/offer.js?v=0.8.0"></script>
+  <script src="js/xmind.js?v=0.8.0"></script>
+  <script src="js/mindedit.js?v=0.8.0"></script>
+  <script src="js/mindview.js?v=0.8.0"></script>
+  <script src="js/cloud.js?v=0.8.0"></script>
+  <script src="js/sync.js?v=0.8.0"></script>
+  <script src="js/account.js?v=0.8.0"></script>
+  <script src="js/splatpage.js?v=0.8.0"></script>
 </body>
 </html>

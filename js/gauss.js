@@ -84,20 +84,31 @@
     }
   }
 
+  // The widest a splat should be (its spread, in world units): a memory object, buildings and moving things,
+  // everything else (floors, walls, trees), and the big islands.
+  var WIDEST = { memory: 0.055, near: 0.09, plain: 0.24, ground: 0.6 }, BIG = 200;     // BIG: the area above which an island part counts as ground (bushes do not)
+
   /* opts: budget (how many splats in all), density (per square unit before the budget), fuzzOf(shape) -> 0 sharp .. 1.6 very vague,
-     detailOf(shape) -> 1 for scenery, more for the things to recognise (they get that many times the splats and keep them) */
+     detailOf(shape) -> 1 for scenery, more for the things to recognise (they get that many times the splats, and may be less wide) */
   function build(shapes, opts) {
     opts = opts || {};
     var budget = opts.budget || 140000, density = opts.density || 70, maxPer = opts.maxPer || 7000, fuzzOf = opts.fuzzOf || function () { return 0; }, detailOf = opts.detailOf || function () { return 1; };
-    var areas = [], counts = [], keep = [], total = 0, kept = 0, i;
+    var areas = [], counts = [], least = [], total = 0, floor = 0, i;
     for (i = 0; i < shapes.length; i++) {
       var b = shapes[i].xf.b, sx = colLen(b, 0), sy = colLen(b, 1), sz = colLen(b, 2);
       var A = area(shapes[i]) * (sx * sy + sy * sz + sx * sz) / 3;       // a fair guess at the area after stretching
       var detail = detailOf(shapes[i]), n = A > 0 ? Math.max(detail > 1 ? 40 : 14, Math.min(maxPer, Math.round(A * density * detail))) : 0;
-      areas.push(A); counts.push(n); keep.push(detail > 1); total += n; if (detail > 1) kept += n;
+      // The fewest splats that keep each one smaller than the widest this kind of shape should have.
+      var widest = detail > 3 ? WIDEST.memory : detail > 1 ? WIDEST.near : detail < 1 && A > BIG ? WIDEST.ground : WIDEST.plain;
+      var few = Math.min(n, Math.max(8, Math.ceil(A * (0.56 / widest) * (0.56 / widest))));
+      areas.push(A); counts.push(n); least.push(few); total += n; floor += few;
     }
-    // Over budget: the detailed shapes (the memory objects) keep their splats; floors, walls and islands give some up.
-    if (total > budget) { var k = Math.max(0.05, (budget - kept) / Math.max(1, total - kept)); total = 0; for (i = 0; i < counts.length; i++) { if (counts[i] && !keep[i]) counts[i] = Math.max(8, Math.floor(counts[i] * k)); total += counts[i]; } }
+    /* Over budget: every shape first gets its fewest, and what is left is shared out. No shape may be starved to feed
+       another: a floor or an island with too few splats becomes a handful of huge blobs that swallow the camera. */
+    if (total > budget) {
+      var scaleDown = Math.min(1, budget / floor), share = Math.max(0, (budget - floor) / Math.max(1, total - floor));
+      total = 0; for (i = 0; i < counts.length; i++) { if (counts[i]) counts[i] = Math.max(1, Math.floor(least[i] * scaleDown + (counts[i] - least[i]) * share)); total += counts[i]; }
+    }
     var center = new Float32Array(total * 3), cov = new Float32Array(total * 6), rgba = new Uint8Array(total * 4), owner = new Int32Array(total), blk = new Uint8Array(total), normal = new Float32Array(total * 3), scale = new Float32Array(total * 2);
     var R = rng(opts.seed || 20261117), pt = [0, 0, 0, 0, 0, 0], at = 0;
     for (i = 0; i < shapes.length; i++) {

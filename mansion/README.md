@@ -23,7 +23,7 @@ Double-click `index.html`. No server and no build step. It needs WebGL 2 (a rece
 
 ## Links to siblings
 
-Live topics link to the sibling repos by relative path (`../Roman-Numerals/index.html` and so on). Keep the sibling folders next to this one.
+Live topics link to the sibling repos by relative path. In `data/topics.json` a `link` is written from the Mind-Palace repo root (`../Roman-Numerals/index.html` and so on), because the palace reads the same list; this page adds `../` since it is one folder deeper. Keep the sibling folders next to the Mind-Palace folder.
 
 ## Privacy
 

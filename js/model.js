@@ -108,6 +108,7 @@
         place_id: place, asset_id: asset, transform: { position: pos ? vec3(pos) : null },
         created_at: str(n.created_at, now()), updated_at: str(n.updated_at, now()) });
       if (typeof n.topic === 'string' && n.topic) d.nodes[d.nodes.length - 1].topic = n.topic;
+      if (typeof n.link === 'string' && /^https?:\/\//i.test(n.link)) d.nodes[d.nodes.length - 1].link = n.link;
     });
     var nodeIds = {}; d.nodes.forEach(function (n) { nodeIds[n.id] = true; });
     d.nodes.forEach(function (n) { if (n.parent_id && !nodeIds[n.parent_id] && !worldIds[n.parent_id]) n.parent_id = null; });
@@ -349,6 +350,51 @@
       return out;
     });
   }
+  /* A branch of a mind map (js/xmind.js asWorld) as worlds: [{ name, rooms }], all in one undo step, made in order so that
+     neighbours in the map stand side by side. A world of the
+     same name is added to, and a title already in it is left out, so adding the same file twice makes nothing twice. */
+  function importTree(list) {
+    var worlds = (list || []).map(function (x) { return { name: x.name, rooms: x.rooms.filter(function (r) { return r.items.some(function (i) { return i.title; }); }) }; })
+      .filter(function (x) { return x.rooms.length; });
+    if (!worlds.length || visiting) return null;
+    var looks = ['book', 'rocket', 'gear', 'boat', 'apple', 'house', 'clock', 'note', 'mountain', 'drum', 'tree', 'key', 'globe', 'flower', 'telescope', 'castle', 'robot', 'planet'];
+    function same(a, b) { return String(a).trim().toLowerCase() === String(b).trim().toLowerCase(); }
+    function one(d, worldName, want) {
+      var w = d.worlds.filter(function (x) { return same(x.name, worldName); })[0], added = 0;
+      if (!w) {
+        var spot = MP.Mansion ? MP.Mansion.freeGround(d).pos : [d.worlds.length * 80, 0, 0];
+        w = { id: uid('world'), name: worldName || 'From a mind map', style: WORLD_STYLES[d.worlds.length % WORLD_STYLES.length], transform: { position: spot }, created_at: now() };
+        d.worlds.push(w);
+      }
+      var have = {};
+      d.places.forEach(function (p) { if (p.parent_id === w.id) d.nodes.forEach(function (n) { if (n.place_id === p.id) have[n.title.trim().toLowerCase()] = true; }); });
+      want.forEach(function (r) {
+        var items = r.items.filter(function (i) { var k = i.title.trim().toLowerCase(); if (!k || have[k]) return false; have[k] = true; return true; });
+        var p = d.places.filter(function (x) { return x.parent_id === w.id && same(x.name, r.name); })[0];
+        items.forEach(function (item) {
+          if (!p || nodesIn(p.id).length >= 25) {                     // a full room: start another beside it
+            var k = roomsIn(w.id).length, ring = 22 + 20 * Math.floor(k / 6), a = k * Math.PI / 3, c = w.transform.position;
+            p = { id: uid('place'), name: r.name || 'Room', type: 'room', parent_id: w.id, style: ROOM_STYLES[k % ROOM_STYLES.length], created_at: now(),
+              transform: { position: [Math.round(c[0] + Math.sin(a) * ring), c[1], Math.round(c[2] + Math.cos(a) * ring)], rotation: [0, 0, 0], scale: [1, 1, 1] } };
+            d.places.push(p);
+          }
+          var asset = { id: uid('asset'), type: 'object', representation: 'procedural', kind: looks[(d.nodes.length) % looks.length], glyph: '', color: '', description: '' };
+          d.assets.push(asset);
+          var n = { id: uid('node'), type: 'concept', title: item.title.trim(), description: '', tags: [String(r.name || '').toLowerCase()].filter(Boolean), question: '', answer: '',
+            parent_id: w.id, place_id: p.id, asset_id: asset.id, transform: { position: null }, created_at: now(), updated_at: now() };
+          if (/^https?:\/\//i.test(item.link || '')) n.link = item.link;
+          n.transform.position = freeSlot(p.id, n.id);
+          d.nodes.push(n); added++;
+        });
+      });
+      return added;
+    }
+    return commit('add from mind map', function (d) {
+      var added = 0;
+      worlds.forEach(function (x) { added += one(d, x.name, x.rooms); });
+      return { added: added, worlds: worlds.length };
+    });
+  }
   function disconnect(relId) { commit('disconnect', function (d) { d.relationships = d.relationships.filter(function (r) { return r.id !== relId; }); }); }
   function moveNode(id, placeId, local) {
     return commit('move memory', function () {
@@ -466,7 +512,7 @@
     tierFor: tierFor, relLabel: relLabel, roomLevel: roomLevel, freeSlot: freeSlot,
     addWorld: addWorld, addRoom: addRoom, addNode: addNode, updateNode: updateNode, removeNode: removeNode,
     updateRoom: updateRoom, removeRoom: removeRoom, updateWorld: updateWorld, removeWorld: removeWorld,
-    connect: connect, disconnect: disconnect, importMap: importMap, moveNode: moveNode, moveRoom: moveRoom, moveWorld: moveWorld,
+    connect: connect, disconnect: disconnect, importMap: importMap, importTree: importTree, moveNode: moveNode, moveRoom: moveRoom, moveWorld: moveWorld,
     search: search, recallState: recallState, record: record, practiceList: practiceList
   };
 })();

@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var MM = window.MM, MP = window.MP, data = window.MM_DATA;
-  var VERSION = '0.2.0', DATE = '2026-12-21';
+  var VERSION = '0.2.1', DATE = '2026-12-28';
   var $ = function (id) { return document.getElementById(id); };
 
   var canvas = $('view'), stage = $('stage'), badgeBox = $('badges'), card = $('card');
@@ -204,7 +204,8 @@
   function openCard(id) {
     var t = topicById[id]; selected = id;
     $('cardName').textContent = t.name;
-    var go = $('cardVisit'), none = $('cardNone'), href = t.link || t.page;
+    // `link` in the topic list is written from the repo's root (the palace reads it too); this page is one folder deeper.
+    var go = $('cardVisit'), none = $('cardNone'), href = t.link ? '../' + t.link : t.page;
     if (href) { go.href = href; go.hidden = false; none.hidden = true; }
     else { go.hidden = true; go.removeAttribute('href'); none.hidden = false; none.textContent = 'NOT MADE YET'; }
     card.hidden = false;
@@ -290,8 +291,9 @@
     Kit.init({
       site: 'Math Mansion', version: VERSION, date: DATE, key: 'mathmansion',
       log: [
+        { version: '0.2.1', date: DATE, changes: ['The buttons to the live topics open their sites again (the map moved one folder deeper).'] },
         {
-          version: '0.2.0', date: DATE, changes: [
+          version: '0.2.0', date: '2026-12-21', changes: [
             'Twenty-five topics on the grounds; positions are stored, so a new topic goes into free space and no existing one moves.',
             'Each active topic is its own district, built from its maths (roman groups, coin stacks, powers, a times-table matrix, a prime path, a moat).',
             'Stubs are petrified stone districts, one motif each.',
@@ -299,7 +301,7 @@
             'Bigger mansion hall with two wings and towers.'
           ]
         },
-        { version: '0.1.0', date: DATE, changes: ['First map: 6 live topics and 7 stubs, layout from adjacency scores, settings and version log.'] }
+        { version: '0.1.0', date: '2026-12-21', changes: ['First map: 6 live topics and 7 stubs, layout from adjacency scores, settings and version log.'] }
       ]
     });
   }

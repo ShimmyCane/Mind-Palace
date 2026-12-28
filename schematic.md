@@ -2,7 +2,7 @@
 
 **Track: A. Family play** (a palace for each family member; Jimmy's first, for the others to walk through), with studio-level depth kept in collapsed panels.
 
-Status (2026-12-28), version 0.5.0: the Math Mansion is a world inside each palace, and family saving is built. The database tables (`supabase/001_palaces.sql`) were applied on 2026-12-28; a real sign-in from the page has not been tried yet. Tested in headless Chromium against a pretend server, never against the family database. Earlier status (2026-12-21), version 0.4.0 (import connections, version log; previous site in Archive/V1). Earlier status (2026-11-18), version 0.3.1 (fog radius doubled; lantern and fireflies added), headless-tested, not yet tried on an iPad:
+Status (2026-12-28), version 0.5.1: the close-up blur in the splat view is fixed (see "Close up" under Splats); headless only, not tried on a real device. Version 0.5.0: the Math Mansion is a world inside each palace, and family saving is built. The database tables (`supabase/001_palaces.sql`) were applied on 2026-12-28; a real sign-in from the page has not been tried yet. Tested in headless Chromium against a pretend server, never against the family database. Earlier status (2026-12-21), version 0.4.0 (import connections, version log; previous site in Archive/V1). Earlier status (2026-11-18), version 0.3.1 (fog radius doubled; lantern and fireflies added), headless-tested, not yet tried on an iPad:
 - **`index.html`** (the default page): the palace drawn with Gaussian splats in plain WebGL 2 (no three.js). Walk, search, walk-up pop-ups, Wander, a fuzziness slider, fog of war, moving things on loops.
 - **`build.html`** (three.js): the Build page, where things are added, changed, connected and practised.
 - **`godot/`**: a Godot 4.3 application, written and never run (`godot/schematic.md`). Jimmy tests it himself.
@@ -131,16 +131,56 @@ SDF is a proposed next step for shaping rooms and objects (convo v0.5).
 | Step | File | What happens |
 |---|---|---|
 | Shapes | `scene.js` | The layout becomes about 460 simple shapes for the sample palace |
-| Sample | `gauss.js` | Points are scattered over each surface. Memory objects get 5 times the density and keep it; islands get 0.3 times. Budget: 80,000, 170,000 or 300,000 |
+| Sample | `gauss.js` | Points are scattered over each surface. Memory objects get 5 times the density and keep it; islands get 0.3 times. Over budget, every shape keeps enough splats to stay under a widest size (memory object 0.055, buildings and moving things 0.09, floors, walls and trees 0.24, islands 0.6) and the rest is shared. Budget: 120,000, 200,000 or 300,000 |
 | Make a Gaussian | `gauss.js` | Each point gets a middle, a spread (wide along the surface, thin across it), a colour with the light painted in, and a strength |
 | Fuzz | `gauss.js` | Fuzz pushes points off the surface, swells them and weakens them. From the slider (0 to 100) times 0.1 to 1.0 by practice box for a memory, 0.3 for scenery |
 | Store | `splatview.js` | One float texture, three texels per splat |
 | Sort | `splatview.js` | Every drawn frame, a counting sort on distance from the eye |
 | Draw | `splatview.js` | One rectangle per splat. The vertex shader projects the 3-D spread to a 2-D ellipse; the fragment shader fades it as a bell curve; blending is back to front |
 
+### Close up (0.5.1)
+
+**Cause of the blur.** Memory objects, the mansion building and moving things kept all their splats even when they alone passed the budget (241,000 of 272,000 wanted an 80,000 or 170,000 budget). Everything else was cut to 5%, so floors and islands became blobs up to 3 units wide. The camera, 9 units from little-me, sat inside them. From far away they look like ground, which is why the whole-palace view was right.
+
+**Fix** (`gauss.js`): no shape is starved to feed another (the widest sizes above). Two smaller things then showed, fixed in the splat view only:
+
+| Problem | Fix |
+|---|---|
+| A wall right in front of the camera smeared the view | Splats nearer than about 0.72 of the camera distance (at most 8) fade out (`splatview.js` `setNear`) |
+| On a phone the thing was at the edge, behind little-me, or behind its own door frame | On arrival the camera turns to the side of little-me with the fewest objects in the way and open floor, and looks mostly at the thing (`splatpage.js` `besideYaw`) |
+
+Still soft: floors and walls, neighbours in front of or behind the thing, and a memory not yet practised (that is the fuzz).
+
 Little-me is the last block of splats; the shader moves and turns that block. The page only redraws when something moved.
 
 Not this: not trained from photos, no view-dependent colour, no walls in the way, no editing (use Build).
+
+## Folded worlds (0.7.0)
+
+Jimmy (2026-12-28): explore worlds without everything showing at once, like collapsed branches in XMind.
+
+| World | Drawn as |
+|---|---|
+| The one little-me is in (on a bridge: the last one) | Everything: rooms, objects, names, trees and moving things |
+| Every other | Island, building and name, dimmed; rooms as bare floors; the number of memories after the name |
+
+It opens when little-me walks in (a world only passed through stays closed). Tapping a closed name walks there. ⚙️, How it looks, Other worlds: Folded / Open. Search and the mind map still cover everything. Splat view only (`splatpage.js` `folded`, `foldAway`, `openWorld`); not Build, not Godot. The splats are built again on entering, which may pause briefly on a slow device.
+
+## Mind maps (0.6.0)
+
+⚙️ → Mind map (XMind reader), on both pages.
+
+| What | Rule | File |
+|---|---|---|
+| Mirror | The palace drawn as a mind map (world, room, memory; connections listed), made from the palace each time it is opened. Save as `.xmind` | `js/xmind.js` `fromPalace`, `write` |
+| Read | Any `.xmind` (`content.json`, or the older `content.xml`), on the device only. Only `http(s)` links are kept | `js/xmind.js` `read`; `js/mindview.js` |
+| Rearrange (0.8.0) | A draft only (an opened file, or a copy of the mirror), kept on the device: drag a topic onto another, or tap it to move, reorder, rename, add or remove; own undo | `js/mindedit.js` |
+| Add | A first branch becomes a world: its branches rooms (25 to a room), their leaves memories. A whole map three levels or deeper makes one world per first branch, side by side; a shallower one makes one world. One undo step; a title already in that world is left out | `js/model.js` `importTree` |
+| Links | A memory may carry `link`; its card has an Open button | `js/model.js`, `js/mansion.js` `cardHTML` |
+
+A file does not flow back by itself: editing in XMind or in the viewer changes nothing in the palace until it is added, and adding never renames, moves or removes. So a topic moved to another world and added again appears twice: rearrange first, then add. A person's list of interests lives in their own file and palace, never in this repo.
+
+Settings are in panels that open and close.
 
 ## The Math Mansion (0.5.0)
 

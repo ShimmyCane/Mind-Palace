@@ -39,7 +39,7 @@ test('data: every live topic links to a sibling index.html that exists; stubs ha
   topics.forEach(function (t) {
     if (t.status === 'live') {
       assert.ok(t.link, 'live without link ' + t.id);
-      assert.ok(fs.existsSync(path.resolve(ROOT, t.link)), 'missing ' + t.link);
+      assert.ok(fs.existsSync(path.resolve(ROOT, '..', t.link)), 'missing ' + t.link);
     } else {
       assert.ok(!t.link, 'stub has a link ' + t.id);
       assert.ok(t.page === null || typeof t.page === 'string', 'stub page field ' + t.id);

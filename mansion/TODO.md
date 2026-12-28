@@ -12,4 +12,4 @@ Work:
 - Make the first stub page (for example Fractions) once the owner picks it. Template only until then.
 - Teacher review of the adjacency scores (all judgement except the named sources).
 - Labels on very small screens: the topic list hides below 760px; check the search route.
-- Live links point to sibling folders; if they are moved or published separately, update `data/topics.json`.
+- Live links point to sibling folders of the Mind-Palace repo (`link` is written from the repo root; `js/app.js` adds `../`). If they are moved or published separately, update `data/topics.json`.

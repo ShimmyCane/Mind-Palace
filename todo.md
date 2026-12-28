@@ -1,5 +1,28 @@
 # Mind Palace — to do
 
+## 0.8.0 (2026-12-28)
+- [x] The mind map is drawn as a map and can be rearranged (draft), before adding it.
+- [ ] Jimmy: rearrange the interests draft, then add it. Try drag on the real iPad.
+- [ ] In one headless double-click (file://) run a draft was gone after reload; not seen again. Watch for it.
+
+## 0.7.0 (2026-12-28)
+- [x] Worlds fold: only the one little-me is in is drawn in full.
+- [ ] On a real iPad: is there a pause on entering a world?
+- [x] Interests crowded as one world: a deep map now adds one world per first branch.
+
+## 0.6.0 (2026-12-28)
+- [x] XMind reader in ⚙️: the palace as a mind map, any `.xmind` file, save, and add a branch to the palace.
+- [x] Settings in collapsible panels.
+- [ ] Jimmy: add the interests file to your palace and sign in, so it is saved.
+- [ ] Try opening a saved `.xmind` in XMind itself, and the file picker on a real iPad.
+- [ ] With about 100 memories the close-up view is softer (the splats are shared out). Decide whether to draw only nearby rooms in detail.
+
+## 0.5.1 (2026-12-28)
+- [x] Close up, the splat view shows the thing walked to. Cause: the splat budget went to the detailed shapes and left floors and islands as huge blobs around the camera (`schematic.md`, Close up).
+- [x] The `mansion/` page's links to Coins, Primes and the rest.
+- [ ] Try on a real iPad and phone: is each object recognisable, and is walking smooth? Headless software graphics only so far.
+- [ ] Walk mode was looked at only briefly: the view is soft and a neighbouring object can stand in front of little-me. Walk near walls on a real device.
+
 ## Done in 0.5.0 (2026-12-28)
 - [x] The Math Mansion is a world inside each palace.
 - [x] Family saving: sign-in, one palace per person, visiting, `supabase/001_palaces.sql` (applied 2026-12-28).
@@ -7,8 +30,8 @@
 ## Next for 0.5.0
 - [ ] Caretaker: review and apply `supabase/001_palaces.sql`. It reads the type of `family_members.id` itself.
 - [ ] Then, on two real devices: sign in, pick a person, save, open on the other, visit. Never tried against the live database.
-- [ ] Splat view close-ups on a phone are a blur when little-me stands by a memory (also true of 0.4.0 here, in software graphics). Check on a real device.
-- [ ] `mansion/` page: its links to the topic sites give 404 on the web since it moved into this repo (convo v0.7).
+- [x] Splat view close-ups were a blur (fixed in 0.5.1).
+- [x] `mansion/` page: links to the topic sites (fixed in 0.5.1).
 
 ## Done in 0.4.0 (2026-12-21)
 - [x] Import connections (Build): a mind map as text, into a new world or a room, one undo step. Research: `research/01-import-connections.md`.

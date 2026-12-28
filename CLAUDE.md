@@ -5,7 +5,7 @@ Purpose: a memory palace to walk through. Each memory is a recognisable object i
 Track: A. Family play (studio depth in collapsed panels)
 
 - Design: `schematic.md` · Open work: `todo.md`
-- Q&A history: `convo/` (never compact; start a new version instead; latest v0.7)
+- Q&A history: `convo/` (never compact; start a new version instead; latest v0.9)
 - AI notes: `04 AI/Mind Palace/brief.md` and `lessons.md`
 - Shared conventions: root `CLAUDE.md` (public repo, privacy)
 
@@ -31,5 +31,7 @@ Added 2026-12-21: Build has an Import connections panel (`js/mindmap.js` parses 
 Added 2026-12-22: the Math Mansion (the map of maths topics) lives in `mansion/`, in this repo. Its own pointer is `mansion/CLAUDE.md`. Do not keep a second copy elsewhere.
 
 Added 2026-12-28 (0.5.0): the Math Mansion is also a world inside each palace (`js/mansion.js` reads `mansion/js/topics_data.js`; building in `js/landmarks.js`). Family saving: `js/cloud.js`, `js/sync.js`, `js/account.js`, `supabase/001_palaces.sql` (applied by the caretaker, never by a build session). Never test against the live database: intercept the Supabase host. Bump `?v=` on the script links with each version.
+
+Added 2026-12-28 (0.6.0): XMind reader and mirror (`js/xmind.js`, `js/mindview.js`; `model.js` `importTree`).
 
 Tickets for this repo: `/review-tickets`
