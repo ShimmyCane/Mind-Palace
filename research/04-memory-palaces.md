@@ -4,7 +4,7 @@ Checked 2026-12-28. The method: picture a place you know, leave one vivid thing 
 
 ## Short answer
 - **Adults: it helps with recalling lists in order.** The pooled effect is large, but the studies behind it are weak in quality.
-- **Children: very little evidence.** One small study with 3 to 5 year olds is encouraging. It is not enough to promise anything.
+- **Children: very little evidence.** One small study with children of about 4 to 5 is encouraging. It is not enough to promise anything.
 - **Nothing opened here shows it helps a child understand maths**, or that a palace on a screen does what an imagined one does for a child.
 
 For a parent: it is a good game for remembering an ordered list. It is not a way to teach an idea.

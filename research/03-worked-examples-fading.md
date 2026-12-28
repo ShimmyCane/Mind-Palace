@@ -24,8 +24,8 @@ For a parent: do one together, let the child finish the next one's last step, th
 - Does not show: effect sizes for young children. It mainly draws on laboratory and secondary work.
 
 **Miller-Cotto and Medrano 2025** ([link](https://pmc.ncbi.nlm.nih.gov/articles/PMC12879535/)). Single study, pupils randomly assigned. Full text.
-- Says: 114 pupils aged about 11 to 12 did geometry homework online. The gain from before to after was largest with fading (g = 1.08), against 0.32 for plain worked examples and 0.24 for usual practice.
-- Does not show: a firm ranking. Only 73 finished, the authors say the study was underpowered, and those figures are each group's own gain, not a head-to-head difference.
+- Says: 114 pupils aged about 11 to 12 did geometry homework online. Each group's own gain from before to after was largest with fading (g = 1.08), then fading with "explain this step" prompts (0.93), worked examples with those prompts (0.32) and usual practice (0.24). Compared between groups, raw scores after did not differ; allowing for the scores before, fading beat usual practice (β = .60, p = .03), and the other two did not.
+- Does not show: a firm ranking. Only 73 finished, 15 to 22 pupils in each group, and the authors say the study was underpowered. The g figures are not head-to-head differences.
 
 ## Not opened
 - The full text of Barbieri and others ([link](https://link.springer.com/article/10.1007/s10648-023-09745-1)): the site returned an error. Read it next, for results by age.
