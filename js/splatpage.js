@@ -271,11 +271,6 @@
     $('palacePick').innerHTML = MP.palaces.list().map(function (p) { return '<option value="' + esc(p.id) + '"' + (p.id === cur.id ? ' selected' : '') + '>' + esc(p.name) + '</option>'; }).join('');
   }
   function renderErrors() { var box = $('errorsPanel'); box.hidden = !MP.settings.showErrors; box.textContent = MP.errors.length ? MP.errors.join('\n') : 'No problems so far.'; }
-  function loadPalace() {
-    var saved = MP.palaces.load(), existed = !!(saved && saved.worlds);
-    M.load(existed ? saved : (MP.palaces.list().length === 1 ? MP.sample() : MP.Mansion.newPalace())).forEach(function (p) { MP.logError('repair: ' + p); });
-    MP.Offer.check(existed);
-  }
   var fuzzTimer = 0;
   function initGear() {
     var gear = $('gear'), drawer = $('drawer');
@@ -298,7 +293,7 @@
       MP.settings.sight = +e.target.value; $('sightVal').textContent = MP.settings.sight < 25 ? 'near' : MP.settings.sight > 75 ? 'far' : 'middle'; MP.saveSettings(); dirty = true;
     });
     $('palacePick').addEventListener('change', function (e) {
-      MP.palaces.choose(e.target.value); setWander(false); loadPalace(); home(); frameAll(); toast('This is ' + MP.palaces.current().name + '.');
+      MP.palaces.choose(e.target.value); setWander(false); MP.Account.open(); toast('This is ' + MP.palaces.current().name + '.');
     });
     $('showErrors').addEventListener('change', function (e) { MP.settings.showErrors = e.target.checked; MP.saveSettings(); renderErrors(); });
     $('plyBtn').addEventListener('click', function () {
@@ -365,8 +360,9 @@
     initGear(); MP.Notes.init();
     try { ok = S.init(canvas); } catch (e) { ok = false; MP.logError('splats could not start: ' + e.message); }
     if (!ok) toast('This browser cannot draw splats (it needs WebGL 2). The Build page still works.', 8000);
-    MP.page = { toast: toast, show: function (id) { setWander(false); goTo(id); } };
-    M.onChange(changed); resize(); loadPalace(); home(); frameAll();
+    MP.page = { toast: toast, show: function (id) { setWander(false); goTo(id); },
+      opened: function () { setWander(false); $('q').value = ''; runSearch(false); renderSettings(); if (desc) { home(); frameAll(); } } };
+    M.onChange(changed); resize(); MP.Account.init(); MP.Account.open(); MP.Account.start();
     cam.target = goal.target.slice(); cam.dist = goal.dist;
     canvas.addEventListener('pointerdown', onDown); canvas.addEventListener('pointermove', onMove); canvas.addEventListener('pointerup', onUp); canvas.addEventListener('pointercancel', onUp);
     canvas.addEventListener('wheel', function (e) { e.preventDefault(); goal.dist *= Math.exp(e.deltaY * 0.0012); }, { passive: false });

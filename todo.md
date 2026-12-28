@@ -1,5 +1,15 @@
 # Mind Palace — to do
 
+## Done in 0.5.0 (2026-12-28)
+- [x] The Math Mansion is a world inside each palace.
+- [x] Family saving: sign-in, one palace per person, visiting, `supabase/001_palaces.sql` (not applied).
+
+## Next for 0.5.0
+- [ ] Caretaker: review and apply `supabase/001_palaces.sql`. It reads the type of `family_members.id` itself.
+- [ ] Then, on two real devices: sign in, pick a person, save, open on the other, visit. Never tried against the live database.
+- [ ] Splat view close-ups on a phone are a blur when little-me stands by a memory (also true of 0.4.0 here, in software graphics). Check on a real device.
+- [ ] `mansion/` page: its links to the topic sites give 404 on the web since it moved into this repo (convo v0.7).
+
 ## Done in 0.4.0 (2026-12-21)
 - [x] Import connections (Build): a mind map as text, into a new world or a room, one undo step. Research: `research/01-import-connections.md`.
 - [x] Version log in the ⚙️ drawer. Previous site in `Archive/V1/`.
@@ -27,7 +37,6 @@
 - [ ] Solid walls on the splat page, once rooms are plans.
 - [ ] Editing on the splat page, so the three.js page can retire.
 - [ ] AI-made objects: describe a thing, get simple shapes back, see them as splats, accept or reject.
-- [ ] Family sync: `mp_palace` (owner writes, family reads), `mp_recall`, `mp_notes` paste files; apply only on Jimmy's word.
 - [ ] Try `index.html` (the splat view) on a real iPad: speed at each "Number of splats", pinch, the stick.
 
 ## First (blocked on running Godot)
@@ -40,7 +49,7 @@
 - [ ] Godot G3: editing, undo, saving, repair on load.
 - [ ] Godot G4: practice and a tour mode.
 - [ ] Two looks: childish and grand.
-- [ ] Family sync: write the `mp_palace`, `mp_recall`, `mp_notes` paste files (`/supabase-link`); apply only on Jimmy's word.
+- [ ] `mp_notes` (notes for improvement in the family database), when wanted.
 - [ ] Growth: worlds change with rooms, a bridge appears with many connections, a landmark for the best-known memory.
 - [ ] AI architect by copy and paste.
 - [ ] Ask Felix what he wants to remember.

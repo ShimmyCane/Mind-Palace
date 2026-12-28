@@ -3,6 +3,9 @@
   'use strict';
   var MP = window.MP = window.MP || {};
   MP.VERSION_LOG = [
+    { version: '0.5.0', date: '2026-12-28', changes: [
+      'The Math Mansion is a world in your palace, over a bridge, with a room for each strand and a memory for each topic. A palace already on the device is offered it once, and Undo takes it away.',
+      'Sign in with the family login to keep a second copy of your own palace in the family database and walk through the others (needs the database tables to be set up first).'] },
     { version: '0.4.0', date: '2026-12-21', changes: [
       'Import connections (Build): a mind map written as text (an outline, or A -> B lines) goes into a new world or an existing room, as one undo step.',
       'Version log in the settings drawer.',

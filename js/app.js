@@ -35,7 +35,7 @@
     view(function () { V.setScene(desc); });
     pushFlags(); renderOutline(); renderCard(); renderPracticeInfo(); renderBar(); renderAbout();
     if ($('q').value.trim()) runSearch(false);
-    $('pill').textContent = MP.store.ok ? '💾 this device' : '⚠️ not saving';
+    MP.Account.paint();
   }
   function pushFlags(extra) {
     var f = { selected: sel && sel.kind === 'node' ? sel.id : null, hideNames: !!(practice && practice.hide) };
@@ -495,9 +495,9 @@
       var ok = MP.store.set('mindpalace.check', { at: Date.now() }) && MP.store.get('mindpalace.check', null), size = 0;
       try { size = Math.round(JSON.stringify(M.data).length / 1024); } catch (e) {}
       var saved = MP.palaces.load();
-      $('dbLine').textContent = ok && saved ? '✅ Saving works on this device. The palace is ' + size + ' KB, with ' + (saved.nodes || []).length + ' memories saved. Nothing is sent anywhere.'
+      $('dbLine').textContent = ok && saved ? '✅ Saving works on this device. The palace is ' + size + ' KB, with ' + (saved.nodes || []).length + ' memories saved. A second copy goes to the family database only if you sign in.'
         : '❌ This browser is not keeping data (private mode, or storage is blocked). Use “Save a copy” to keep your palace.';
-      $('pill').textContent = ok ? '💾 this device' : '⚠️ not saving';
+      MP.Account.paint();
     });
     MP.onError = renderErrors;
     window.addEventListener('error', function (e) { MP.logError(e.message + (e.filename ? ' (' + e.filename.split('/').pop() + ':' + e.lineno + ')' : '')); });
@@ -532,11 +532,13 @@
     document.title = cur.name + ' · Mind Palace';
   }
   function switchPalace(msg) {
+    MP.Account.open(); toast(msg, 3600);
+  }
+  /* A palace has just been put on screen (start, switch, sync or a visit). */
+  function opened() {
     if (practice) endPractice(true);
-    sel = null; results = []; $('q').value = '';
-    var saved = MP.palaces.load(), existed = !!(saved && saved.worlds);
-    M.load(existed ? saved : MP.Mansion.newPalace()).forEach(function (p) { MP.logError('repair: ' + p); });
-    renderPalaces(); homeAvatar(); view(function () { V.frame('all'); }); toast(msg, 3600); MP.Offer.check(existed);
+    sel = null; results = []; $('q').value = ''; closeSheet(); setMode('walk', false); setMode('move', false);
+    rebuild(); renderPalaces(); homeAvatar(); view(function () { V.frame('all'); });
   }
   function initPalaces() {
     renderPalaces();
@@ -574,12 +576,9 @@
     V.on('spinEnd', function () { $('bar').querySelector('[data-act=spin]').setAttribute('aria-pressed', 'false'); });
     M.onChange(function (why) { rebuild(); if (why !== 'load' && why !== 'undo' && why !== 'recall') MP.sound('build'); });
 
-    MP.page = { toast: toast, show: function (id) { if (!wide()) setSide(false); goTo(id); view(function () { V.frame('world', id); }); } };
+    MP.page = { toast: toast, show: function (id) { if (!wide()) setSide(false); goTo(id); }, opened: opened };
     initPalaces();
-    var saved = MP.palaces.load(), existed = !!(saved && saved.worlds);
-    var problems = M.load(existed ? saved : (MP.palaces.list().length === 1 ? MP.sample() : MP.Mansion.newPalace()));
-    problems.forEach(function (p) { MP.logError('repair: ' + p); });
-    homeAvatar(); view(function () { V.frame('all'); }); MP.Offer.check(existed);
+    MP.Account.init(); MP.Account.open(); MP.Account.start();
 
     $('searchForm').addEventListener('submit', function (e) { e.preventDefault(); $('q').blur(); runSearch(true); });
     $('q').addEventListener('input', function () { runSearch(false); });
@@ -626,7 +625,7 @@
       if (b.dataset.go) { if (!wide()) setSide(false); goTo(b.dataset.go); }
       else if (b.dataset.pick) { var parts = b.dataset.pick.split(':'); if (practice) endPractice(true); select(parts[0], parts[1]); view(function () { V.frame(parts[0], parts[1]); }); if (!wide()) setSide(false); }
       else if (b.dataset.unlink) M.disconnect(b.dataset.unlink);
-      else if (b.dataset.pr) practiceAction(b.dataset.pr);
+      else if (b.dataset.pr && !M.visiting) practiceAction(b.dataset.pr);
       else if (b.dataset.act === 'cancel') closeSheet();
       else if (b.closest('#card')) cardAction(b.dataset.act);
     });
