@@ -204,15 +204,19 @@ textarea { resize: vertical; min-height: 76px; }
 .fold .notesBox h3 { display: none; }
 .fold .accountBox { border-bottom: 0; margin: 0; padding: 0; }
 .mindMap { position: fixed; inset: 0; z-index: 48; overflow: auto; background: var(--paper); padding: calc(14px + env(safe-area-inset-top)) 16px 40px; }
-.mmTree, .mmTree ul { list-style: none; margin: 0; padding: 0; }
-.mmTree ul { margin-left: 9px; padding-left: 12px; border-left: 2.5px solid var(--lilac); }
-.mmTree li { margin: 4px 0; }
-.mmTree summary { min-height: 44px; display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 700; }
-.mmTree summary::before { content: '▸'; flex: none; }
-.mmTree details[open] > summary::before { content: '▾'; }
-.mmTree li > .mmName { display: flex; min-height: 34px; align-items: center; }
-.mmName { min-width: 0; overflow-wrap: anywhere; }
-.mmLink { margin-left: 10px; color: var(--ink); font-weight: 700; white-space: nowrap; padding: 8px 4px; }
-.mmCount { background: var(--sun2); border-radius: 999px; padding: 0 8px; font-size: .8rem; }
+.mmEdit { margin: 8px 0; }
+.mmEdit input { width: 100%; min-height: 48px; padding: 8px 12px; border: 2.5px solid var(--ink); border-radius: 12px; background: #fff; font-weight: 700; }
+.mmEdit .rowBtns { flex-wrap: wrap; margin-top: 6px; }
+.mmPane { overflow: auto; max-height: 66vh; min-height: 260px; border: 2.5px solid var(--ink); border-radius: var(--r); background: #fff; padding: 10px; margin-bottom: 10px; -webkit-overflow-scrolling: touch; }
+.mmCanvas { position: relative; }
+.mmCanvas svg { position: absolute; left: 0; top: 0; fill: none; stroke-width: 3; }
+.mmNode { position: absolute; display: flex; align-items: center; gap: 6px; padding: 0 10px; border: 2px solid var(--ink); border-radius: 12px; font-weight: 700; font-size: .9rem; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.mmNode.edit { touch-action: none; }
+@media (max-width: 600px) { .mmNode { font-size: .75rem; padding: 0 6px; gap: 3px; line-height: 1.15; } .mmNode .mmText { white-space: normal; max-height: 2.3em; } }
+.mmNode.on { box-shadow: 0 0 0 4px var(--ink); }
+.mmNode.drop { box-shadow: 0 0 0 5px #2f7d68; }
+.mmNode.ghost { position: fixed; z-index: 70; height: 44px; opacity: .85; pointer-events: none; background: var(--sun2); }
+.mmText { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.mmCount { flex: none; background: rgba(255, 255, 255, .7); border-radius: 999px; padding: 0 7px; font-size: .75rem; }
 .mmLinks { padding-left: 18px; }
 @media print { .gear, .drawer, .errorsPanel, .bar, .side, .stick, .top { display: none !important; } }

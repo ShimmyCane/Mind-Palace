@@ -1,9 +1,14 @@
 # Mind Palace — to do
 
+## 0.8.0 (2026-12-28)
+- [x] The mind map is drawn as a map and can be rearranged (draft), before adding it.
+- [ ] Jimmy: rearrange the interests draft, then add it. Try drag on the real iPad.
+- [ ] In one headless double-click (file://) run a draft was gone after reload; not seen again. Watch for it.
+
 ## 0.7.0 (2026-12-28)
 - [x] Worlds fold: only the one little-me is in is drawn in full.
 - [ ] On a real iPad: is there a pause on entering a world?
-- [ ] Interests as one world is still crowded. Adding each group as its own world lets folding thin it.
+- [x] Interests crowded as one world: a deep map now adds one world per first branch.
 
 ## 0.6.0 (2026-12-28)
 - [x] XMind reader in ⚙️: the palace as a mind map, any `.xmind` file, save, and add a branch to the palace.

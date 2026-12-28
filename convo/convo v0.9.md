@@ -12,3 +12,7 @@
 ## Questions for Jimmy
 1. **Grouping of the interests** was guessed from repo names. *Recommendation: rearrange it in XMind and add the new file to an empty "Interests" (undo the first).*
 2. **Two-way mirroring** (edit in XMind, palace follows, renames and removals too) is not built. *Recommendation: wait until the one-way version has been used.*
+
+## Later the same day
+- Jimmy: worlds should load on entering, others dimmed, like collapsed branches (0.7.0).
+- Jimmy: reorganise the interests so related ones are close, perhaps tweaked visually in a mind map first (0.8.0).

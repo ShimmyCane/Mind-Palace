@@ -172,12 +172,13 @@ It opens when little-me walks in (a world only passed through stays closed). Tap
 
 | What | Rule | File |
 |---|---|---|
-| Mirror | The palace drawn as a tree (world, room, memory; connections listed), made from the palace each time it is opened. Save as `.xmind` | `js/xmind.js` `fromPalace`, `write` |
+| Mirror | The palace drawn as a mind map (world, room, memory; connections listed), made from the palace each time it is opened. Save as `.xmind` | `js/xmind.js` `fromPalace`, `write` |
 | Read | Any `.xmind` (`content.json`, or the older `content.xml`), on the device only. Only `http(s)` links are kept | `js/xmind.js` `read`; `js/mindview.js` |
-| Add | A branch, or the whole map, becomes a world: its branches are rooms (25 to a room), their leaves memories. One undo step; adding twice adds nothing | `js/model.js` `importTree` |
+| Rearrange (0.8.0) | A draft only (an opened file, or a copy of the mirror), kept on the device: drag a topic onto another, or tap it to move, reorder, rename, add or remove; own undo | `js/mindedit.js` |
+| Add | A first branch becomes a world: its branches rooms (25 to a room), their leaves memories. A whole map three levels or deeper makes one world per first branch, side by side; a shallower one makes one world. One undo step; a title already in that world is left out | `js/model.js` `importTree` |
 | Links | A memory may carry `link`; its card has an Open button | `js/model.js`, `js/mansion.js` `cardHTML` |
 
-A file does not flow back by itself: editing in XMind changes nothing until it is added, and adding never renames or removes. A person's list of interests lives in their own file and palace, never in this repo.
+A file does not flow back by itself: editing in XMind or in the viewer changes nothing in the palace until it is added, and adding never renames, moves or removes. So a topic moved to another world and added again appears twice: rearrange first, then add. A person's list of interests lives in their own file and palace, never in this repo.
 
 Settings are in panels that open and close.
 

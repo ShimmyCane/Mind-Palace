@@ -3,6 +3,9 @@
   'use strict';
   var MP = window.MP = window.MP || {};
   MP.VERSION_LOG = [
+    { version: '0.8.0', date: '2026-12-28', changes: [
+      'The mind map is drawn as a map. Rearrange a draft of it: drag a topic onto another, or tap it to move, rename, add or remove.',
+      'Adding a whole map makes a world from each first branch, side by side, with the next level as its rooms.'] },
     { version: '0.7.0', date: '2026-12-28', changes: [
       'Worlds fold: only the one little-me is in is drawn in full. The others are dim, with their name and how many memories are inside. Walk in, or tap the name, to open one.'] },
     { version: '0.6.0', date: '2026-12-28', changes: [

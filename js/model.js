@@ -350,19 +350,21 @@
       return out;
     });
   }
-  /* A branch of a mind map (js/xmind.js asWorld) as a world: its rooms and memories, in one undo step. A world of the
+  /* A branch of a mind map (js/xmind.js asWorld) as worlds: [{ name, rooms }], all in one undo step, made in order so that
+     neighbours in the map stand side by side. A world of the
      same name is added to, and a title already in it is left out, so adding the same file twice makes nothing twice. */
-  function importTree(worldName, rooms) {
-    var want = (rooms || []).filter(function (r) { return r.items.some(function (i) { return i.title; }); });
-    if (!want.length || visiting) return null;
+  function importTree(list) {
+    var worlds = (list || []).map(function (x) { return { name: x.name, rooms: x.rooms.filter(function (r) { return r.items.some(function (i) { return i.title; }); }) }; })
+      .filter(function (x) { return x.rooms.length; });
+    if (!worlds.length || visiting) return null;
     var looks = ['book', 'rocket', 'gear', 'boat', 'apple', 'house', 'clock', 'note', 'mountain', 'drum', 'tree', 'key', 'globe', 'flower', 'telescope', 'castle', 'robot', 'planet'];
     function same(a, b) { return String(a).trim().toLowerCase() === String(b).trim().toLowerCase(); }
-    return commit('add from mind map', function (d) {
-      var w = d.worlds.filter(function (x) { return same(x.name, worldName); })[0], made = false, added = 0;
+    function one(d, worldName, want) {
+      var w = d.worlds.filter(function (x) { return same(x.name, worldName); })[0], added = 0;
       if (!w) {
         var spot = MP.Mansion ? MP.Mansion.freeGround(d).pos : [d.worlds.length * 80, 0, 0];
         w = { id: uid('world'), name: worldName || 'From a mind map', style: WORLD_STYLES[d.worlds.length % WORLD_STYLES.length], transform: { position: spot }, created_at: now() };
-        d.worlds.push(w); made = true;
+        d.worlds.push(w);
       }
       var have = {};
       d.places.forEach(function (p) { if (p.parent_id === w.id) d.nodes.forEach(function (n) { if (n.place_id === p.id) have[n.title.trim().toLowerCase()] = true; }); });
@@ -385,7 +387,12 @@
           d.nodes.push(n); added++;
         });
       });
-      return { worldId: w.id, added: added, made: made };
+      return added;
+    }
+    return commit('add from mind map', function (d) {
+      var added = 0;
+      worlds.forEach(function (x) { added += one(d, x.name, x.rooms); });
+      return { added: added, worlds: worlds.length };
     });
   }
   function disconnect(relId) { commit('disconnect', function (d) { d.relationships = d.relationships.filter(function (r) { return r.id !== relId; }); }); }
